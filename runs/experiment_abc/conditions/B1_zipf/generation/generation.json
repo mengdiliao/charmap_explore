@@ -1,0 +1,26 @@
+{
+  "returned_model": "claude-opus-5-5",
+  "usage": {
+    "input_tokens": 1836,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 1839,
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard",
+    "output_tokens_details": {
+      "thinking_tokens": 1171
+    }
+  },
+  "stop_reason": "end_turn",
+  "message_id": "msg_011ChbLyEc1whus3Fb61BJs6",
+  "thinking_tokens": 1171,
+  "non_thinking_output_tokens": 668,
+  "status": "received",
+  "elapsed_seconds": 19.90968649974093,
+  "validation_seconds": 0.0016644168645143509
+}

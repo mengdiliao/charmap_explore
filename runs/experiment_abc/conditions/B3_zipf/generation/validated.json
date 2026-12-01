@@ -1,0 +1,213 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "B3_zipf_01",
+      "condition": "B3_zipf",
+      "positions": [
+        4,
+        5,
+        6,
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Uses the name characters just after a www. prefix and just before a short TLD, which vary most across hosts.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_02",
+      "condition": "B3_zipf",
+      "positions": [
+        4,
+        6,
+        -6,
+        -5
+      ],
+      "reason": "Uses fewer, spaced-out characters to limit how many distinct bits each partition sets while keeping discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_03",
+      "condition": "B3_zipf",
+      "positions": [
+        1,
+        4,
+        5,
+        -6,
+        -5
+      ],
+      "reason": "Position 1 separates www keys from non-www keys, and the other positions capture name variation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_04",
+      "condition": "B3_zipf",
+      "positions": [
+        3,
+        4,
+        5,
+        -6,
+        -5,
+        -4
+      ],
+      "reason": "The dot at position 3 marks the www. prefix and -4 separates .com from .co.uk-style suffixes; the rest add entropy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_05",
+      "condition": "B3_zipf",
+      "positions": [
+        4,
+        5,
+        -6,
+        -5,
+        -1
+      ],
+      "reason": "The last character cheaply separates the TLD family, alongside high-entropy name characters.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_06",
+      "condition": "B3_zipf",
+      "positions": [
+        0,
+        4,
+        7,
+        -7,
+        -5
+      ],
+      "reason": "Mixes the first character with mid-prefix and pre-suffix characters for broad coverage of short and long keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_07",
+      "condition": "B3_zipf",
+      "positions": [
+        5,
+        7,
+        -8,
+        -6
+      ],
+      "reason": "Skips some neighbouring characters to reduce correlation between the selected positions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_08",
+      "condition": "B3_zipf",
+      "positions": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "reason": "Captures the start of the name after www., where the dominant www query keys differ most.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_09",
+      "condition": "B3_zipf",
+      "positions": [
+        -8,
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Captures the end of the name before a .com-style suffix, which is independent of whether the key has a www prefix.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_10",
+      "condition": "B3_zipf",
+      "positions": [
+        2,
+        4,
+        6,
+        -7,
+        -5,
+        -2
+      ],
+      "reason": "Interleaved positions from both ends add TLD awareness through -2 while keeping name entropy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_11",
+      "condition": "B3_zipf",
+      "positions": [
+        4,
+        8,
+        12,
+        -9,
+        -5
+      ],
+      "reason": "Wider spacing reaches deeper into long names, and missing symbols on short keys encode length.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B3_zipf_12",
+      "condition": "B3_zipf",
+      "positions": [
+        3,
+        5,
+        9,
+        -10,
+        -6,
+        -4
+      ],
+      "reason": "Combines structural dot markers with spread-out name characters to balance discrimination against bitmap saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "95b5a8a375237f067ade1d79f1037cde8050653293d4ee1665886b9ea6a4dd50"
+}

@@ -1,0 +1,181 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "B2_uniform_01",
+      "condition": "B2_uniform",
+      "positions": [
+        4,
+        -5
+      ],
+      "reason": "Pairs the high-entropy character after 'www.' or inside the name with the last name character before '.com', giving moderate tuple diversity.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_02",
+      "condition": "B2_uniform",
+      "positions": [
+        5,
+        -5
+      ],
+      "reason": "Shifts the start probe one character deeper to avoid common first letters while keeping the strong pre-TLD character.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_03",
+      "condition": "B2_uniform",
+      "positions": [
+        4,
+        -6
+      ],
+      "reason": "Uses the second-to-last name character, which varies widely, together with the post-'www.' position.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_04",
+      "condition": "B2_uniform",
+      "positions": [
+        3,
+        -5
+      ],
+      "reason": "Position 3 separates 'www.' keys from others and from IPs, while -5 adds name entropy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_05",
+      "condition": "B2_uniform",
+      "positions": [
+        4,
+        -5,
+        -1
+      ],
+      "reason": "Adds the TLD-final character to split .de, .nl and .fr keys at a modest cost in bitmap saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_06",
+      "condition": "B2_uniform",
+      "positions": [
+        -6,
+        -5
+      ],
+      "reason": "Two adjacent pre-TLD characters stay informative regardless of any 'www.' prefix.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_07",
+      "condition": "B2_uniform",
+      "positions": [
+        4,
+        5
+      ],
+      "reason": "Captures the first two name characters of 'www.' keys, which suits prefix-clustered partitions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_08",
+      "condition": "B2_uniform",
+      "positions": [
+        6,
+        -5
+      ],
+      "reason": "Probes the mid-name, which is less predictable than the name's opening letters, combined with the pre-TLD character.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_09",
+      "condition": "B2_uniform",
+      "positions": [
+        4,
+        -5,
+        -2
+      ],
+      "reason": "Including the second-to-last character distinguishes .com from .de, .nl and .br suffixes and adds discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_10",
+      "condition": "B2_uniform",
+      "positions": [
+        0,
+        -7,
+        -5
+      ],
+      "reason": "The first character marks the www, IP or bare-domain class, and two suffix-side name characters add spread.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_11",
+      "condition": "B2_uniform",
+      "positions": [
+        5,
+        -6,
+        -4
+      ],
+      "reason": "-4 separates '.com' from two-letter TLDs, and the other two positions supply name entropy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B2_uniform_12",
+      "condition": "B2_uniform",
+      "positions": [
+        2,
+        -5
+      ],
+      "reason": "A lightweight pair that keeps bitmap fill low while still separating keys on the pre-TLD character.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    }
+  ],
+  "response_sha256": "c706172036dea5079cd2b27d9b233cb122588c541c548c64872b1d005934f1d8"
+}

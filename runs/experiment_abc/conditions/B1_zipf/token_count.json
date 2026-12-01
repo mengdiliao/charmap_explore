@@ -1,0 +1,14 @@
+{
+  "condition": "B1_zipf",
+  "prompt_sha256": "698481fe3556293e3edc3f6242fa5eaceacd9434762bf2933b8d2fb20dc75e49",
+  "model": "claude-opus-5-5",
+  "input_tokens": 1836,
+  "within_budget": true,
+  "elapsed_seconds": 0.2907755421474576,
+  "api_response": {
+    "input_tokens": 1836
+  },
+  "max_output_tokens": 128000,
+  "max_input_tokens": 800000,
+  "context_limit": 1000000
+}

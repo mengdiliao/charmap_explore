@@ -1,0 +1,209 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "B1_uniform_01",
+      "condition": "B1_uniform",
+      "positions": [
+        4,
+        5,
+        6,
+        -5
+      ],
+      "reason": "Positions 4-6 cover the start of the domain name in www keys and the middle of the name in other keys, and -5 adds the character before a .com suffix, giving moderate distinctness.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_02",
+      "condition": "B1_uniform",
+      "positions": [
+        3,
+        4,
+        5,
+        -6,
+        -5
+      ],
+      "reason": "Position 3 separates www keys from other keys, and the two name characters before the suffix add discrimination without making every key unique.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_03",
+      "condition": "B1_uniform",
+      "positions": [
+        4,
+        5,
+        -5
+      ],
+      "reason": "Three high-entropy characters give a compact projection, so repeated common values lower bitmap fill while rarer values can still prune.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_04",
+      "condition": "B1_uniform",
+      "positions": [
+        0,
+        4,
+        5,
+        -5,
+        -4
+      ],
+      "reason": "Position 0 separates key families, and -4 tells four-character endings such as .com apart from two-letter country domains.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_05",
+      "condition": "B1_uniform",
+      "positions": [
+        5,
+        6,
+        7,
+        -6
+      ],
+      "reason": "Positions 5-7 skip the constant www. prefix, and one suffix-side name character adds moderate discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_06",
+      "condition": "B1_uniform",
+      "positions": [
+        2,
+        4,
+        5,
+        6,
+        -5,
+        -4
+      ],
+      "reason": "This richer tuple mixes prefix-family, domain-name and suffix-boundary characters for strong discrimination with acceptable saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_07",
+      "condition": "B1_uniform",
+      "positions": [
+        0,
+        1,
+        4,
+        5,
+        -5
+      ],
+      "reason": "Positions 0-1 capture the leading letters of non-www keys, while positions 4-5 capture the leading letters of www domain names.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_08",
+      "condition": "B1_uniform",
+      "positions": [
+        4,
+        6,
+        8,
+        -5,
+        -3
+      ],
+      "reason": "Spaced positions reduce correlation between neighboring characters, and -3 distinguishes the ending com from net, org and others.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_09",
+      "condition": "B1_uniform",
+      "positions": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "reason": "The four characters after the start give near-domain-start entropy and become the missing symbol on very short keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_10",
+      "condition": "B1_uniform",
+      "positions": [
+        0,
+        4,
+        -6,
+        -5,
+        -1
+      ],
+      "reason": "This tuple combines the first character, the start of www domain names, two name characters before the suffix and the final suffix character.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_11",
+      "condition": "B1_uniform",
+      "positions": [
+        3,
+        5,
+        7,
+        -5,
+        -2
+      ],
+      "reason": "Alternating positions plus a suffix character balance per-partition distinct counts against the 4,096-bit saturation limit.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B1_uniform_12",
+      "condition": "B1_uniform",
+      "positions": [
+        1,
+        4,
+        5,
+        -7,
+        -5
+      ],
+      "reason": "These moderately correlated positions trade some uniqueness for lower bitmap fill across both www and non-www key shapes.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    }
+  ],
+  "response_sha256": "cb5bbc2091b7811bde9c26a6a71e325afd76e480edb3730347c08e8c31c5acc0"
+}

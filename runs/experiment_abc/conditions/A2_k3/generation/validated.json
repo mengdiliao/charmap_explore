@@ -1,0 +1,201 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A2_k3_01",
+      "condition": "A2_k3",
+      "positions": [
+        0,
+        4,
+        -1
+      ],
+      "reason": "Separates URLs from bare hosts and http from https, with a moderately varied final symbol.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_02",
+      "condition": "A2_k3",
+      "positions": [
+        0,
+        -4,
+        -1
+      ],
+      "reason": "Captures key type plus TLD-dot alignment and the final character, keeping cardinality moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_03",
+      "condition": "A2_k3",
+      "positions": [
+        0,
+        1,
+        -1
+      ],
+      "reason": "Joins leading characters for hosts and IPs with the last character while limiting distinct tuples.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_04",
+      "condition": "A2_k3",
+      "positions": [
+        1,
+        -2,
+        -1
+      ],
+      "reason": "Joins the second character with the last two symbols to spread TLDs and IPv4 octet endings.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_05",
+      "condition": "A2_k3",
+      "positions": [
+        0,
+        8,
+        -2
+      ],
+      "reason": "Uses position 8 for the https domain start, anchored by the prefix and penultimate symbol.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_06",
+      "condition": "A2_k3",
+      "positions": [
+        4,
+        8,
+        -1
+      ],
+      "reason": "Joins the scheme discriminator, the domain start in URLs and the varied last symbol.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_07",
+      "condition": "A2_k3",
+      "positions": [
+        2,
+        -3,
+        -1
+      ],
+      "reason": "Joins mid-prefix variation with end symbols, giving balanced discrimination for domains and IPs.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_08",
+      "condition": "A2_k3",
+      "positions": [
+        0,
+        -5,
+        -1
+      ],
+      "reason": "Picks up the character before common four-character TLD suffixes plus the end, keeping saturation moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_09",
+      "condition": "A2_k3",
+      "positions": [
+        1,
+        7,
+        -3
+      ],
+      "reason": "Uses position 7 for the http domain start, plus prefix and suffix context.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_10",
+      "condition": "A2_k3",
+      "positions": [
+        3,
+        9,
+        -1
+      ],
+      "reason": "Joins mid positions inside hostnames or URL domains with the final character for moderate entropy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_11",
+      "condition": "A2_k3",
+      "positions": [
+        8,
+        -2,
+        -1
+      ],
+      "reason": "Captures the URL domain start with the two final symbols for stronger discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k3_12",
+      "condition": "A2_k3",
+      "positions": [
+        5,
+        10,
+        -1
+      ],
+      "reason": "Covers interior host or domain characters plus the end symbol as a diversified alternative.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "df2c4448459789e0271f4d0e5fe8a00aa0a4f4c709e3b48e7d96c93d67bbc6fe"
+}

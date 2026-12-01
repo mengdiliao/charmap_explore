@@ -1,0 +1,194 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "B1_zipf_01",
+      "condition": "B1_zipf",
+      "positions": [
+        4,
+        5,
+        -5
+      ],
+      "reason": "Uses the first two characters after a likely www. prefix and the character before a common three-letter suffix, avoiding constant www and com positions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_02",
+      "condition": "B1_zipf",
+      "positions": [
+        4,
+        -6,
+        -5
+      ],
+      "reason": "Combines one leading content character with two characters at the end of the domain label for moderate cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_03",
+      "condition": "B1_zipf",
+      "positions": [
+        5,
+        -6,
+        -5
+      ],
+      "reason": "Shifts the leading character to position 5 to reduce skew from common starts such as sex and por.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_04",
+      "condition": "B1_zipf",
+      "positions": [
+        4,
+        5,
+        -6
+      ],
+      "reason": "Pairs two leading content characters with one late label character, giving about three symbols of entropy without saturating the bitmap.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_05",
+      "condition": "B1_zipf",
+      "positions": [
+        4,
+        6,
+        -6,
+        -5
+      ],
+      "reason": "Four spread-out content positions give higher discrimination where partitions have fewer distinct keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_06",
+      "condition": "B1_zipf",
+      "positions": [
+        5,
+        6,
+        -5
+      ],
+      "reason": "Uses mid-leading characters that vary strongly across both www and non-www hosts.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_07",
+      "condition": "B1_zipf",
+      "positions": [
+        4,
+        7,
+        -5
+      ],
+      "reason": "Spaced leading positions reduce correlation between adjacent characters while keeping the tuple count moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_08",
+      "condition": "B1_zipf",
+      "positions": [
+        3,
+        4,
+        -7,
+        -5
+      ],
+      "reason": "Position 3 separates www hosts (a dot there) from non-www hosts, and position -7 reaches into longer TLD patterns such as co.uk.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_09",
+      "condition": "B1_zipf",
+      "positions": [
+        0,
+        4,
+        -6,
+        -5
+      ],
+      "reason": "Position 0 encodes the www versus non-www split while the other positions supply content discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_10",
+      "condition": "B1_zipf",
+      "positions": [
+        4,
+        5,
+        -5,
+        -4
+      ],
+      "reason": "Position -4 encodes TLD shape (dot for .com/.net versus a letter for .co.uk) alongside the content characters.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_11",
+      "condition": "B1_zipf",
+      "positions": [
+        5,
+        -7,
+        -5
+      ],
+      "reason": "Three weakly correlated positions balance tuple distinctness against bitmap fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B1_zipf_12",
+      "condition": "B1_zipf",
+      "positions": [
+        4,
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Captures the domain label's tail plus the first content character, so the projection works well even when prefixes are shared.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "7ccbe4e223f54bf217e2d6559a4201fed7843c82f619303353e360c240903b14"
+}

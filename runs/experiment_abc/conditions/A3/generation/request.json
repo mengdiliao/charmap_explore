@@ -1,0 +1,8 @@
+{
+  "condition": "A3",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 128000,
+  "prompt_sha256": "a8a75fbad1aafa0e967afd340ce94c9ea16dc436a37b0bc9ccebe51d76e550e6",
+  "estimated_input_tokens": 624
+}

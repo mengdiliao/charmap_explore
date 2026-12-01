@@ -1,0 +1,249 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "B3_uniform_01",
+      "condition": "B3_uniform",
+      "positions": [
+        4,
+        5,
+        6,
+        7,
+        -8,
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Uses the high-entropy characters after 'www.' and before the TLD, so nearly every key gets a unique tuple, which pruning favors when partitions hold up to 8000 keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_02",
+      "condition": "B3_uniform",
+      "positions": [
+        0,
+        4,
+        5,
+        6,
+        -7,
+        -6,
+        -5,
+        -4
+      ],
+      "reason": "Position 0 separates www from non-www keys, and the tail window also captures TLD-boundary dots.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_03",
+      "condition": "B3_uniform",
+      "positions": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Position 1 tells IP, www and other prefixes apart, and the mid-start and pre-suffix characters add discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_04",
+      "condition": "B3_uniform",
+      "positions": [
+        3,
+        4,
+        5,
+        6,
+        -8,
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Position 3 marks the 'www.' dot boundary, alongside the domain-start and domain-end characters.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_05",
+      "condition": "B3_uniform",
+      "positions": [
+        4,
+        5,
+        6,
+        8,
+        -9,
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Spreads positions a little wider to reduce correlation between neighbouring characters inside words.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_06",
+      "condition": "B3_uniform",
+      "positions": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Mixes coarse prefix-class positions with informative middle characters to keep tuples near-distinct.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_07",
+      "condition": "B3_uniform",
+      "positions": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Weights the start window more heavily, since domain names begin with diverse words.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_08",
+      "condition": "B3_uniform",
+      "positions": [
+        2,
+        4,
+        5,
+        6,
+        7,
+        -6,
+        -5,
+        -1
+      ],
+      "reason": "The last character distinguishes .com, .de, .nl and other TLDs while the middle characters supply entropy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_09",
+      "condition": "B3_uniform",
+      "positions": [
+        4,
+        5,
+        6,
+        -8,
+        -7,
+        -6,
+        -5,
+        -1
+      ],
+      "reason": "Weights the end of the domain name more heavily and keeps the TLD's final letter to separate suffix families.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_10",
+      "condition": "B3_uniform",
+      "positions": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        -6,
+        -5
+      ],
+      "reason": "A long start window after the prefix marker captures the most distinctive word fragments.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_11",
+      "condition": "B3_uniform",
+      "positions": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        -6,
+        -5,
+        -4
+      ],
+      "reason": "Covers both boundary dots and the core characters for discrimination across short and long keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "B3_uniform_12",
+      "condition": "B3_uniform",
+      "positions": [
+        4,
+        6,
+        8,
+        10,
+        -10,
+        -8,
+        -6,
+        -5
+      ],
+      "reason": "Sparse sampling over a wider span lowers adjacency correlation and still distinguishes long hosts.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    }
+  ],
+  "response_sha256": "a0e9d36ad84e96ce280159e55cb783b73041e1e73047b493dbfc6700fe0dfa7f"
+}

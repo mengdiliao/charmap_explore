@@ -1,0 +1,249 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A2_k7_01",
+      "condition": "A2_k7",
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "reason": "A pure leading prefix keeps distinct tuples per partition low under range-like partitioning, which limits bitmap saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_02",
+      "condition": "A2_k7",
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        -1
+      ],
+      "reason": "Prefix-heavy tuple plus the last character adds a little discrimination for IPv4 last digits and TLDs without many extra distinct values.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_03",
+      "condition": "A2_k7",
+      "positions": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "reason": "Sparse early sampling spans the scheme and the start of the host, trading some cardinality for wider coverage.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_04",
+      "condition": "A2_k7",
+      "positions": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        -2,
+        -1
+      ],
+      "reason": "Targets the first host characters after an http:// or https:// scheme plus the TLD tail, which is where URLs differ most.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_05",
+      "condition": "A2_k7",
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "Mixes a short prefix with the low-entropy suffix, separating key families such as IPs, domains and URLs at moderate cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_06",
+      "condition": "A2_k7",
+      "positions": [
+        0,
+        5,
+        8,
+        9,
+        10,
+        -4,
+        -1
+      ],
+      "reason": "The scheme indicator and early host bytes combined with suffix anchors discriminate URLs while keeping domains distinct.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_07",
+      "condition": "A2_k7",
+      "positions": [
+        4,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "reason": "Distinguishes http from https at position 4 and samples the host body for partitions grouped by domain.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_08",
+      "condition": "A2_k7",
+      "positions": [
+        0,
+        1,
+        2,
+        -5,
+        -4,
+        -3,
+        -1
+      ],
+      "reason": "A suffix-weighted tuple captures TLD and IPv4 tail variation with limited distinct values per partition.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_09",
+      "condition": "A2_k7",
+      "positions": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "reason": "Interleaved odd positions cover both domain starts and URL host starts with less redundancy than contiguous bytes.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_10",
+      "condition": "A2_k7",
+      "positions": [
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "A pure suffix suits hash-like partitions where shared endings like .com keep saturation moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_11",
+      "condition": "A2_k7",
+      "positions": [
+        0,
+        1,
+        8,
+        12,
+        15,
+        -3,
+        -1
+      ],
+      "reason": "Widely spaced positions catch the key type, the host region and the ending while capping tuple diversity.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k7_12",
+      "condition": "A2_k7",
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8,
+        -1
+      ],
+      "reason": "A strong prefix plus one host byte and the last character balances range pruning against added discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "0c4ab990fa658fe7b92560ea089fc69c69aed9fd4e28b79b1db52d15783140c7"
+}

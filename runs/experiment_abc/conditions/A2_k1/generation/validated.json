@@ -1,0 +1,177 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A2_k1_01",
+      "condition": "A2_k1",
+      "positions": [
+        0
+      ],
+      "reason": "The first character separates key families and leading letters or digits, which is likely clustered under ordered partitions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_02",
+      "condition": "A2_k1",
+      "positions": [
+        1
+      ],
+      "reason": "The second character refines prefix clustering for domains and IPv4 addresses while keeping very few distinct bitmap bits.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_03",
+      "condition": "A2_k1",
+      "positions": [
+        2
+      ],
+      "reason": "The third character still lies within the prefix region that is often concentrated per partition.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_04",
+      "condition": "A2_k1",
+      "positions": [
+        8
+      ],
+      "reason": "Position 8 is often the first host character after an https:// scheme, adding discrimination for URLs.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_05",
+      "condition": "A2_k1",
+      "positions": [
+        3
+      ],
+      "reason": "The fourth character captures IPv4 octet boundaries and further domain prefix variation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_06",
+      "condition": "A2_k1",
+      "positions": [
+        12
+      ],
+      "reason": "Position 12 often holds the host start after https://www., a common URL pattern.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_07",
+      "condition": "A2_k1",
+      "positions": [
+        11
+      ],
+      "reason": "Position 11 often holds the host start after http://www., or the host's second character after https://www.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_08",
+      "condition": "A2_k1",
+      "positions": [
+        4
+      ],
+      "reason": "The fifth character adds mid-prefix variation but may be less clustered within partitions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_09",
+      "condition": "A2_k1",
+      "positions": [
+        -1
+      ],
+      "reason": "The last character reflects TLD endings, path endings or final IPv4 digits, all with low saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_10",
+      "condition": "A2_k1",
+      "positions": [
+        -2
+      ],
+      "reason": "The second-to-last character adds suffix variation and uses the missing symbol for very short keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_11",
+      "condition": "A2_k1",
+      "positions": [
+        -3
+      ],
+      "reason": "The third-to-last character often distinguishes TLD lengths and dot placement.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k1_12",
+      "condition": "A2_k1",
+      "positions": [
+        5
+      ],
+      "reason": "The sixth character offers some additional prefix discrimination, though URL schemes may make it nearly constant.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "a7a57de40b6e4b19e1030b1d905ecee6f2cc2f925f25250f9c9f6fec6a12ba13"
+}

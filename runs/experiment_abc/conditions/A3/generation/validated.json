@@ -1,0 +1,209 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A3_01",
+      "condition": "A3",
+      "positions": [
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "The suffix trigram captures varied URL path endings, domain TLD tails and IPv4 final octets with moderate cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_02",
+      "condition": "A3",
+      "positions": [
+        -2,
+        -1
+      ],
+      "reason": "A low-cardinality suffix pair keeps the bitmap sparse while still separating TLDs and numeric endings.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_03",
+      "condition": "A3",
+      "positions": [
+        0,
+        -2,
+        -1
+      ],
+      "reason": "The first character separates URLs, domains and IPs, and the last two characters add tail discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_04",
+      "condition": "A3",
+      "positions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reason": "The leading prefix is near-constant within partitions if the data is range-partitioned, giving very low saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_05",
+      "condition": "A3",
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reason": "A deeper prefix gives stronger discrimination under sorted partitioning while staying clustered within partitions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_06",
+      "condition": "A3",
+      "positions": [
+        4,
+        5,
+        -2,
+        -1
+      ],
+      "reason": "Positions 4 and 5 distinguish http from https and the start of domain text, combined with suffix variety.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_07",
+      "condition": "A3",
+      "positions": [
+        0,
+        1,
+        -3,
+        -1
+      ],
+      "reason": "Mixing prefix type cues with sparse suffix characters balances distinct tuples against bit fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_08",
+      "condition": "A3",
+      "positions": [
+        8,
+        9,
+        -2,
+        -1
+      ],
+      "reason": "Positions just after https:// sample host characters, combined with the key tail.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_09",
+      "condition": "A3",
+      "positions": [
+        -5,
+        -3,
+        -1
+      ],
+      "reason": "Spaced suffix positions reach into TLD and path segments while limiting correlated redundancy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_10",
+      "condition": "A3",
+      "positions": [
+        12,
+        -4,
+        -1
+      ],
+      "reason": "A mid-host position adds discrimination for long keys, while short keys collapse to the missing symbol.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_11",
+      "condition": "A3",
+      "positions": [
+        1,
+        2,
+        -2,
+        -1
+      ],
+      "reason": "Early non-leading characters vary across domains and IP octets, complementing the suffix pair.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3_12",
+      "condition": "A3",
+      "positions": [
+        2,
+        6,
+        10,
+        -1
+      ],
+      "reason": "Spread positions sample several segments of the key with a modest tuple count.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "28ab066a8b94f9cac25727b4c3919a8de1db9b23a8b69c031c890068a59b22fe"
+}

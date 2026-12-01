@@ -1,0 +1,225 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A2_k5_01",
+      "condition": "A2_k5",
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "reason": "A pure prefix projection stays nearly constant within range-like partitions, which separates partitions while keeping bitmap fill low.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_02",
+      "condition": "A2_k5",
+      "positions": [
+        0,
+        1,
+        2,
+        -2,
+        -1
+      ],
+      "reason": "The leading characters capture scheme, host or first octet, and the last two characters add mild TLD or path-end discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_03",
+      "condition": "A2_k5",
+      "positions": [
+        0,
+        4,
+        8,
+        -4,
+        -1
+      ],
+      "reason": "Sparse sampling spans the scheme boundary, host start and suffix, so related positions add little redundancy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_04",
+      "condition": "A2_k5",
+      "positions": [
+        0,
+        1,
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "Low-entropy prefix and TLD-like suffix symbols limit distinct tuples per partition, avoiding saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_05",
+      "condition": "A2_k5",
+      "positions": [
+        0,
+        2,
+        4,
+        6,
+        -1
+      ],
+      "reason": "Alternating prefix positions catch IPv4 digit and dot structure and domain starts with moderate cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_06",
+      "condition": "A2_k5",
+      "positions": [
+        7,
+        8,
+        9,
+        -2,
+        -1
+      ],
+      "reason": "Positions 7 to 9 fall at the URL host start after the scheme, and the suffix symbols separate key families.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_07",
+      "condition": "A2_k5",
+      "positions": [
+        0,
+        3,
+        7,
+        11,
+        -1
+      ],
+      "reason": "Evenly spaced prefix probes plus the final character trade discrimination against tuple diversity.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_08",
+      "condition": "A2_k5",
+      "positions": [
+        0,
+        1,
+        5,
+        -5,
+        -1
+      ],
+      "reason": "Position 5 and -5 often hit scheme, octet or second-level-domain boundaries, giving informative but bounded variation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_09",
+      "condition": "A2_k5",
+      "positions": [
+        1,
+        2,
+        3,
+        -3,
+        -1
+      ],
+      "reason": "This mixes early host or octet characters with suffix markers while skipping the most uniform first character.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_10",
+      "condition": "A2_k5",
+      "positions": [
+        0,
+        8,
+        12,
+        -6,
+        -1
+      ],
+      "reason": "Mid-URL host characters and a pre-TLD suffix character add discrimination without many high-entropy tail positions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_11",
+      "condition": "A2_k5",
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        -1
+      ],
+      "reason": "A strongly prefix-weighted tuple keeps per-partition cardinality small, and the last character offers cheap extra pruning.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k5_12",
+      "condition": "A2_k5",
+      "positions": [
+        0,
+        2,
+        -8,
+        -4,
+        -1
+      ],
+      "reason": "Deeper suffix sampling catches domain-label and path variation for keys whose prefixes are shared.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "73d8e56fb7d5daf30bb84c1ac121b0808f396688a43563873fc1ee0f35be63f3"
+}

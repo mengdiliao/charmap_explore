@@ -1,0 +1,237 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A2_k6_01",
+      "condition": "A2_k6",
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "reason": "A contiguous prefix keeps the distinct tuples per partition low if partitions follow key order, while still separating partitions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_02",
+      "condition": "A2_k6",
+      "positions": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "reason": "These positions skip URL scheme boilerplate and capture the start of the host, giving strong discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_03",
+      "condition": "A2_k6",
+      "positions": [
+        0,
+        4,
+        8,
+        10,
+        12,
+        -1
+      ],
+      "reason": "Spaced prefix positions plus the last character balance scheme or domain separation against saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_04",
+      "condition": "A2_k6",
+      "positions": [
+        0,
+        2,
+        4,
+        6,
+        -2,
+        -1
+      ],
+      "reason": "Alternating early characters plus the final two characters mix the key type with tail variability.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_05",
+      "condition": "A2_k6",
+      "positions": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "reason": "Odd interior positions sample host characters with moderate cardinality to limit bitmap fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_06",
+      "condition": "A2_k6",
+      "positions": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "reason": "This window spans the protocol delimiter and the start of the domain, distinguishing http, https and bare hosts.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_07",
+      "condition": "A2_k6",
+      "positions": [
+        0,
+        1,
+        2,
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "Three leading and three trailing characters capture the key type plus a TLD or final octet with bounded distinct counts.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_08",
+      "condition": "A2_k6",
+      "positions": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "A contiguous suffix discriminates by path endings, TLDs and IPv4 tails.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_09",
+      "condition": "A2_k6",
+      "positions": [
+        0,
+        3,
+        7,
+        11,
+        15,
+        -1
+      ],
+      "reason": "Widely spread positions cover the whole prefix region cheaply, plus the last character.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_10",
+      "condition": "A2_k6",
+      "positions": [
+        2,
+        5,
+        8,
+        12,
+        -4,
+        -1
+      ],
+      "reason": "Sparse prefix and suffix sampling aims for medium discrimination with controlled saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_11",
+      "condition": "A2_k6",
+      "positions": [
+        0,
+        1,
+        8,
+        9,
+        -2,
+        -1
+      ],
+      "reason": "Pairs at the start, the host start and the end combine the coarse type with finer host and tail signals.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k6_12",
+      "condition": "A2_k6",
+      "positions": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        -1
+      ],
+      "reason": "The host-onset window plus the final character targets domain-level clustering within partitions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "8654e0e20a6a70cfb4a4394135bdf0e695d8b540804e0a1781cdb02921bb347b"
+}

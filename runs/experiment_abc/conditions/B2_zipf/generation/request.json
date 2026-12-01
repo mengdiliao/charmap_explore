@@ -1,0 +1,8 @@
+{
+  "condition": "B2_zipf",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 128000,
+  "prompt_sha256": "66b68a0dd285df95789a27a562161be7e9aab0e0997135330ed8afe361974004",
+  "estimated_input_tokens": 188354
+}

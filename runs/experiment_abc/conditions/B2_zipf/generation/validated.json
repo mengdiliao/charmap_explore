@@ -1,0 +1,194 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "B2_zipf_01",
+      "condition": "B2_zipf",
+      "positions": [
+        5,
+        -6,
+        -5
+      ],
+      "reason": "One early-middle character plus two late name characters gives moderate cardinality and stays clear of the shared www and .com bytes.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_02",
+      "condition": "B2_zipf",
+      "positions": [
+        4,
+        7,
+        -5
+      ],
+      "reason": "The first name letter after www, a mid letter and the character before the TLD balance discrimination against bitmap fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_03",
+      "condition": "B2_zipf",
+      "positions": [
+        6,
+        -7,
+        -6
+      ],
+      "reason": "Mid-prefix and end-of-name letters separate the frequent query domains from typical stored keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_04",
+      "condition": "B2_zipf",
+      "positions": [
+        3,
+        8,
+        -6,
+        -4
+      ],
+      "reason": "Position 3 captures the www-dot pattern and -4 the TLD dot, while 8 and -6 add discriminating letters.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_05",
+      "condition": "B2_zipf",
+      "positions": [
+        5,
+        9,
+        -5
+      ],
+      "reason": "Three high-entropy interior characters should yield roughly a few thousand distinct tuples per partition.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_06",
+      "condition": "B2_zipf",
+      "positions": [
+        2,
+        6,
+        -7,
+        -5
+      ],
+      "reason": "Position 2 splits www from non-www keys, and the three name letters add selectivity.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_07",
+      "condition": "B2_zipf",
+      "positions": [
+        4,
+        6,
+        -6
+      ],
+      "reason": "Compact projection on name letters keeps saturation lower while still distinguishing the frequent query hosts.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_08",
+      "condition": "B2_zipf",
+      "positions": [
+        7,
+        -8,
+        -5,
+        -2
+      ],
+      "reason": "Interior letters combined with a TLD character help separate .co.uk and .it queries from .com-heavy partitions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_09",
+      "condition": "B2_zipf",
+      "positions": [
+        1,
+        5,
+        -6
+      ],
+      "reason": "Low-cardinality prefix signal plus two name letters gives a coarse tuple with a low fill rate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_10",
+      "condition": "B2_zipf",
+      "positions": [
+        6,
+        10,
+        -4
+      ],
+      "reason": "Two interior letters plus the TLD-length indicator at -4 keep the tuple count moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_11",
+      "condition": "B2_zipf",
+      "positions": [
+        3,
+        7,
+        -7,
+        -3
+      ],
+      "reason": "The dot pattern at 3 and -3 encodes key structure, and 7 and -7 add letter entropy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "B2_zipf_12",
+      "condition": "B2_zipf",
+      "positions": [
+        5,
+        8,
+        -6,
+        -2
+      ],
+      "reason": "Four mixed positions give higher discrimination at the cost of more bitmap saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "dcacb788d89e4f0ba912d455b870f2345d8493527ba33941b96c2ab69dabf830"
+}

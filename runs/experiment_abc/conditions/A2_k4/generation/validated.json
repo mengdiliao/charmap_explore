@@ -1,0 +1,213 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A2_k4_01",
+      "condition": "A2_k4",
+      "positions": [
+        0,
+        1,
+        -2,
+        -1
+      ],
+      "reason": "Leading characters separate key types while the final two characters add moderate suffix discrimination without heavy saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_02",
+      "condition": "A2_k4",
+      "positions": [
+        0,
+        4,
+        -3,
+        -1
+      ],
+      "reason": "Position 4 separates http from https, and the end characters capture TLD and path endings.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_03",
+      "condition": "A2_k4",
+      "positions": [
+        0,
+        7,
+        -4,
+        -1
+      ],
+      "reason": "Position 7 hits the URL host start or a domain body, and -4 often captures the dot before the TLD.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_04",
+      "condition": "A2_k4",
+      "positions": [
+        0,
+        2,
+        8,
+        -1
+      ],
+      "reason": "Mixes stable prefix characters with the variable host-start character at 8 and the last character for balanced entropy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_05",
+      "condition": "A2_k4",
+      "positions": [
+        1,
+        4,
+        -5,
+        -2
+      ],
+      "reason": "Mid-entropy positions from both ends avoid the most variable single characters to limit bitmap fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_06",
+      "condition": "A2_k4",
+      "positions": [
+        0,
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "The full suffix tail discriminates TLDs and IP octet endings, while the first character separates key types.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_07",
+      "condition": "A2_k4",
+      "positions": [
+        0,
+        1,
+        2,
+        -1
+      ],
+      "reason": "Prefix-heavy selection suits partitions clustered by key order and adds the last character for spread.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_08",
+      "condition": "A2_k4",
+      "positions": [
+        0,
+        3,
+        -6,
+        -1
+      ],
+      "reason": "Sparse sampling of both ends keeps tuple cardinality moderate while covering domain and path structure.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_09",
+      "condition": "A2_k4",
+      "positions": [
+        4,
+        8,
+        -2,
+        -1
+      ],
+      "reason": "Scheme indicator plus the host start and suffix pair targets URL-dominated partitions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_10",
+      "condition": "A2_k4",
+      "positions": [
+        0,
+        5,
+        9,
+        -1
+      ],
+      "reason": "Spaced forward positions catch scheme separators and early host characters, while the end character adds suffix discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_11",
+      "condition": "A2_k4",
+      "positions": [
+        0,
+        1,
+        7,
+        -2
+      ],
+      "reason": "Prefix pair plus host-boundary and penultimate characters balance discrimination against saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A2_k4_12",
+      "condition": "A2_k4",
+      "positions": [
+        2,
+        6,
+        -4,
+        -1
+      ],
+      "reason": "Low-variance URL positions combined with TLD-dot and final characters limit distinct tuples per partition.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "dac6740889e71e103b257583957894ffabc9f53f5d1cb0b5313024800c3ce645"
+}

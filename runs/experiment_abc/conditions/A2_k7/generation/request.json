@@ -1,0 +1,8 @@
+{
+  "condition": "A2_k7",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 128000,
+  "prompt_sha256": "9a015ee5c689e1df1a86b9c38fe1b9cbb721767a75de3bcaad373c63dc628ed0",
+  "estimated_input_tokens": 617
+}

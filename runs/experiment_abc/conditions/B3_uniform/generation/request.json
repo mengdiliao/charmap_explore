@@ -1,0 +1,8 @@
+{
+  "condition": "B3_uniform",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 128000,
+  "prompt_sha256": "05fc900c1396493de5591ad6b680da38d1cb503af8fd7f8f3a4c4cb1914a3270",
+  "estimated_input_tokens": 189148
+}

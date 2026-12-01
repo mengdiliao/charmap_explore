@@ -1,0 +1,14 @@
+{
+  "condition": "A2_k2",
+  "prompt_sha256": "d4e2140edf0a6a9796df6ffa1dc1eedef9df0efc11f110e8dfd1995ca63b9a5f",
+  "model": "claude-opus-5-5",
+  "input_tokens": 617,
+  "within_budget": true,
+  "elapsed_seconds": 0.19269629195332527,
+  "api_response": {
+    "input_tokens": 617
+  },
+  "max_output_tokens": 128000,
+  "max_input_tokens": 800000,
+  "context_limit": 1000000
+}
