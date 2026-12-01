@@ -9,6 +9,13 @@ public final class CharacterEncoding {
     public static long token(String s,int[] pos) {
         long v=0;for(int p:pos)v=v*257+ch(s,p);return v;
     }
+    /** Lossless fixed-length ASCII/MISSING projection for up to eight positions. */
+    public static long exactToken(String s,int[] pos) {
+        if(pos.length<1||pos.length>8)throw new IllegalArgumentException("Expected 1..8 positions");
+        long v=0;
+        for(int p:pos){int c=ch(s,p);if(c>128)throw new IllegalArgumentException("Non-ASCII symbol");v=v*129+c;}
+        return v;
+    }
     public static long pair(String s,int p,int q){return ch(s,p)*256L+ch(s,q);}
 
     /** Exact projected sequence, including symbol 128 for missing positions. */

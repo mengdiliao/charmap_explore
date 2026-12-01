@@ -68,3 +68,9 @@ experiment('experiment4Evaluator', 'PositionEvaluator', {
      prop('workload', 'uniform'), prop('outputDir', 'runs/experiment4_uniform/evaluation'), p(), budget(),
      prop('candidates', 'runs/experiment4_uniform/designs.tsv'), prop('seed', '55')]
 }, 'Evaluate a selected full workload and frozen position combinations (Experiment 4).')
+
+experiment('abcEvaluator', 'ABCEvaluator', {
+    [data(), prop('outputDir', 'runs/experiment_abc/evaluation'),
+     prop('candidates', 'runs/experiment_abc/designs.tsv'),
+     p(), budget(), prop('seed', '55')]
+}, 'Evaluate ABC candidates on requested full workloads with isolated timing.')
