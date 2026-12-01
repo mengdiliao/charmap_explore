@@ -117,6 +117,12 @@ def report(out,cfg,plots=False,rates=None):
                       ("condition_summary",summaries),("condition_status",statuses),
                       ("matched_random",matched),("factorial_effects",effects),("ai_overheads",overheads),("failed_attempts",failed_attempts)):
         write_csv(report_dir/(name+".csv"),data)
+    write_csv(report_dir/"sample_token_counts.csv",[
+        {"condition":r["condition"],"workload":r["workloads"],
+         "dataset_keys":r["sample_records_per_file"],"query_occurrences":r["sample_records_per_file"],
+         "estimated_complete_input_tokens":r["estimated_input_tokens"],"actual_input_tokens":r["input_tokens"],
+         "within_budget":r["within_budget"]}
+        for r in overheads if r["sample_records_per_file"]])
     write_csv(report_dir/"preparation_overheads.csv",
               [{"operation":k,"seconds":v} for k,v in cfg["timing_seconds"].items()])
     save(report_dir/"report_metadata.json",{"cost_rates_usd_per_million":rates,
@@ -149,6 +155,20 @@ def make_plots(folder,rows,summaries,baselines,overheads):
         plot_baselines(ax,w);ax.set(xlabel="Character count",ylabel="Pruning (%)",xticks=range(1,9),title=f"Fixed-k candidate performance — {w}")
         if ax.get_legend_handles_labels()[0]:ax.legend()
         savefig(fig,f"A_fixed_k_{w}.png")
+        fig,axs=plt.subplots(1,2,figsize=(11,4),sharey=True)
+        for ax,group in zip(axs,("A1","A2")):
+            for k in range(1,9):
+                valid=[r for r in rows if r["group"]==group and r["workload"]==w
+                       and r["character_count"]==k and r["evaluation_status"]=="evaluated"]
+                if not valid:continue
+                base=0
+                for field,color,lab in (("pruning_pct","teal","Actual pruning"),("hashing_loss_pp","orange","Hashing loss"),("projection_loss_pp","gray","Projection loss")):
+                    value=statistics.mean(float(r[field]) for r in valid)
+                    ax.bar(k,value,bottom=base,color=color,label=lab if k==1 else None);base+=value
+            ax.set(xlabel="Character count",xticks=range(1,9),title=group)
+            if ax.get_legend_handles_labels()[0]:ax.legend(fontsize=8)
+        axs[0].set_ylabel("Percentage points")
+        savefig(fig,f"A_information_loss_{w}.png")
         fig,ax=plt.subplots(figsize=(7,4))
         free=[r for r in rows if r["group"]=="A3" and r["workload"]==w and r["candidate_status"]=="valid"]
         ax.bar(range(1,9),[sum(r["character_count"]==k for r in free) for k in range(1,9)])
@@ -180,6 +200,21 @@ def make_plots(folder,rows,summaries,baselines,overheads):
         ax.set(xticks=range(4),xticklabels=labels,ylabel="Percentage points",title=f"Mean information loss — {w}")
         if ax.get_legend_handles_labels()[0]:ax.legend()
         savefig(fig,f"B_information_loss_{w}.png")
+        by={s["group"]:s for s in summaries if s["workload"]==w and s["group"] in ("B0","B1","B2","B3")
+            and s["evaluated"]==12}
+        if len(by)==4:
+            fig,ax=plt.subplots(figsize=(6,4))
+            for groups,label in ((("B0","B2"),"No profile"),(("B1","B3"),"Profile")):
+                ax.plot([0,1],[by[g]["mean_pruning_pct"] for g in groups],marker="o",label=label)
+            ax.set(xticks=[0,1],xticklabels=["No raw","Raw"],ylabel="Mean pruning (%)",title=f"B factorial interaction — {w}")
+            ax.legend();savefig(fig,f"B_interaction_{w}.png")
+        fig,ax=plt.subplots(figsize=(8,4))
+        for i,g in enumerate(["B0","B1","B2","B3"]):
+            sources={"B0":"A3"}.get(g,g)
+            r=next((x for x in overheads if x["group"]==sources and w in x["workloads"].split(";")),None)
+            if r and r["input_tokens"] is not None:ax.bar(i,r["input_tokens"],color="teal")
+        ax.set(xticks=range(4),xticklabels=["B0","B1","B2","B3"],ylabel="Actual input tokens",title=f"B token usage — {w}")
+        savefig(fig,f"B_input_tokens_{w}.png")
     fig,ax=plt.subplots(figsize=(8,4))
     for w in WORKLOADS:
         values=[r for r in overheads if r["group"] in ("A3","B2","C1","C3","C4") and w in r["workloads"].split(";")
@@ -189,3 +224,18 @@ def make_plots(folder,rows,summaries,baselines,overheads):
     ax.set(xlabel="Sample records per file",ylabel="Actual input tokens",title="C — token usage")
     if ax.get_legend_handles_labels()[0]:ax.legend()
     savefig(fig,"C_input_tokens.png")
+
+    for metric,label,file in (("generation_seconds","Generation seconds","C_generation_time.png"),
+                              ("estimated_cost_usd","Estimated cost (USD)","C_generation_cost.png")):
+        fig,ax=plt.subplots(figsize=(8,4));drawn=False
+        for w in WORKLOADS:
+            values=[r for r in overheads if r["group"] in ("A3","B2","C1","C3","C4")
+                    and w in r["workloads"].split(";") and r[metric] is not None]
+            values.sort(key=lambda r:r["sample_records_per_file"])
+            if values:
+                ax.plot([r["sample_records_per_file"] for r in values],[r[metric] for r in values],marker="o",label=w)
+                drawn=True
+        if drawn:
+            ax.set(xlabel="Sample records per file",ylabel=label,title="C — "+label)
+            ax.legend();savefig(fig,file)
+        else:plt.close(fig)

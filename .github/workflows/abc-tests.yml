@@ -1,0 +1,49 @@
+name: Experiment ABC offline checks
+on:
+  push:
+    branches: [experiment/abc]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Python unit and mock API tests
+        run: python3 -m unittest discover -s scripts -p 'test_abc.py' -v
+      - name: Java tests
+        run: ./gradlew --console=plain test
+      - name: End-to-end CLI smoke and cache replay (no AI API)
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/abc-fixture"
+          mkdir -p "$d"
+          printf 'aa.com\nbb.org\nwww.x.com\n10.0.0.1\nc.net\nwww.y.co.uk\nd.eu\nxy\n' > "$d/dataset.txt"
+          printf 'aa.com\nzz.org\naa.com\n10.0.0.1\nc.net\nd.eu\nxy\nnew.test\n' > "$d/queries_uniform.txt"
+          printf 'aa.com\naa.com\naa.com\naa.com\naa.com\naa.com\nnot.found\nbb.org\n' > "$d/queries_zipf.txt"
+          out="$RUNNER_TEMP/abc-run"
+          python3 scripts/experiment_abc.py prepare --data "$d" --out "$out" --allow-unpinned --sample-sizes 1 2 4 8
+          python3 scripts/experiment_abc.py evaluate --out "$out" --condition A1_k1 --heap 2g
+          python3 scripts/experiment_abc.py evaluate --out "$out" --condition A1_k1 --heap 2g
+          python3 scripts/experiment_abc.py report --out "$out"
+          python3 - "$out" <<'PY'
+          import csv, sys
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          with (root/"report/candidate_results.csv").open(newline="") as f:
+              rows=list(csv.DictReader(f))
+          evaluated=[r for r in rows if r["evaluation_status"]=="evaluated"]
+          assert len(evaluated)==24
+          assert all(r["false_negatives"]=="0" for r in evaluated)
+          assert len(list((root/"evaluation").glob("*/batch_*")))==1
+          print("ABC CLI smoke and cache replay verified.")
+          PY
