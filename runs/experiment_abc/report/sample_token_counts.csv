@@ -1,8 +1,8 @@
 condition,workload,dataset_keys,query_occurrences,estimated_complete_input_tokens,actual_input_tokens,within_budget
-B2_uniform,uniform,8000,8000,187925,,True
-B2_zipf,zipf,8000,8000,188354,,True
-B3_uniform,uniform,8000,8000,189148,,True
-B3_zipf,zipf,8000,8000,189566,,True
+B2_uniform,uniform,8000,8000,187925,187925,True
+B2_zipf,zipf,8000,8000,188354,188354,True
+B3_uniform,uniform,8000,8000,189148,189148,True
+B3_zipf,zipf,8000,8000,189566,189566,True
 C1_uniform,uniform,2000,2000,47967,,True
 C1_zipf,zipf,2000,2000,47752,,True
 C3_uniform,uniform,16000,16000,374219,,True

@@ -1,3 +1,9 @@
 group,workload,candidate_count,k_counts,resamples,ai_best_observed_pct,matched_random_mean_best_pct,matched_random_median_best_pct,matched_random_mean_pct,note
 A3,uniform,12,"{2: 1, 3: 4, 4: 6, 6: 1}",1000,20.027255137,17.282880626169,16.358533525,13.66312369931325,conditional on AI k counts; finite A1 pool; descriptive only
 A3,zipf,12,"{2: 1, 3: 4, 4: 6, 6: 1}",1000,13.460734781,25.60956448632,23.048953033,12.440354839235166,conditional on AI k counts; finite A1 pool; descriptive only
+B1,uniform,12,"{3: 1, 4: 3, 5: 7, 6: 1}",1000,16.17905,16.8023189987,16.333295164,15.202803680991167,conditional on AI k counts; finite A1 pool; descriptive only
+B1,zipf,12,"{3: 7, 4: 5}",1000,23.264270929,28.811872508534,32.882633415,13.19267379835475,conditional on AI k counts; finite A1 pool; descriptive only
+B2,uniform,12,"{2: 8, 3: 4}",1000,15.01410541,15.615481476871999,16.051807322,6.291905636601917,conditional on AI k counts; finite A1 pool; descriptive only
+B2,zipf,12,"{3: 7, 4: 5}",1000,23.982709645,28.558641536053,32.882633415,13.115251774060082,conditional on AI k counts; finite A1 pool; descriptive only
+B3,uniform,12,{8: 12},1000,14.320834208,15.041613716,15.041613716,14.351994068833333,conditional on AI k counts; finite A1 pool; descriptive only
+B3,zipf,12,"{4: 4, 5: 4, 6: 4}",1000,16.594017596,24.134323948329,24.799726257,14.975560860759167,conditional on AI k counts; finite A1 pool; descriptive only
