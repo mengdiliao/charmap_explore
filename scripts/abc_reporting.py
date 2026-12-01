@@ -49,6 +49,10 @@ def report(out,cfg,plots=False,rates=None):
                       "sample_records_per_file":n,"reason":row.get("reason"),"validation_error":row.get("error")}
                 if result:
                     data.update(result)
+                    # Evaluator CSV fields are strings; preserve the proposal's typed k.
+                    if int(result["character_count"])!=k:
+                        raise ValueError("Cached character count mismatch: "+row["id"])
+                    data["character_count"]=k
                     bloom=cache.get(cache_key("OptimizedBloom",w))
                     if bloom:data["delta_vs_bloom_pp"]=float(result["pruning_pct"])-float(bloom["pruning_pct"])
                 candidates.append(data)
@@ -137,78 +141,94 @@ def report(out,cfg,plots=False,rates=None):
         "cache_rows":len(cache),"proposal_rows_with_aliases":len(candidates),
         "preparation_benchmark_available":prep is not None,
         "note":"aliases and shared construction times are not independent costs or evaluations"})
-    if plots:make_plots(report_dir,candidates,summaries,baselines,overheads)
+    if plots:make_plots(report_dir,candidates,summaries,baselines,overheads,sizes)
     print("Reports:",report_dir)
 
-def make_plots(folder,rows,summaries,baselines,overheads):
+def make_plots(folder,rows,summaries,baselines,overheads,sizes):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    def savefig(fig,name):
-        fig.tight_layout();fig.savefig(folder/name,dpi=180);plt.close(fig)
+    produced=set()
+    managed={f"{stem}_{w}.png" for w in WORKLOADS for stem in (
+        "A_fixed_k","A_information_loss","A_free_k","B_performance","C_performance",
+        "B_information_loss","B_interaction","B_input_tokens")}
+    managed.update(("C_input_tokens.png","C_generation_time.png","C_generation_cost.png"))
+    def savefig(fig,name,drawn=True):
+        if drawn:
+            fig.tight_layout();fig.savefig(folder/name,dpi=180);produced.add(name)
+        plt.close(fig)
     def plot_baselines(ax,w):
         for r in baselines:
             if r["workload"]==w and r["algorithm"]=="OptimizedBloom":
                 ax.axhline(float(r["pruning_pct"]),color="black",linestyle="--",label="Optimized Bloom")
     for w in WORKLOADS:
-        fig,ax=plt.subplots(figsize=(8,4))
+        fig,ax=plt.subplots(figsize=(8,4));drawn=False
         for group,offset,color in (("A1",-.12,"gray"),("A2",.12,"teal")):
             first=True
             for k in range(1,9):
                 vals=[float(r["pruning_pct"]) for r in rows if r["group"]==group and r["workload"]==w
                       and r["character_count"]==k and r["evaluation_status"]=="evaluated"]
                 if vals:
+                    drawn=True
                     ax.scatter([k+offset]*len(vals),vals,s=17,alpha=.7,color=color,label=group if first else None)
                     ax.plot([k+offset-.09,k+offset+.09],[statistics.median(vals)]*2,color=color,lw=2)
                     first=False
         plot_baselines(ax,w);ax.set(xlabel="Character count",ylabel="Pruning (%)",xticks=range(1,9),title=f"Fixed-k candidate performance — {w}")
         if ax.get_legend_handles_labels()[0]:ax.legend()
-        savefig(fig,f"A_fixed_k_{w}.png")
-        fig,axs=plt.subplots(1,2,figsize=(11,4),sharey=True)
+        savefig(fig,f"A_fixed_k_{w}.png",drawn)
+        fig,axs=plt.subplots(1,2,figsize=(11,4),sharey=True);drawn=False
         for ax,group in zip(axs,("A1","A2")):
+            first=True
             for k in range(1,9):
                 valid=[r for r in rows if r["group"]==group and r["workload"]==w
                        and r["character_count"]==k and r["evaluation_status"]=="evaluated"]
                 if not valid:continue
+                drawn=True
                 base=0
                 for field,color,lab in (("pruning_pct","teal","Actual pruning"),("hashing_loss_pp","orange","Hashing loss"),("projection_loss_pp","gray","Projection loss")):
                     value=statistics.mean(float(r[field]) for r in valid)
-                    ax.bar(k,value,bottom=base,color=color,label=lab if k==1 else None);base+=value
+                    ax.bar(k,value,bottom=base,color=color,label=lab if first else None);base+=value
+                first=False
             ax.set(xlabel="Character count",xticks=range(1,9),title=group)
             if ax.get_legend_handles_labels()[0]:ax.legend(fontsize=8)
         axs[0].set_ylabel("Percentage points")
-        savefig(fig,f"A_information_loss_{w}.png")
+        savefig(fig,f"A_information_loss_{w}.png",drawn)
         fig,ax=plt.subplots(figsize=(7,4))
         free=[r for r in rows if r["group"]=="A3" and r["workload"]==w and r["candidate_status"]=="valid"]
         ax.bar(range(1,9),[sum(r["character_count"]==k for r in free) for k in range(1,9)])
         ax.set(xlabel="Selected character count",ylabel="Valid proposals",xticks=range(1,9),title="Basic AI free-k")
-        savefig(fig,f"A_free_k_{w}.png")
+        savefig(fig,f"A_free_k_{w}.png",bool(free))
         for label,groups in (("B",["B0","B1","B2","B3"]),("C",["C0","C1","C2","C3","C4"])):
-            fig,ax=plt.subplots(figsize=(8,4))
+            fig,ax=plt.subplots(figsize=(8,4));drawn=False
             for i,g in enumerate(groups):
                 valid=[r for r in rows if r["group"]==g and r["workload"]==w and r["evaluation_status"]=="evaluated"]
                 vals=[float(r["pruning_pct"]) for r in valid]
                 if vals:
+                    drawn|=i>0  # Do not publish B/C comparison with only reused A3.
                     ax.scatter([i]*len(vals),vals,alpha=.6,s=20,color="teal")
                     ax.plot([i-.15,i+.15],[statistics.mean(vals)]*2,color="black",lw=2)
             plot_baselines(ax,w)
-            labels=groups if label=="B" else [str(next((r["sample_records_per_file"] for r in rows if r["group"]==g),g)) for g in groups]
+            labels=groups if label=="B" else list(map(str,[0,*sizes]))
+            labels=[name if any(r["group"]==g and r["workload"]==w and r["evaluation_status"]=="evaluated" for r in rows)
+                    else name+"\n(no results)" for name,g in zip(labels,groups)]
             ax.set(xticks=range(len(groups)),xticklabels=labels,ylabel="Pruning (%)",
                    xlabel="Information source" if label=="B" else "Sample records per file",title=f"{label} candidate performance — {w}")
             if ax.get_legend_handles_labels()[0]:ax.legend()
-            savefig(fig,f"{label}_performance_{w}.png")
+            savefig(fig,f"{label}_performance_{w}.png",drawn)
         fig,ax=plt.subplots(figsize=(8,4))
-        labels=["B0","B1","B2","B3"]
+        labels=["B0","B1","B2","B3"];drawn=False;first=True
         for i,g in enumerate(labels):
             valid=[r for r in rows if r["group"]==g and r["workload"]==w and r["evaluation_status"]=="evaluated"]
             if not valid:continue
+            drawn|=i>0
             base=0
             for field,color,lab in (("pruning_pct","teal","Actual pruning"),("hashing_loss_pp","orange","Hashing loss"),("projection_loss_pp","gray","Projection loss")):
                 value=statistics.mean(float(r[field]) for r in valid)
-                ax.bar(i,value,bottom=base,color=color,label=lab if i==0 else None);base+=value
+                ax.bar(i,value,bottom=base,color=color,label=lab if first else None);base+=value
+            first=False
         ax.set(xticks=range(4),xticklabels=labels,ylabel="Percentage points",title=f"Mean information loss — {w}")
         if ax.get_legend_handles_labels()[0]:ax.legend()
-        savefig(fig,f"B_information_loss_{w}.png")
+        savefig(fig,f"B_information_loss_{w}.png",drawn)
         by={s["group"]:s for s in summaries if s["workload"]==w and s["group"] in ("B0","B1","B2","B3")
             and s["evaluated"]==12}
         if len(by)==4:
@@ -217,34 +237,29 @@ def make_plots(folder,rows,summaries,baselines,overheads):
                 ax.plot([0,1],[by[g]["mean_pruning_pct"] for g in groups],marker="o",label=label)
             ax.set(xticks=[0,1],xticklabels=["No raw","Raw"],ylabel="Mean pruning (%)",title=f"B factorial interaction — {w}")
             ax.legend();savefig(fig,f"B_interaction_{w}.png")
-        fig,ax=plt.subplots(figsize=(8,4))
+        fig,ax=plt.subplots(figsize=(8,4));drawn=False
         for i,g in enumerate(["B0","B1","B2","B3"]):
             sources={"B0":"A3"}.get(g,g)
             r=next((x for x in overheads if x["group"]==sources and w in x["workloads"].split(";")),None)
-            if r and r["input_tokens"] is not None:ax.bar(i,r["input_tokens"],color="teal")
+            if r and r["input_tokens"] is not None:
+                ax.bar(i,r["input_tokens"],color="teal");drawn|=i>0
         ax.set(xticks=range(4),xticklabels=["B0","B1","B2","B3"],ylabel="Actual input tokens",title=f"B token usage — {w}")
-        savefig(fig,f"B_input_tokens_{w}.png")
-    fig,ax=plt.subplots(figsize=(8,4))
-    for w in WORKLOADS:
-        values=[r for r in overheads if r["group"] in ("A3","B2","C1","C3","C4") and w in r["workloads"].split(";")
-                and r["input_tokens"] is not None]
-        values.sort(key=lambda r:r["sample_records_per_file"])
-        if values:ax.plot([r["sample_records_per_file"] for r in values],[r["input_tokens"] for r in values],marker="o",label=w)
-    ax.set(xlabel="Sample records per file",ylabel="Actual input tokens",title="C — token usage")
-    if ax.get_legend_handles_labels()[0]:ax.legend()
-    savefig(fig,"C_input_tokens.png")
-
-    for metric,label,file in (("generation_seconds","Generation seconds","C_generation_time.png"),
+        savefig(fig,f"B_input_tokens_{w}.png",drawn)
+    for metric,label,file in (("input_tokens","Actual input tokens","C_input_tokens.png"),
+                              ("generation_seconds","Generation seconds","C_generation_time.png"),
                               ("estimated_cost_usd","Estimated cost (USD)","C_generation_cost.png")):
         fig,ax=plt.subplots(figsize=(8,4));drawn=False
         for w in WORKLOADS:
-            values=[r for r in overheads if r["group"] in ("A3","B2","C1","C3","C4")
-                    and w in r["workloads"].split(";") and r[metric] is not None]
-            values.sort(key=lambda r:r["sample_records_per_file"])
-            if values:
-                ax.plot([r["sample_records_per_file"] for r in values],[r[metric] for r in values],marker="o",label=w)
-                drawn=True
-        if drawn:
-            ax.set(xlabel="Sample records per file",ylabel=label,title="C — "+label)
-            ax.legend();savefig(fig,file)
-        else:plt.close(fig)
+            by_size={r["sample_records_per_file"]:r[metric] for r in overheads
+                     if r["group"] in ("A3","B2","C1","C3","C4") and w in r["workloads"].split(";")
+                     and r[metric] is not None}
+            drawn|=any(n>0 for n in by_size)
+            if by_size:
+                # Missing measurements are gaps, never zeros or interpolated values.
+                ax.plot([0,*sizes],[by_size.get(n,float("nan")) for n in [0,*sizes]],marker="o",label=w)
+        ax.set(xlabel="Sample records per file",ylabel=label,title="C — "+label)
+        if ax.get_legend_handles_labels()[0]:ax.legend()
+        savefig(fig,file,drawn)
+    # Remove obsolete generated figures only, after successful plotting.
+    for name in managed-produced:
+        (folder/name).unlink(missing_ok=True)

@@ -184,3 +184,7 @@ Report mean, median, observed best, standard deviation, valid/evaluated counts, 
 ## Limitations
 
 One dataset, fixed partition layout/budget, two known workloads, fixed prefix samples, single AI response per condition. No holdout and no iterative feedback: evaluation measures in-sample optimization, not generalization. The fixed configuration is motivated by preliminary results, not globally optimal; the new experiments do not re-evaluate cross-budget transfer. No A0 boundary pilot, sampling strategy comparison, AI-defined profiling or new sensitivity sweep. Full dataset/profile and sample prompts may contain real strings; check the data-use license and provider terms before sending them. Do not publish raw samples, unreviewed API responses or credentials. All new results must be produced by running the code; no synthetic numbers are published as experiment outcomes.
+
+### Incremental report figures
+
+`report --plots` uses evaluated rows only for pruning figures and actual measured usage for AI overhead figures. Fixed-k and free-k figures are generated when their own data exist. B/C comparison figures are deferred until at least one non-baseline condition has relevant results; A3 aliases alone are not new B/C measurements. Unmeasured conditions are gaps, not zeros. Obsolete generated PNGs are removed by name; unrelated files are preserved. Reporting-only changes do not invalidate the Java evaluation cache or require another AI call.
