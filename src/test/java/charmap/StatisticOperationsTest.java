@@ -19,9 +19,9 @@ class StatisticOperationsTest {
         for(int i=0;i<259;i++)keys.add(i==0?"a":"key-"+i+".example");
         var queries=new ArrayList<>(keys);
         queries.addAll(List.of("a","a","","missing.example","key-999.example"));
-        // P=2 exercises >128 partitions and padding; both single- and multi-hash Bloom.
-        for(int budget:new int[]{8,32}){
-            int p=2,np=(keys.size()+p-1)/p,nw=(np+63)/64;
+        // P=2 exercises >128 partitions and padding; P=64/B=8 exercises k=1 Bloom.
+        for(int[] setup:new int[][]{{2,8},{2,32},{64,8}}){
+            int p=setup[0],budget=setup[1],np=(keys.size()+p-1)/p,nw=(np+63)/64;
             for(int[] pos:new int[][]{ {},{0},{0,-1},{0,1,-1},{0,1,-2,-1},
                     {0,1,2,-2,-1},{0,1,2,3,-2,-1},{0,1,2,3,4,-2,-1},
                     {0,1,2,3,4,5,-2,-1} }){

@@ -74,3 +74,44 @@ jobs:
           assert all(float(r["pruning_ns_per_query"])>0 for r in rows)
           print("JMH smoke validated.")
           PY
+
+      - name: Pre-refactor parity (non-timing CSV fields and metadata bytes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/abc-parity"
+          mkdir -p "$d"
+          python3 - "$d" <<'PY'
+          import sys
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          keys=["a"]+[f"key-{i}.example" for i in range(1,259)]
+          (d/"dataset.txt").write_text("\n".join(keys)+"\n")
+          for w,queries in (("uniform",keys+["a","no.example"]),("zipf",["a"]*100+keys+["not.found"]*3)):
+              (d/f"queries_{w}.txt").write_text("\n".join(queries)+"\n")
+          positions=[0,1,2,3,-4,-3,-2,-1]
+          lines=["OptimizedBloom\t3\t"]
+          lines += [f"joint{k}\t3\t"+";".join(map(str,positions[:k])) for k in range(1,9)]
+          (d/"designs.tsv").write_text("\n".join(lines)+"\n")
+          PY
+          git fetch --no-tags origin e2f24620fcbe23f5a2ebb3f0b7a0e583be015bf2
+          git worktree add --detach "$RUNNER_TEMP/abc-before" FETCH_HEAD
+          for p in 2 64; do
+            (cd "$RUNNER_TEMP/abc-before" && ./gradlew --console=plain abcEvaluator "-PdataDir=$d" "-PoutputDir=$d/before_$p" "-Pcandidates=$d/designs.tsv" "-PpartitionSize=$p" -Pbudget=8 -Pseed=55 -Pheap=1g)
+            ./gradlew --console=plain abcEvaluator "-PdataDir=$d" "-PoutputDir=$d/after_$p" "-Pcandidates=$d/designs.tsv" "-PpartitionSize=$p" -Pbudget=8 -Pseed=55 -Pheap=1g
+          done
+          python3 - "$d" <<'PY'
+          import csv,sys
+          from pathlib import Path
+          d=Path(sys.argv[1])
+          def stable(path):
+              with path.open(newline="") as f:
+                  return [{k:v for k,v in row.items() if not k.endswith("_seconds")} for row in csv.DictReader(f)]
+          for p in (2,64):
+              before,after=d/f"before_{p}",d/f"after_{p}"
+              assert stable(before/"results.csv")==stable(after/"results.csv"),p
+              assert sorted(x.name for x in before.glob("*.bin"))==sorted(x.name for x in after.glob("*.bin"))
+              for x in before.glob("*.bin"):
+                  assert x.read_bytes()==(after/x.name).read_bytes(),x.name
+          print("Pre-refactor pruning metrics, CSV schema and serialized bytes match.")
+          PY
