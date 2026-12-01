@@ -1,0 +1,73 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "charmap.runtime.ABCRuntimeBenchmark.pruning",
+        "mode" : "ss",
+        "threads" : 1,
+        "forks" : 2,
+        "jvm" : "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home/bin/java",
+        "jvmArgs" : [
+            "-Xms8g",
+            "-Xmx8g"
+        ],
+        "jdkVersion" : "21.0.6",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "21.0.6+7-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "single-shot",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "single-shot",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "budget" : "512",
+            "dataDir" : "/Users/Zhuanz/Desktop/thesis/charmap_explore/data/shalla",
+            "design" : "Bloom",
+            "expectedRetained" : "3142089849",
+            "partitionSize" : "8000",
+            "seed" : "55",
+            "workload" : "uniform"
+        },
+        "primaryMetric" : {
+            "score" : 0.39281192490000005,
+            "scoreError" : 0.05851581304205054,
+            "scoreConfidence" : [
+                0.3342961118579495,
+                0.4513277379420506
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.359237209,
+                "50.0" : 0.3753997085,
+                "90.0" : 0.4524125785,
+                "95.0" : 0.452723916,
+                "99.0" : 0.452723916,
+                "99.9" : 0.452723916,
+                "99.99" : 0.452723916,
+                "99.999" : 0.452723916,
+                "99.9999" : 0.452723916,
+                "100.0" : 0.452723916
+            },
+            "scoreUnit" : "s/op",
+            "rawData" : [
+                [
+                    0.360410583,
+                    0.359237209,
+                    0.452723916,
+                    0.367595792,
+                    0.361611166
+                ],
+                [
+                    0.36735175,
+                    0.449610541,
+                    0.438776125,
+                    0.383203625,
+                    0.387598542
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

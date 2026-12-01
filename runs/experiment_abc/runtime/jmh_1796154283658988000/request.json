@@ -1,0 +1,250 @@
+{
+  "command": [
+    "/Users/Zhuanz/Desktop/thesis/charmap_explore/gradlew",
+    "--console=plain",
+    "abcRuntime",
+    "-PdataDir=/Users/Zhuanz/Desktop/thesis/charmap_explore/data/shalla",
+    "-PruntimeDesigns=/Users/Zhuanz/Desktop/thesis/charmap_explore/runs/experiment_abc/runtime/jmh_1796154283658988000/designs.tsv",
+    "-PruntimeOutput=/Users/Zhuanz/Desktop/thesis/charmap_explore/runs/experiment_abc/runtime/jmh_1796154283658988000/raw",
+    "-PpartitionSize=8000",
+    "-Pbudget=512",
+    "-Pseed=55",
+    "-Pheap=8g",
+    "-PruntimeForks=2",
+    "-PruntimeWarmup=3",
+    "-PruntimeIterations=5"
+  ],
+  "plan": [
+    {
+      "id": "OptimizedBloom",
+      "operation": "construction",
+      "spec": "Bloom",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "OptimizedBloom",
+      "operation": "pruning",
+      "spec": "Bloom",
+      "workload": "uniform",
+      "expected_retained": 3142089849,
+      "operations": 10000000
+    },
+    {
+      "id": "OptimizedBloom",
+      "operation": "pruning",
+      "spec": "Bloom",
+      "workload": "zipf",
+      "expected_retained": 3128638293,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_2a11d9ddac3150f3ff64cb1e",
+      "operation": "construction",
+      "spec": "0;1;4;5;-5",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_2a11d9ddac3150f3ff64cb1e",
+      "operation": "pruning",
+      "spec": "0;1;4;5;-5",
+      "workload": "uniform",
+      "expected_retained": 3067846770,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_3099dbe840247e8492d100aa",
+      "operation": "construction",
+      "spec": "14;-15;-8",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_3099dbe840247e8492d100aa",
+      "operation": "pruning",
+      "spec": "14;-15;-8",
+      "workload": "zipf",
+      "expected_retained": 2456495617,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_45117f1fcea5facd0fb08e22",
+      "operation": "construction",
+      "spec": "0;-7;-5",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_45117f1fcea5facd0fb08e22",
+      "operation": "pruning",
+      "spec": "0;-7;-5",
+      "workload": "uniform",
+      "expected_retained": 3110483742,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_4e098021cf9ec15699efd082",
+      "operation": "construction",
+      "spec": "0;1;2;3;4;5",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_4e098021cf9ec15699efd082",
+      "operation": "pruning",
+      "spec": "0;1;2;3;4;5",
+      "workload": "zipf",
+      "expected_retained": 3167337107,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_6d862556a3321af5ba2d0a88",
+      "operation": "construction",
+      "spec": "4;5;-6;-5",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_6d862556a3321af5ba2d0a88",
+      "operation": "pruning",
+      "spec": "4;5;-6;-5",
+      "workload": "zipf",
+      "expected_retained": 3092389043,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_74e0768124ceb50657c0b01a",
+      "operation": "construction",
+      "spec": "4;6;-6;-5",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_74e0768124ceb50657c0b01a",
+      "operation": "pruning",
+      "spec": "4;6;-6;-5",
+      "workload": "zipf",
+      "expected_retained": 3052658956,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_b21c10f2495eb085e58e16a5",
+      "operation": "construction",
+      "spec": "1;-6;-5",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_b21c10f2495eb085e58e16a5",
+      "operation": "pruning",
+      "spec": "1;-6;-5",
+      "workload": "uniform",
+      "expected_retained": 3092098428,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_ca571a82820eca91eafdf717",
+      "operation": "construction",
+      "spec": "0;1;-12;-1",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_ca571a82820eca91eafdf717",
+      "operation": "pruning",
+      "spec": "0;1;-12;-1",
+      "workload": "uniform",
+      "expected_retained": 2989676227,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_d38b769d8587d430d51906ec",
+      "operation": "construction",
+      "spec": "7;-8;-5;-2",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_d38b769d8587d430d51906ec",
+      "operation": "pruning",
+      "spec": "7;-8;-5;-2",
+      "workload": "zipf",
+      "expected_retained": 2782232827,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_e91cdfb15b6dc51f464a47d0",
+      "operation": "construction",
+      "spec": "3;4;5;6;-8;-7;-6;-5",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_e91cdfb15b6dc51f464a47d0",
+      "operation": "pruning",
+      "spec": "3;4;5;6;-8;-7;-6;-5",
+      "workload": "uniform",
+      "expected_retained": 3135857468,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_ebf5a675722395a558b24a96",
+      "operation": "construction",
+      "spec": "4;-7;-6;-5",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_ebf5a675722395a558b24a96",
+      "operation": "pruning",
+      "spec": "4;-7;-6;-5",
+      "workload": "zipf",
+      "expected_retained": 2808527684,
+      "operations": 10000000
+    },
+    {
+      "id": "joint_f2f991d74dfbb2edf7f4475d",
+      "operation": "construction",
+      "spec": "0;1;2;3",
+      "workload": "",
+      "expected_retained": "",
+      "operations": 2926705
+    },
+    {
+      "id": "joint_f2f991d74dfbb2edf7f4475d",
+      "operation": "pruning",
+      "spec": "0;1;2;3",
+      "workload": "uniform",
+      "expected_retained": 2927002462,
+      "operations": 10000000
+    }
+  ],
+  "fingerprint": "7ed5a80948d5df6770aad7df277a4bad3035bd66058678ea0505979560d3213b",
+  "input_sha256": {
+    "dataset.txt": "081bf7628046d046533f63ed2e049e4aff6bd21d3151b64a41c8cbfc584a4a2a",
+    "queries_uniform.txt": "095d4cbd2cc6091bd6a660ad0826c203b00b8d70c364a0eb8319b86d49529fb8",
+    "queries_zipf.txt": "7058cc63df718c76872a6788a35161a2d19156db739c4400f2a548799559cc52"
+  },
+  "forks": 2,
+  "warmup_iterations": 3,
+  "measurement_iterations": 5,
+  "allow_partial": false,
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "arm",
+  "python": "3.14.7",
+  "heap": "8g"
+}

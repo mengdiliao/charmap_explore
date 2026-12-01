@@ -1,0 +1,27 @@
+OptimizedBloom	construction	Bloom		
+OptimizedBloom	pruning	Bloom	uniform	3142089849
+OptimizedBloom	pruning	Bloom	zipf	3128638293
+joint_2a11d9ddac3150f3ff64cb1e	construction	0;1;4;5;-5		
+joint_2a11d9ddac3150f3ff64cb1e	pruning	0;1;4;5;-5	uniform	3067846770
+joint_3099dbe840247e8492d100aa	construction	14;-15;-8		
+joint_3099dbe840247e8492d100aa	pruning	14;-15;-8	zipf	2456495617
+joint_45117f1fcea5facd0fb08e22	construction	0;-7;-5		
+joint_45117f1fcea5facd0fb08e22	pruning	0;-7;-5	uniform	3110483742
+joint_4e098021cf9ec15699efd082	construction	0;1;2;3;4;5		
+joint_4e098021cf9ec15699efd082	pruning	0;1;2;3;4;5	zipf	3167337107
+joint_6d862556a3321af5ba2d0a88	construction	4;5;-6;-5		
+joint_6d862556a3321af5ba2d0a88	pruning	4;5;-6;-5	zipf	3092389043
+joint_74e0768124ceb50657c0b01a	construction	4;6;-6;-5		
+joint_74e0768124ceb50657c0b01a	pruning	4;6;-6;-5	zipf	3052658956
+joint_b21c10f2495eb085e58e16a5	construction	1;-6;-5		
+joint_b21c10f2495eb085e58e16a5	pruning	1;-6;-5	uniform	3092098428
+joint_ca571a82820eca91eafdf717	construction	0;1;-12;-1		
+joint_ca571a82820eca91eafdf717	pruning	0;1;-12;-1	uniform	2989676227
+joint_d38b769d8587d430d51906ec	construction	7;-8;-5;-2		
+joint_d38b769d8587d430d51906ec	pruning	7;-8;-5;-2	zipf	2782232827
+joint_e91cdfb15b6dc51f464a47d0	construction	3;4;5;6;-8;-7;-6;-5		
+joint_e91cdfb15b6dc51f464a47d0	pruning	3;4;5;6;-8;-7;-6;-5	uniform	3135857468
+joint_ebf5a675722395a558b24a96	construction	4;-7;-6;-5		
+joint_ebf5a675722395a558b24a96	pruning	4;-7;-6;-5	zipf	2808527684
+joint_f2f991d74dfbb2edf7f4475d	construction	0;1;2;3		
+joint_f2f991d74dfbb2edf7f4475d	pruning	0;1;2;3	uniform	2927002462

@@ -1,0 +1,206 @@
+[
+  {
+    "group": "OptimizedBloom",
+    "workload": "uniform",
+    "design_id": "OptimizedBloom",
+    "positions": [],
+    "pruning_pct": 14.150550574,
+    "retained": 3142089849,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "A1",
+    "workload": "uniform",
+    "design_id": "joint_ca571a82820eca91eafdf717",
+    "positions": [
+      0,
+      1,
+      -12,
+      -1
+    ],
+    "pruning_pct": 18.314857186,
+    "retained": 2989676227,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "B0",
+    "workload": "uniform",
+    "design_id": "joint_f2f991d74dfbb2edf7f4475d",
+    "positions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "pruning_pct": 20.027255137,
+    "retained": 2927002462,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "B1",
+    "workload": "uniform",
+    "design_id": "joint_2a11d9ddac3150f3ff64cb1e",
+    "positions": [
+      0,
+      1,
+      4,
+      5,
+      -5
+    ],
+    "pruning_pct": 16.17905,
+    "retained": 3067846770,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "B2",
+    "workload": "uniform",
+    "design_id": "joint_45117f1fcea5facd0fb08e22",
+    "positions": [
+      0,
+      -7,
+      -5
+    ],
+    "pruning_pct": 15.01410541,
+    "retained": 3110483742,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "B3",
+    "workload": "uniform",
+    "design_id": "joint_e91cdfb15b6dc51f464a47d0",
+    "positions": [
+      3,
+      4,
+      5,
+      6,
+      -8,
+      -7,
+      -6,
+      -5
+    ],
+    "pruning_pct": 14.320834208,
+    "retained": 3135857468,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "C4",
+    "workload": "uniform",
+    "design_id": "joint_b21c10f2495eb085e58e16a5",
+    "positions": [
+      1,
+      -6,
+      -5
+    ],
+    "pruning_pct": 15.516436393,
+    "retained": 3092098428,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "OptimizedBloom",
+    "workload": "zipf",
+    "design_id": "OptimizedBloom",
+    "positions": [],
+    "pruning_pct": 14.518079426,
+    "retained": 3128638293,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "A1",
+    "workload": "zipf",
+    "design_id": "joint_3099dbe840247e8492d100aa",
+    "positions": [
+      14,
+      -15,
+      -8
+    ],
+    "pruning_pct": 32.882633415,
+    "retained": 2456495617,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "B0",
+    "workload": "zipf",
+    "design_id": "joint_4e098021cf9ec15699efd082",
+    "positions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "pruning_pct": 13.460734781,
+    "retained": 3167337107,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "B1",
+    "workload": "zipf",
+    "design_id": "joint_ebf5a675722395a558b24a96",
+    "positions": [
+      4,
+      -7,
+      -6,
+      -5
+    ],
+    "pruning_pct": 23.264270929,
+    "retained": 2808527684,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "B2",
+    "workload": "zipf",
+    "design_id": "joint_d38b769d8587d430d51906ec",
+    "positions": [
+      7,
+      -8,
+      -5,
+      -2
+    ],
+    "pruning_pct": 23.982709645,
+    "retained": 2782232827,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "B3",
+    "workload": "zipf",
+    "design_id": "joint_74e0768124ceb50657c0b01a",
+    "positions": [
+      4,
+      6,
+      -6,
+      -5
+    ],
+    "pruning_pct": 16.594017596,
+    "retained": 3052658956,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  },
+  {
+    "group": "C4",
+    "workload": "zipf",
+    "design_id": "joint_6d862556a3321af5ba2d0a88",
+    "positions": [
+      4,
+      5,
+      -6,
+      -5
+    ],
+    "pruning_pct": 15.508496093,
+    "retained": 3092389043,
+    "queries": 10000000,
+    "dataset_rows": 2926705
+  }
+]
