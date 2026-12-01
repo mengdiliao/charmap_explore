@@ -1,5 +1,7 @@
 # Experiment scripts
 
+The main ABC protocol is documented in [Experiment ABC](../docs/experiment-abc.md). Entry point: experiment_abc.py. abc_design.py controls profiles, prompts, samples and validation; abc_api.py handles explicit token counting and generation; abc_evaluation.py invokes the Java ABC evaluator and caches verified results; abc_reporting.py joins candidate provenance, produces summaries and optional PNGs. test_abc.py is offline. The older scripts below are retained for historical reproduction.
+
 ## Experiment 4 — offline profiling
 
 [experiment4.py](experiment4.py) generates descriptive profiles, a matched control prompt and a profiled prompt for one selected full workload (uniform or zipf), with raw prefix/dot-count categories and no external classification file. [test_experiment4.py](test_experiment4.py) provides offline fixture tests. Run instructions: [Experiment 4](../docs/experiment4-simple-profiling.md). The prepare command is offline; generate calls the Anthropic API for the chosen arm. The evaluate command invokes the selected-workload Java evaluator, compares Oracle, optimized Bloom, historical best AI and all 12 profiled proposals, and writes CSV/JSON/Markdown results. Control and random generation are not required.
