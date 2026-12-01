@@ -1,9 +1,10 @@
 # Partition statistics
 
-The Experiment 3 comparison uses OptimizedBloom and one JointCharacterMap per evaluated position combination.
+The ABC comparison and historical Experiment 3 use OptimizedBloom and one JointCharacterMap per evaluated position combination.
 
 | File | Responsibility |
 | --- | --- |
+| [StatisticOperations.java](StatisticOperations.java) | Shared ABC evaluator and JMH construction, query offset calculation and postings intersection. The callers retain their own workload traversal and timers. |
 | [BitmapStatistic.java](BitmapStatistic.java) | Shared bitmap component abstraction, bit-setting logic, transposed partition postings, schema and diagnostic counters. |
 | [BloomFilter.java](BloomFilter.java) | Hashes the complete key; optimalK searches k=1..16 using the standard Bloom FPR approximation. Uses shared hashToBit for each hash position. |
 | [JointCharacterMap.java](JointCharacterMap.java) | Projects selected positions (including MISSING), hashes the resulting sequence via shared FNV-1a, and sets/tests one bit per key. Also supports earlier pair/tuple4 variants. |

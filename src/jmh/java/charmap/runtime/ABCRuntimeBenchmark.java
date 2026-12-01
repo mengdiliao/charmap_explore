@@ -1,7 +1,6 @@
 package charmap.runtime;
 
 import charmap.data.PartitionLayout;
-import charmap.hashing.HashUtils;
 import charmap.statistics.*;
 import org.openjdk.jmh.annotations.*;
 import java.nio.charset.StandardCharsets;
@@ -27,26 +26,13 @@ public class ABCRuntimeBenchmark {
             Arrays.stream(p).anyMatch(x->x< -16||x>15))throw new IllegalArgumentException("Invalid positions: "+spec);
         return p;
     }
-    static BitmapStatistic build(List<String> keys,int p,int b,int[] pos){
-        int np=(keys.size()+p-1)/p,nw=(np+63)/64;
-        boolean bloom=pos.length==0;
-        BitmapStatistic c=bloom?new BloomFilter("bloom",b,BloomFilter.optimalK(p,b),nw):
-            new JointCharacterMap("joint","joint",b,0,0,nw,pos);
-        for(int i=0;i<keys.size();i++){
-            String key=keys.get(i);
-            c.add(key,bloom?HashUtils.fnv1a(key):0,i/p);
-        }
-        return c;
-    }
     static long prune(BitmapStatistic c,List<String> queries,int[] offsets){
         long retained=0;
         boolean bloom=c.kind.equals("bloom");
         for(String key:queries){
-            long hash=bloom?HashUtils.fnv1a(key):0;
-            for(int j=0;j<c.k;j++)offsets[j]=c.bit(key,hash,j)*c.nw;
+            StatisticOperations.prepareOffsets(c,bloom,key,offsets);
             for(int word=0;word<c.nw;word++){
-                long bits=-1L;
-                for(int off:offsets)bits&=c.post[off+word];
+                long bits=StatisticOperations.retainedWord(c,offsets,word);
                 retained+=Long.bitCount(bits);
             }
         }
@@ -79,7 +65,7 @@ public class ABCRuntimeBenchmark {
         int[] offsets;
         @Setup(Level.Trial) public void setup()throws Exception{
             if(!Set.of("uniform","zipf").contains(workload))throw new IllegalArgumentException("Invalid workload");
-            statistic=build(keys(dataDir,seed),partitionSize,budget,positions(design));
+            statistic=StatisticOperations.build(keys(dataDir,seed),partitionSize,budget,positions(design));
             // Preserve occurrence order and repetitions. No file I/O or frequency compression in the timer.
             queries=Files.readAllLines(Path.of(dataDir,"queries_"+workload+".txt"),StandardCharsets.US_ASCII);
             if(queries.isEmpty())throw new IllegalArgumentException("Empty workload");
@@ -89,7 +75,7 @@ public class ABCRuntimeBenchmark {
         }
     }
     @Benchmark public BitmapStatistic construction(BuildState s){
-        return build(s.stored,s.partitionSize,s.budget,s.pos);
+        return StatisticOperations.build(s.stored,s.partitionSize,s.budget,s.pos);
     }
     @Benchmark public long pruning(QueryState s){
         return prune(s.statistic,s.queries,s.offsets);

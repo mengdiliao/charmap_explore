@@ -55,7 +55,7 @@ python3 scripts/experiment_abc.py runtime --out runs/experiment_abc
 
 No Anthropic credentials are needed. The command automatically selects the observed best valid candidate per workload from A1 (all 96 random fixed-k proposals), B0 (A3), B1, B2, B3 and C4, plus optimized Bloom. Selection is based only on pruning performance, never on runtime. This is a representative-winner comparison; A1 has a larger search budget than the 12-candidate AI conditions, and these selected designs are not unbiased samples of each method. Oracle is not a deployed fixed-budget statistic and is excluded from runtime comparison. Reference Joint CM is not a baseline.
 
-The Java JMH source set is separate from the main evaluator. Identical position combinations share one construction measurement; identical design/workload pairs share one pruning measurement. Per-group associations are preserved in targets.json and runtime_comparison.csv.
+The Java JMH source set is separate from the main evaluator. Both use the same StatisticOperations primitives for construction, query hashing/offsets and bitmap intersection; only their workload traversal, measurement and diagnostics differ. Identical position combinations share one construction measurement; identical design/workload pairs share one pruning measurement. Per-group associations are preserved in targets.json and runtime_comparison.csv.
 
 | Parameter | Default |
 | --- | --- |

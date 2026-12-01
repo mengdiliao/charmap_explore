@@ -60,11 +60,7 @@ public final class ABCBenchmark {
     private void evaluate(Design design,PrintWriter csv)throws IOException{
         boolean bloom=design.id.equals("OptimizedBloom");
         long start=System.nanoTime();
-        BitmapStatistic c=bloom?new BloomFilter("bloom",b,BloomFilter.optimalK(p,b),nw):
-            new JointCharacterMap("joint","joint",b,0,0,nw,design.positions);
-        for(int i=0;i<d.keys.size();i++){
-            String s=d.keys.get(i);c.add(s,bloom?HashUtils.fnv1a(s):0,i/p);
-        }
+        BitmapStatistic c=StatisticOperations.build(d.keys,p,b,design.positions);
         long build=System.nanoTime()-start;
         start=System.nanoTime();
         long meta=MetadataSerializer.write(out.resolve(design.id+".bin"),np,nw,b,bloom?"OptimizedBloom":"JointCM",new BitmapStatistic[]{c});
@@ -78,11 +74,10 @@ public final class ABCBenchmark {
             for(var entry:d.records.entrySet()){
                 var rec=entry.getValue();long freq=rec.freq[w];if(freq==0)continue;
                 distinct[w]++;
-                String key=entry.getKey();long hash=bloom?HashUtils.fnv1a(key):0;
-                for(int j=0;j<c.k;j++)offsets[j]=c.bit(key,hash,j)*nw;
+                StatisticOperations.prepareOffsets(c,bloom,entry.getKey(),offsets);
                 long count=0;boolean present=false;
                 for(int word=0;word<nw;word++){
-                    long bits=-1L;for(int off:offsets)bits&=c.post[off+word];
+                    long bits=StatisticOperations.retainedWord(c,offsets,word);
                     count+=Long.bitCount(bits);
                     if(rec.pid>=0&&word==rec.pid/64)present=(bits&(1L<<(rec.pid%64)))!=0;
                 }
