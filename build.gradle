@@ -74,3 +74,30 @@ experiment('abcEvaluator', 'ABCEvaluator', {
      prop('candidates', 'runs/experiment_abc/designs.tsv'),
      p(), budget(), prop('seed', '55')]
 }, 'Evaluate ABC candidates on requested full workloads with isolated timing.')
+
+ // JMH is isolated from the main evaluator and historical experiments.
+sourceSets {
+    jmh {
+        java.srcDir 'src/jmh/java'
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+dependencies {
+    jmhImplementation 'org.openjdk.jmh:jmh-core:1.37'
+    jmhAnnotationProcessor 'org.openjdk.jmh:jmh-generator-annprocess:1.37'
+}
+tasks.register('abcRuntime', JavaExec) {
+    group = 'experiments'
+    description = 'Run JMH on one frozen representative design set.'
+    dependsOn tasks.named('jmhClasses')
+    classpath = sourceSets.jmh.runtimeClasspath
+    mainClass = 'charmap.runtime.ABCRuntimeMain'
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    args prop('dataDir','data/shalla'), prop('runtimeDesigns',''),
+         prop('runtimeOutput',''), p(), budget(), prop('seed','55'),
+         prop('runtimeForks','2'), prop('runtimeWarmup','3'),
+         prop('runtimeIterations','5'), prop('heap','8g')
+}
