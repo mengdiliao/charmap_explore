@@ -148,7 +148,8 @@ def profiles(data, out):
     dp["length_distribution"]=lengths(dl,first)
     for w in WORKLOADS:
         wp=full[w];wp["length_distribution"]=lengths(hist[w],first)
-        if "other" in dp["category_distribution"] or "other" in wp["category_distribution"]:
+        wp["length_summary"]=length_summary(hist[w])  # Internal only; not included by compact().
+        if any("other" in p["category_distribution"] for p in (dp,*full.values())):
             for x in (dp,wp): x["category_distribution"].setdefault("other",{"count":0,"pct":0.0})
             wp["positive_rate_by_category"].setdefault("other",{"positive_count":0,"pct":None})
         save(out/"profiles"/f"{w}_prompt.json",compact(dp,wp))
@@ -167,25 +168,44 @@ def prepare(data,out,sizes,model,allow_unpinned,max_input):
     out.mkdir(parents=True,exist_ok=False)
     times=profiles(data,out)
     start=time.perf_counter()
-    sources={"dataset":prefix(data/"dataset.txt",sizes[-1])}
-    for w in WORKLOADS: sources[w]=prefix(data/f"queries_{w}.txt",sizes[-1])
-    times["prefix_read_seconds"]=time.perf_counter()-start
-    manifest=[]
+    sources={}
+    for source,file in (("dataset","dataset.txt"),*((w,f"queries_{w}.txt") for w in WORKLOADS)):
+        t=time.perf_counter();sources[source]=prefix(data/file,sizes[-1])
+        times[f"prefix_read_{source}_seconds"]=time.perf_counter()-t
+    times["prefix_read_total_seconds"]=time.perf_counter()-start
+    manifest=[];representativeness=[]
+    full_dataset=load(out/"profiles"/"dataset_internal.json")
+    def comparison(source,n,sample,full):
+        cats=set(sample["category_distribution"])|set(full["category_distribution"])
+        delta={c:sample["category_distribution"].get(c,{}).get("pct",0)-full["category_distribution"].get(c,{}).get("pct",0) for c in sorted(cats)}
+        row={"source":source,"records":n,"category_delta_pp":delta,
+             "category_total_variation_pp":sum(map(abs,delta.values()))/2,
+             "mean_length_delta":sample["length_summary"]["mean"]-full["length_summary"]["mean"],
+             "median_length_delta":sample["length_summary"]["median"]-full["length_summary"]["median"]}
+        for name,field in (("top5_prefixes","prefix"),("top5_suffixes","suffix")):
+            if name in full:
+                row[name+"_overlap"]=len({r[field] for r in sample[name]}&{r[field] for r in full[name]})
+        return row
     for n in sizes:
         start=time.perf_counter()
         dataset=sources["dataset"][:n]
         save(out/"samples"/f"dataset_{n}.json",dataset)
-        save(out/"samples"/f"dataset_{n}_internal_profile.json",prefix_profile(dataset))
+        sp=prefix_profile(dataset);save(out/"samples"/f"dataset_{n}_internal_profile.json",sp)
+        representativeness.append(comparison("dataset",n,sp,full_dataset))
         for w in WORKLOADS:
             q=sources[w][:n]
             path=out/"samples"/f"{w}_{n}.json";save(path,q)
+            qp=prefix_profile(q);save(out/"samples"/f"{w}_{n}_internal_profile.json",qp)
+            representativeness.append(comparison(w,n,qp,load(out/"profiles"/f"{w}_internal.json")))
             manifest.append({"workload":w,"records_per_file":n,"dataset_records":len(dataset),
                              "query_occurrences":len(q),"dataset_sha256":digest(out/"samples"/f"dataset_{n}.json"),
                              "query_sha256":digest(path)})
         times[f"sample_{n}_prepare_seconds"]=time.perf_counter()-start
     save(out/"sample_manifest.json",manifest)
+    save(out/"sample_representativeness.json",representativeness)
     save(out/"random_candidates.json",random_candidates())
     for c in plan:
+        start=time.perf_counter()
         folder=out/"conditions"/c["id"];folder.mkdir(parents=True)
         w=c["workloads"][0]
         profile=load(out/"profiles"/f"{w}_prompt.json") if c["profile"] else None
@@ -193,6 +213,7 @@ def prepare(data,out,sizes,model,allow_unpinned,max_input):
         samples={"dataset_samples":sources["dataset"][:n],"query_samples":sources[w][:n]} if n else None
         prompt=folder/"prompt.txt";prompt.write_text(render_prompt(c,profile,samples),encoding="utf-8")
         c["prompt_sha256"]=digest(prompt)
+        times[f"prompt_{c['id']}_seconds"]=time.perf_counter()-start
     if {name:digest(data/name) for name in EXPECTED}!=hashes:
         raise ValueError("Inputs changed during preparation")
     save(out/"config.json",{"version":"abc-v1","data_dir":str(data),"input_sha256":hashes,

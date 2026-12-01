@@ -46,12 +46,12 @@ public final class ABCBenchmark {
         var designs=designs(path);
         Files.createDirectory(out);
         try(var csv=ResultWriter.writer(out.resolve("results.csv"))){
-            csv.println("workload,algorithm,positions,character_count,partition_size,budget_bytes,nominal_bpk,partitions,dataset_rows,queries,global_positive,global_negative,query_partition_pairs,oracle_retained,retained,false_positive_pairs,false_negatives,pruning_pct,positive_pruning_pct,negative_pruning_pct,exact_joint_pruning_pct,projection_loss_pp,hashing_loss_pp,mean_token_ndv,mean_saturation_pct,collision_excess_pct,bloom_k,metadata_total_bytes,bitmap_payload_bytes,shared_metadata_bytes,actual_bpk,construction_seconds,pruning_seconds,diagnostics_seconds,serialization_seconds,distinct_queries_evaluated,load_seconds,partition_seconds");
+            csv.println("workload,algorithm,positions,character_count,partition_size,budget_bytes,nominal_bpk,partitions,dataset_rows,queries,global_positive,global_negative,query_partition_pairs,oracle_retained,retained,false_positive_pairs,false_negatives,pruning_pct,positive_pruning_pct,negative_pruning_pct,exact_joint_pruning_pct,projection_loss_pp,hashing_loss_pp,mean_token_ndv,mean_saturation_pct,collision_excess_pct,bloom_k,metadata_total_bytes,bitmap_payload_bytes,shared_metadata_bytes,actual_bpk,construction_seconds,pruning_seconds,diagnostics_seconds,correctness_seconds,serialization_seconds,distinct_queries_evaluated,load_seconds,partition_seconds");
             for(int w=0;w<2;w++){
                 long q=d.queries[w],positive=d.positive[w],negative=q-positive,pairs=q*np;
                 ResultWriter.row(csv,LoadedData.WORK[w],"Oracle","","",p,b,8.0*b/p,np,d.keys.size(),q,positive,negative,pairs,positive,positive,0,0,
                     ResultWriter.pct(pairs-positive,pairs),positive==0?"":ResultWriter.pct(positive*np-positive,positive*np),negative==0?"":100.0,
-                    "","","","","","","","","","","","","","","","",sec(loadNs),sec(partitionNs));
+                    "","","","","","","","","","","","","","","","","",sec(loadNs),sec(partitionNs));
             }
             for(Design design:designs){evaluate(design,csv);csv.flush();}
             if(csv.checkError())throw new IOException("CSV write failed");
@@ -94,11 +94,13 @@ public final class ABCBenchmark {
             if(fn[w]!=0)throw new IllegalStateException("False negative: "+design.id+" "+LoadedData.WORK[w]);
         }
         // Full stored-key check, including keys not observed in either workload.
+        start=System.nanoTime();
         for(int i=0;i<d.keys.size();i++){
             String key=d.keys.get(i);int pid=i/p;long h=bloom?HashUtils.fnv1a(key):0;
             for(int j=0;j<c.k;j++)if((c.post[c.bit(key,h,j)*nw+pid/64]&(1L<<(pid%64)))==0)
                 throw new IllegalStateException("Stored-key false negative: "+design.id);
         }
+        long correctness=System.nanoTime()-start;
         start=System.nanoTime();JointDiagnostics.collect(c,d,p);long diagnostic=System.nanoTime()-start;
         long payload=(long)np*b;
         for(int w=0;w<2;w++){
@@ -115,7 +117,7 @@ public final class ABCBenchmark {
                 bloom?"":ResultWriter.pct(ret-c.exact[w],pairs),
                 (double)c.ndv/np,ResultWriter.pct(c.occupied,(long)b*8*np),
                 c.k==1?ResultWriter.pct(c.ndv-c.occupied,c.ndv):"",bloom?c.k:"",
-                meta,payload,meta-payload,8.0*meta/d.keys.size(),sec(build),sec(pruneNs[w]),sec(diagnostic),sec(serialization),
+                meta,payload,meta-payload,8.0*meta/d.keys.size(),sec(build),sec(pruneNs[w]),sec(diagnostic),sec(correctness),sec(serialization),
                 distinct[w],sec(loadNs),sec(partitionNs));
         }
     }

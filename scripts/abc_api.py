@@ -28,6 +28,7 @@ def count_tokens(out,cfg,c):
         return r
     payload=body(cfg,(folder/"prompt.txt").read_text(encoding="utf-8"))
     start=time.perf_counter()
+    payload.pop("output_config",None)  # Count the complete textual request; effort is a generation option.
     with urlopen(request("messages/count_tokens",payload),timeout=300) as response:
         raw=json.load(response)
     count=int(raw["input_tokens"])
@@ -80,16 +81,23 @@ def validate_saved(out,c):
     save(run/"validated.json",result)
     return result
 
-def generate(out,cfg,c):
-    folder=out/"conditions"/c["id"]
-    if (folder/"generation").exists():
-        raise ValueError("Generation attempt already exists; preserve it, do not silently retry")
+def generate(out,cfg,c,retry_failed=False):
+    folder=out/"conditions"/c["id"]; previous=folder/"generation"
+    if previous.exists():
+        meta=load(previous/"generation.json") if (previous/"generation.json").exists() else {}
+        if not retry_failed or meta.get("status")!="failed" or (previous/"response.txt").exists():
+            raise ValueError("Generation attempt already exists; only failed transport attempts can be explicitly retried")
+    elif retry_failed:
+        raise ValueError("No previous failed attempt")
     counted=count_tokens(out,cfg,c)
     if not counted["within_budget"]:raise ValueError("Input exceeds configured context budget; prepare a new run with revised sizes")
     # Check credentials before reserving an attempt.
     payload=body(cfg,(folder/"prompt.txt").read_text(encoding="utf-8"))
     payload.update(max_tokens=cfg["max_output_tokens"],stream=True)
     req=request("messages",payload)
+    if previous.exists():
+        archive=folder/"failed_attempts"/str(time.time_ns());archive.parent.mkdir(exist_ok=True)
+        previous.rename(archive)
     run=folder/"generation";run.mkdir()
     save(run/"request.json",{"condition":c["id"],"model":cfg["model"],"effort":cfg["effort"],
         "max_tokens":cfg["max_output_tokens"],"prompt_sha256":c["prompt_sha256"],

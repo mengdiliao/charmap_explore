@@ -21,6 +21,8 @@ def main():
         if name in ("count-tokens","generate","validate","evaluate"):
             a.add_argument("--condition",required=name in ("generate","validate"),default="all",
                            help="Exact ID from list; A/B/C/all for count/evaluate, A1 or A1_kN for evaluate")
+        if name=="generate":
+            a.add_argument("--retry-failed",action="store_true",help="Archive a failed transport attempt and explicitly make another paid request")
         if name=="evaluate":
             a.add_argument("--data",type=Path,help="Relocated input directory; hashes must match")
             a.add_argument("--heap",default="8g")
@@ -44,7 +46,7 @@ def main():
     elif args.command in ("generate","validate"):
         selected=select_conditions(cfg,args.condition)
         if len(selected)!=1 or selected[0]["id"]!=args.condition:parser.error("Provide one exact condition ID")
-        if args.command=="generate":generate(out,cfg,selected[0])
+        if args.command=="generate":generate(out,cfg,selected[0],args.retry_failed)
         else:print(validate_saved(out,selected[0])["status"])
     elif args.command=="evaluate":
         evaluate(out,cfg,args.condition,args.data or Path(cfg["data_dir"]),args.heap)

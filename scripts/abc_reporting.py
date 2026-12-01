@@ -21,7 +21,7 @@ def usage_cost(usage,rates):
     if ordinary is None or output is None:return None
     creation=usage.get("cache_creation_input_tokens",0) or 0
     read=usage.get("cache_read_input_tokens",0) or 0
-    if creation and rates[2] is None or read and rates[3] is None:return None
+    if (creation and rates[2] is None) or (read and rates[3] is None):return None
     return (ordinary*rates[0]+output*rates[1]+creation*(rates[2] or 0)+read*(rates[3] or 0))/1e6
 
 def report(out,cfg,plots=False,rates=None):
@@ -50,7 +50,8 @@ def report(out,cfg,plots=False,rates=None):
                     bloom=cache.get(cache_key("OptimizedBloom",w))
                     if bloom:data["delta_vs_bloom_pp"]=float(result["pruning_pct"])-float(bloom["pruning_pct"])
                 candidates.append(data)
-                groups[(alias,w,k if alias in ("A1","A2") else None)].append(data)
+                fixed_k=int(condition.split("_k")[1]) if alias in ("A1","A2") else None
+                groups[(alias,w,fixed_k)].append(data)
     summaries=[]
     for (group,w,k),g in sorted(groups.items(),key=lambda x:(x[0][0],x[0][1],x[0][2] or 0)):
         v=[float(x["pruning_pct"]) for x in g if x["evaluation_status"]=="evaluated"]
@@ -91,10 +92,15 @@ def report(out,cfg,plots=False,rates=None):
             effects.append({"workload":w,"metric":metric,"profile_without_raw_pp":b1-b0,
                 "raw_without_profile_pp":b2-b0,"profile_with_raw_pp":b3-b2,"raw_with_profile_pp":b3-b1,
                 "interaction_pp":(b3-b2)-(b1-b0)})
-    overheads=[]
+    overheads=[];failed_attempts=[]
     status_by={s["condition"]:s for s in statuses}
     for c in cfg["conditions"]:
         folder=out/"conditions"/c["id"];run=folder/"generation"
+        for attempt in sorted((folder/"failed_attempts").glob("*/generation.json")):
+            failed=load(attempt)
+            failed_attempts.append({"condition":c["id"],"attempt":attempt.parent.name,
+                                    "status":failed.get("status"),"elapsed_seconds":failed.get("elapsed_seconds"),
+                                    "error":failed.get("error"),"cost_usd":None})
         count=load(folder/"token_count.json") if (folder/"token_count.json").exists() else {}
         meta=load(run/"generation.json") if (run/"generation.json").exists() else {}
         usage=meta.get("usage",{})
@@ -109,7 +115,7 @@ def report(out,cfg,plots=False,rates=None):
             "estimated_cost_usd":usage_cost(usage,rates)})
     for name,data in (("candidate_results",candidates),("baseline_results",baselines),
                       ("condition_summary",summaries),("condition_status",statuses),
-                      ("matched_random",matched),("factorial_effects",effects),("ai_overheads",overheads)):
+                      ("matched_random",matched),("factorial_effects",effects),("ai_overheads",overheads),("failed_attempts",failed_attempts)):
         write_csv(report_dir/(name+".csv"),data)
     write_csv(report_dir/"preparation_overheads.csv",
               [{"operation":k,"seconds":v} for k,v in cfg["timing_seconds"].items()])

@@ -10,6 +10,8 @@ from abc_design import (ROOT, WORKLOADS, aliases, config, design_id, digest,
                         load, save, select_conditions, verify_inputs, validate_candidates)
 
 def read_candidates(out,cfg,selection="all",require=False):
+    if selection.startswith("A1") and selection not in {"A1",*(f"A1_k{k}" for k in range(1,9))}:
+        raise ValueError("Unknown random condition: "+selection)
     selected=select_conditions(cfg,selection) if not selection.startswith("A1") else []
     random=load(out/"random_candidates.json")
     rows=[r for r in random if selection in ("all","A","A1") or selection==r["condition"]]
