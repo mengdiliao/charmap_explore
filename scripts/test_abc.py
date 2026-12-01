@@ -28,7 +28,7 @@ def sse(text):
 
 class ABCDesignTest(unittest.TestCase):
     def test_plan_and_random(self):
-        plan=condition_plan([2000,8000,32000,64000])
+        plan=condition_plan([2000,8000,16000,32000])
         self.assertEqual(len(plan),21)
         self.assertEqual(sum(c["sample_size"]==8000 for c in plan),4)
         random=random_candidates()

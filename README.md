@@ -16,7 +16,7 @@ All experiments use the same pinned Shalla dataset, full Uniform and Zipfian que
 | --- | --- | --- |
 | [A — Representation Search Space](docs/experiment-abc.md#experiment-a) | Fixed/free character count; random/AI selection | 12 candidates per fixed k (1–8); 12 free-k AI candidates |
 | [B — Information Source](docs/experiment-abc.md#experiment-b) | Statistical characteristics and raw samples | 2×2 factorial, 12 candidates per condition |
-| [C — Information Quantity](docs/experiment-abc.md#experiment-c) | Number of raw records per file | 0 / 2K / 8K / 32K / 64K |
+| [C — Information Quantity](docs/experiment-abc.md#experiment-c) | Number of raw records per file | 0 / 2K / 8K / 16K / 32K |
 
 Oracle, optimized Bloom and random combinations serve as controls. The historical fixed Reference Joint CM is not a main-experiment baseline. There are 21 planned generation requests, 348 proposals, and 552 candidate-workload evaluations before deduplication (excluding baselines). A3 is reused as B0/C0; B2 is reused as C2.
 
@@ -38,7 +38,7 @@ python3 scripts/experiment_abc.py evaluate --out runs/experiment_abc --condition
 python3 scripts/experiment_abc.py report --out runs/experiment_abc
 ```
 
-See the [complete experimental protocol and command sequence](docs/experiment-abc.md) before generating any solutions. Token preflight must pass; if 64K exceeds the cap, prepare a new run with revised sample sizes before generation. No API key, sample or new results should be committed to Git. The new implementation has no experimental results yet.
+See the [complete experimental protocol and command sequence](docs/experiment-abc.md) before generating any solutions. Token preflight must pass; if any prompt exceeds the cap, prepare a new run with revised sample sizes before generation. No API key, sample or new results should be committed to Git. The new implementation has no experimental results yet.
 
 ## Code
 

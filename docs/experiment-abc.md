@@ -46,10 +46,10 @@ Information Quantity — primarily RQ1/RQ3.
 | C0 | 0 | 0 | 0 (B0) |
 | C1 | 2,000 | 4,000 | 2 |
 | C2 | 8,000 | 16,000 | 0 (B2) |
-| C3 | 32,000 | 64,000 | 2 |
-| C4 | 64,000 | 128,000 | 2 |
+| C3 | 16,000 | 32,000 | 2 |
+| C4 | 32,000 | 64,000 | 2 |
 
-Raw sample sizes are record counts, not fixed token counts. Each level uses the first n records of the original dataset.txt and the target query file in existing order, without shuffle, normalization, random subsampling or query deduplication. Dataset prefix is shared between workloads. Samples are nested. Compact JSON arrays of strings only; no membership labels or computed statistics. Raw observations are explicitly partial: absence from the sampled dataset is not a negative label. The original stored dataset uses source order, not a randomized order; prefix samples may be biased. Offline sample_representativeness.json compares categories and mean/median lengths with full-file profiles, plus dataset prefix/suffix top-five overlap. It is not sent to AI or used to silently change sampling. This is a fixed-prefix sensitivity study, not a random sampling or generalization study.
+Raw sample sizes are record counts, not fixed token counts. The default levels are 2,000, 8,000, 16,000 and 32,000 per file. The previously planned 64,000-record level was removed after local token counting exceeded the input budget; the revised levels passed the user's local preflight. Each level uses the first n records of the original dataset.txt and the target query file in existing order, without shuffle, normalization, random subsampling or query deduplication. Dataset prefix is shared between workloads. Samples are nested. Compact JSON arrays of strings only; no membership labels or computed statistics. Raw observations are explicitly partial: absence from the sampled dataset is not a negative label. The original stored dataset uses source order, not a randomized order; prefix samples may be biased. Offline sample_representativeness.json compares categories and mean/median lengths with full-file profiles, plus dataset prefix/suffix top-five overlap. It is not sent to AI or used to silently change sampling. This is a fixed-prefix sensitivity study, not a random sampling or generalization study.
 
 Token counting estimates complete input size before generation; the configured conservative cap is 800,000 input tokens, with 1,000,000 context and 16,000 maximum output tokens. Generation refuses an out-of-budget prompt. Model availability, account context limits, current API settings and data-use permissions must be checked before using real data. If a level exceeds budget, create a fresh run with four explicitly revised ascending sizes, consistent across both workloads; the second size remains B2/B3/C2. Do not truncate different workload samples independently. No calls are made automatically by preparation or evaluation.
 
@@ -70,7 +70,7 @@ Prepare is offline and refuses an existing output directory. It verifies source 
 # Set ANTHROPIC_API_KEY in the shell, never in the repo.
 python3 scripts/experiment_abc.py count-tokens --out runs/experiment_abc --condition all
 # Example if the largest level is too big (choose only after measuring):
-# python3 scripts/experiment_abc.py prepare --out runs/experiment_abc_revised --sample-sizes 2000 8000 32000 48000
+# python3 scripts/experiment_abc.py prepare --out runs/experiment_abc_revised --sample-sizes 2000 8000 16000 24000
 ~~~
 
 Default model is claude-opus-5-5, effort high, max output 16000, no explicit caching or iterative feedback. All model settings fixed at preparation. Override --model during prepare only if necessary, consistently for all conditions. Token counts are cached for the frozen prompt/model; actual usage is recorded from generation. The count API does not produce candidate responses. Each generate command requests one paid response for one exact condition ID. Streaming SSE is preserved; generation failures and invalid/duplicate/missing proposals are recorded and not silently replaced. A failed transport attempt with no complete response may be archived and explicitly retried using --retry-failed; it may already have incurred charges, and is no longer a strict single-attempt experiment. A valid or invalid completed response cannot be regenerated in that run. Use a new run for a deliberately independent replicate.

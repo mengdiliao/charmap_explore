@@ -15,7 +15,7 @@ from experiment4 import (CATEGORIES, category, category_counts, dataset_profile,
 
 POSITIONS = tuple(range(16)) + tuple(range(-16, 0))
 WORKLOADS = ("uniform", "zipf")
-DEFAULT_SIZES = (2000, 8000, 32000, 64000)
+DEFAULT_SIZES = (2000, 8000, 16000, 32000)
 CANDIDATES = 12
 P, B, PARTITION_SEED, RANDOM_SEED = 8000, 512, 55, 42
 MODEL = "claude-opus-5-5"
