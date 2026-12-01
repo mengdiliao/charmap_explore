@@ -7,7 +7,7 @@ A2_k5,A2,uniform;zipf,0,False,complete,617,True,0.18607587506994605,617,1557,818
 A2_k6,A2,uniform;zipf,0,False,complete,617,True,0.2098296657204628,617,1317,629,688,128000,end_turn,0,0,12.982389125041664,0.0016713747754693031,claude-opus-5-5,
 A2_k7,A2,uniform;zipf,0,False,complete,617,True,0.18871279200538993,617,1480,692,788,128000,end_turn,0,0,15.595230415929109,0.0022898749448359013,claude-opus-5-5,
 A2_k8,A2,uniform;zipf,0,False,complete,617,True,0.18257954204455018,617,1437,707,730,128000,end_turn,0,0,13.3864114577882,0.001613333821296692,claude-opus-5-5,
-A3,A3,uniform;zipf,0,False,not_generated,624,True,0.20246966695412993,,,,,128000,,,,,,,
+A3,A3,uniform;zipf,0,False,complete,624,True,0.20246966695412993,624,1459,813,646,128000,end_turn,0,0,16.611145041882992,0.00220579095184803,claude-opus-5-5,
 B1_uniform,B1,uniform,0,True,not_generated,1847,True,0.19476212467998266,,,,,128000,,,,,,,
 B1_zipf,B1,zipf,0,True,not_generated,1836,True,0.2907755421474576,,,,,128000,,,,,,,
 B2_uniform,B2,uniform,8000,False,not_generated,187925,True,0.38761529233306646,,,,,128000,,,,,,,
