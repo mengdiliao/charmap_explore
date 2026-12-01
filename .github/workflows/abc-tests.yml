@@ -17,6 +17,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Install plotting test dependency
+        run: python3 -m pip install 'matplotlib>=3.9,<4'
       - name: Python unit and mock API tests
         run: python3 -m unittest discover -s scripts -p 'test_abc.py' -v
       - name: Java tests

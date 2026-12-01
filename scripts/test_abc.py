@@ -148,6 +148,101 @@ class ABCDesignTest(unittest.TestCase):
             (out/"conditions/A3/prompt.txt").write_text("modified")
             with self.assertRaises(ValueError):config(out)
 
+    def test_reporting_string_cache_and_partial_plots(self):
+        import csv
+        from abc_reporting import report
+        from matplotlib.figure import Figure
+        from math import isnan
+
+        random_rows=random_candidates()
+        ai=[{**r,"id":r["id"].replace("A1","A2"),"condition":r["condition"].replace("A1","A2")}
+            for r in random_rows]
+        chosen=[r for k,n in ((2,1),(3,4),(4,6),(6,1))
+                for r in [x for x in random_rows if len(x["positions"])==k][:n]]
+        free=[{**r,"condition":"A3","id":f"A3_{i:02d}"} for i,r in enumerate(chosen,1)]
+        rows=random_rows+ai+free
+        sizes=[2000,8000,16000,32000]
+        cfg={"sample_sizes":sizes,"conditions":condition_plan(sizes),"timing_seconds":{},
+             "max_output_tokens":128000}
+        cache={}
+        for i,r in enumerate(random_rows):
+            id=design_id(r["positions"]);k=len(r["positions"])
+            for w in WORKLOADS:
+                # Match the real Java CSV cache: numeric fields are strings.
+                cache[cache_key(id,w)]={"algorithm":id,"workload":w,"character_count":str(k),
+                    "retained":str(100-i),"pruning_pct":str(i/10),"hashing_loss_pp":"5",
+                    "projection_loss_pp":str(95-i/10),"construction_seconds":"1",
+                    "pruning_seconds":"2","metadata_total_bytes":"100"}
+        figures={}
+        original=Figure.savefig
+        def inspect(fig,filename,*args,**kwargs):
+            name=Path(filename).name
+            figures[name]={"points":[sum(len(c.get_offsets()) for c in ax.collections) for ax in fig.axes],
+                           "bars":[[p.get_height() for p in ax.patches] for ax in fig.axes],
+                           "lines":[[list(line.get_ydata()) for line in ax.lines] for ax in fig.axes]}
+            return original(fig,filename,*args,**kwargs)
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp);folder=out/"report";folder.mkdir()
+            (folder/"B_performance_uniform.png").write_bytes(b"stale")
+            (folder/"C_generation_cost.png").write_bytes(b"stale")
+            (folder/"manual.png").write_bytes(b"preserve")
+            with patch("abc_reporting.read_cache",return_value=cache), \
+                 patch.object(Figure,"savefig",autospec=True,side_effect=inspect), \
+                 patch("abc_reporting.read_candidates",return_value=(rows,[])):
+                report(out,cfg,plots=True)
+            with (folder/"candidate_results.csv").open(newline="") as f:
+                results=list(csv.DictReader(f))
+            self.assertEqual(len(results),456)
+            self.assertTrue(all(r["evaluation_status"]=="evaluated" for r in results))
+            with (folder/"matched_random.csv").open(newline="") as f:
+                matched=list(csv.DictReader(f))
+            self.assertEqual({(r["group"],r["workload"]) for r in matched},
+                             {("A3",w) for w in WORKLOADS})
+            self.assertEqual(len(matched),2)
+            for r in matched:
+                self.assertEqual(r["candidate_count"],"12")
+                self.assertEqual(r["k_counts"],"{2: 1, 3: 4, 4: 6, 6: 1}")
+                self.assertEqual(r["resamples"],"1000")
+            for w in WORKLOADS:
+                self.assertEqual(figures[f"A_fixed_k_{w}.png"]["points"],[192])
+                self.assertEqual([len(x) for x in figures[f"A_information_loss_{w}.png"]["bars"]],[24,24])
+                self.assertEqual(figures[f"A_free_k_{w}.png"]["bars"],[[0,1,4,6,0,1,0,0]])
+            self.assertEqual(len(figures),6)
+            self.assertEqual(len(list(folder.glob("A_*.png"))),6)
+            self.assertFalse(list(folder.glob("B_*.png")))
+            self.assertFalse(list(folder.glob("C_*.png")))
+            self.assertEqual((folder/"manual.png").read_bytes(),b"preserve")
+            # A partial B/C run: B2 supplies a new measured condition, C2 is its alias.
+            b2=[{**r,"condition":"B2_uniform","id":f"B2_uniform_{i:02d}","workloads":["uniform"]}
+                for i,r in enumerate(chosen,1)]
+            for condition,tokens in (("A3",624),("B2_uniform",10000)):
+                run=out/"conditions"/condition/"generation";run.mkdir(parents=True)
+                save(run/"generation.json",{"usage":{"input_tokens":tokens,"output_tokens":100},
+                                            "elapsed_seconds":2,"stop_reason":"end_turn"})
+            figures.clear()
+            with patch("abc_reporting.read_cache",return_value=cache), \
+                 patch.object(Figure,"savefig",autospec=True,side_effect=inspect), \
+                 patch("abc_reporting.read_candidates",return_value=(rows+b2,[])):
+                report(out,cfg,plots=True)
+            self.assertIn("B_performance_uniform.png",figures)
+            self.assertIn("B_information_loss_uniform.png",figures)
+            self.assertIn("B_input_tokens_uniform.png",figures)
+            self.assertIn("C_performance_uniform.png",figures)
+            self.assertNotIn("B_performance_zipf.png",figures)
+            self.assertNotIn("B_interaction_uniform.png",figures)
+            self.assertNotIn("C_generation_cost.png",figures)
+            y=figures["C_input_tokens.png"]["lines"][0][0]
+            self.assertEqual(y[0],624)
+            self.assertEqual(y[2],10000)
+            self.assertTrue(all(isnan(y[i]) for i in (1,3,4)))
+            # No evaluated candidates: obsolete A figures must not survive.
+            with patch("abc_reporting.read_cache",return_value={}), \
+                 patch("abc_reporting.read_candidates",return_value=(random_rows,[])):
+                report(out,cfg,plots=True)
+            self.assertFalse(list(folder.glob("A_*.png")))
+            self.assertFalse(list(folder.glob("*performance*.png")))
+            self.assertTrue((folder/"manual.png").exists())
+
     def test_runtime_selection_dedup(self):
         rows=[{"condition":"A1_k1","positions":[0],"workloads":list(WORKLOADS),"status":"valid"},
               {"condition":"A3","positions":[0],"workloads":list(WORKLOADS),"status":"valid"}]
