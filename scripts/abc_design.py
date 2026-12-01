@@ -19,7 +19,7 @@ DEFAULT_SIZES = (2000, 8000, 16000, 32000)
 CANDIDATES = 12
 P, B, PARTITION_SEED, RANDOM_SEED = 8000, 512, 55, 42
 MODEL = "claude-opus-5-5"
-EFFORT, MAX_OUTPUT, CONTEXT_LIMIT, MAX_INPUT = "high", 16000, 1000000, 800000
+EFFORT, MAX_OUTPUT, CONTEXT_LIMIT, MAX_INPUT = "high", 128000, 1000000, 800000
 BASIC = """Design a conservative partition-pruning statistic for equality queries on ASCII string identifiers.
 The stored keys and query keys are strings such as URLs, domain names and IPv4 addresses.
 A query key may or may not be present in the complete dataset. Optimize overall frequency-weighted query-partition pruning. Each query occurrence has equal weight.
@@ -253,3 +253,24 @@ def design_id(positions):
 
 def aliases(group):
     return {"A3":("A3","B0","C0"),"B2":("B2","C2")}.get(group,(group,))
+
+def upgrade_output_budget(out):
+    """Update an ungenerated prepared run without changing prompts or resampling."""
+    cfg=config(out)
+    old=cfg["max_output_tokens"]
+    if old==MAX_OUTPUT:
+        print("Already configured:",MAX_OUTPUT)
+        return
+    if old not in (16000,64000):
+        raise ValueError("Unexpected previous output budget")
+    if any((out/"conditions"/c["id"]/name).exists()
+           for c in cfg["conditions"] for name in ("generation","failed_attempts")):
+        raise ValueError("Cannot change generation settings after an attempt; use a fresh run")
+    if cfg["max_input_tokens"]+MAX_OUTPUT>cfg["context_limit"]:
+        raise ValueError("Output budget conflicts with input cap")
+    backup=out/f"config.before_output_{old}.json"
+    if backup.exists():raise ValueError("Previous configuration backup already exists")
+    save(backup,cfg)
+    cfg["max_output_tokens"]=MAX_OUTPUT
+    tmp=out/"config.json.tmp";save(tmp,cfg);tmp.replace(out/"config.json")
+    print(f"Output budget: {old} -> {MAX_OUTPUT}; prompts and samples unchanged")

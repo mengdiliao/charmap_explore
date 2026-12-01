@@ -9,8 +9,8 @@ from collections import Counter
 import os
 
 from abc_design import (condition_plan, random_candidates, render_prompt, validate_candidates,
-                        prepare, config, load, digest, WORKLOADS)
-from abc_api import consume_sse, count_tokens, generate
+                        prepare, config, load, digest, WORKLOADS, save, upgrade_output_budget)
+from abc_api import consume_sse, count_tokens, generate, token_breakdown
 from abc_evaluation import read_candidates
 
 def event(obj):
@@ -23,7 +23,7 @@ def sse(text):
         {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":"ignore"}},
         {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}},
         {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":text}},
-        {"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"output_tokens":30}},
+        {"type":"message_delta","delta":{"stop_reason":"end_turn"},"usage":{"output_tokens":30,"output_tokens_details":{"thinking_tokens":23}}},
         {"type":"message_stop"}])
 
 class ABCDesignTest(unittest.TestCase):
@@ -59,7 +59,10 @@ class ABCDesignTest(unittest.TestCase):
         log=io.BytesIO()
         text,meta=consume_sse(io.BytesIO(sse('{"candidates":[]}')),log)
         self.assertEqual(text,'{"candidates":[]}')
-        self.assertEqual(meta["usage"],{"input_tokens":123,"output_tokens":30})
+        self.assertEqual(meta["usage"],{"input_tokens":123,"output_tokens":30,"output_tokens_details":{"thinking_tokens":23}})
+        self.assertEqual(meta["thinking_tokens"],23)
+        self.assertEqual(meta["non_thinking_output_tokens"],7)
+        self.assertEqual(token_breakdown({"output_tokens":30}),{"thinking_tokens":None,"non_thinking_output_tokens":None})
         self.assertEqual(meta["stop_reason"],"end_turn")
         with self.assertRaises(RuntimeError):consume_sse(io.BytesIO(b""),io.BytesIO())
 
@@ -74,6 +77,11 @@ class ABCDesignTest(unittest.TestCase):
             prepare(data,out,[1,2,4,8],"fixture",True,800000)
             cfg=config(out);plan={c["id"]:c for c in cfg["conditions"]}
             self.assertEqual(len(plan),21)
+            self.assertEqual(cfg["max_output_tokens"],128000)
+            cfg["max_output_tokens"]=16000;save(out/"config.json",cfg)
+            upgrade_output_budget(out);cfg=config(out)
+            self.assertEqual(cfg["max_output_tokens"],128000)
+            self.assertEqual(load(out/"config.before_output_16000.json")["max_output_tokens"],16000)
             for source,keys in (("dataset",stored),("uniform",uniform),("zipf",zipf)):
                 for n in [1,2,4,8]:self.assertEqual(load(out/"samples"/f"{source}_{n}.json"),keys[:n])
             basic=(out/"conditions/A3/prompt.txt").read_text()
@@ -94,6 +102,10 @@ class ABCDesignTest(unittest.TestCase):
                 with patch("abc_api.urlopen",return_value=io.BytesIO(b'{"input_tokens":100}')):
                     result=count_tokens(out,cfg,plan["A3"])
                     self.assertTrue(result["within_budget"])
+                with patch("abc_api.urlopen",side_effect=AssertionError("cached count should be reused")):
+                    smaller={**cfg,"context_limit":128050}
+                    self.assertFalse(count_tokens(out,smaller,plan["A3"])["within_budget"])
+                    self.assertTrue(count_tokens(out,cfg,plan["A3"])["within_budget"])
                 with patch("abc_api.urlopen",return_value=io.BytesIO(sse(json.dumps(candidates)))):
                     generate(out,cfg,plan["A3"])
                 self.assertEqual(load(out/"conditions/A3/generation/validated.json")["valid"],12)

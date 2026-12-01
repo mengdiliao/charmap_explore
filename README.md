@@ -38,7 +38,7 @@ python3 scripts/experiment_abc.py evaluate --out runs/experiment_abc --condition
 python3 scripts/experiment_abc.py report --out runs/experiment_abc
 ```
 
-See the [complete experimental protocol and command sequence](docs/experiment-abc.md) before generating any solutions. Token preflight must pass; if any prompt exceeds the cap, prepare a new run with revised sample sizes before generation. No API key, sample or new results should be committed to Git. The new implementation has no experimental results yet.
+See the [complete experimental protocol and command sequence](docs/experiment-abc.md) before generating any solutions. The output ceiling is 128,000 tokens (including adaptive thinking), with high effort. For a previously prepared run with no generation attempts, use upgrade-output-budget to update the frozen config without resampling. Token preflight must pass; if any prompt exceeds the cap, prepare a new run with revised sample sizes before generation. No API key, sample or new results should be committed to Git. The new implementation has no experimental results yet.
 
 ## Code
 

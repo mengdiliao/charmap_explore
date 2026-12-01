@@ -25,6 +25,13 @@ def count_tokens(out,cfg,c):
         r=load(path)
         if r["prompt_sha256"]!=c["prompt_sha256"] or r["model"]!=cfg["model"]:
             raise ValueError("Stale token count")
+        # Re-evaluate the cached input count against the current output ceiling.
+        count=r["input_tokens"]
+        r.update(within_budget=count<=cfg["max_input_tokens"] and count+cfg["max_output_tokens"]<=cfg["context_limit"],
+                 max_output_tokens=cfg["max_output_tokens"],max_input_tokens=cfg["max_input_tokens"],
+                 context_limit=cfg["context_limit"])
+        save(path,r)
+        print(c["id"],count,"OK" if r["within_budget"] else "EXCEEDS BUDGET","(cached)")
         return r
     payload=body(cfg,(folder/"prompt.txt").read_text(encoding="utf-8"))
     start=time.perf_counter()
@@ -35,10 +42,21 @@ def count_tokens(out,cfg,c):
     ok=count<=cfg["max_input_tokens"] and count+cfg["max_output_tokens"]<=cfg["context_limit"]
     r={"condition":c["id"],"prompt_sha256":c["prompt_sha256"],"model":cfg["model"],
        "input_tokens":count,"within_budget":ok,"elapsed_seconds":time.perf_counter()-start,
+       "max_output_tokens":cfg["max_output_tokens"],"max_input_tokens":cfg["max_input_tokens"],"context_limit":cfg["context_limit"],
        "api_response":raw}
     save(path,r)
     print(c["id"],count,"OK" if ok else "EXCEEDS BUDGET")
     return r
+
+def token_breakdown(usage):
+    """Use provider-reported internal reasoning counts; never estimate absent fields."""
+    total=usage.get("output_tokens")
+    details=usage.get("output_tokens_details")
+    thinking=details.get("thinking_tokens") if isinstance(details,dict) else None
+    if type(thinking) is not int or type(total) is not int or not 0<=thinking<=total:
+        thinking=None
+    return {"thinking_tokens":thinking,
+            "non_thinking_output_tokens":total-thinking if thinking is not None else None}
 
 def consume_sse(response,log):
     """Keep raw events; accumulate text only, not thinking or reasoning blocks."""
@@ -62,7 +80,7 @@ def consume_sse(response,log):
         elif typ=="message_stop":ended=True
     if not ended:raise RuntimeError("Stream ended before message_stop")
     return "".join(texts[i] for i in sorted(texts)),{"returned_model":model,"usage":usage,
-        "stop_reason":stop,"message_id":message_id}
+        "stop_reason":stop,"message_id":message_id,**token_breakdown(usage)}
 
 def validate_saved(out,c):
     folder=out/"conditions"/c["id"];run=folder/"generation"

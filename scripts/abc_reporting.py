@@ -5,6 +5,7 @@ import random
 import statistics
 from abc_design import WORKLOADS, aliases, design_id, load, save
 from abc_evaluation import read_cache, read_candidates, cache_key
+from abc_api import token_breakdown
 
 def write_csv(path,rows):
     fields=list(dict.fromkeys(k for row in rows for k in row))
@@ -109,6 +110,7 @@ def report(out,cfg,plots=False,rates=None):
             "status":status_by.get(c["id"],{}).get("status"),"estimated_input_tokens":count.get("input_tokens"),
             "within_budget":count.get("within_budget"),"counting_seconds":count.get("elapsed_seconds"),
             "input_tokens":usage.get("input_tokens"),"output_tokens":usage.get("output_tokens"),
+            **token_breakdown(usage),"max_output_tokens":cfg["max_output_tokens"],"stop_reason":meta.get("stop_reason"),
             "cache_creation_input_tokens":usage.get("cache_creation_input_tokens"),
             "cache_read_input_tokens":usage.get("cache_read_input_tokens"),
             "generation_seconds":meta.get("elapsed_seconds"),"returned_model":meta.get("returned_model"),
