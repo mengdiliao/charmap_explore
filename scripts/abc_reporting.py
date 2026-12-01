@@ -1,0 +1,185 @@
+"""Reproducible CSVs, matched random controls and optional PNG figures."""
+from collections import defaultdict, Counter
+import csv
+import random
+import statistics
+from abc_design import WORKLOADS, aliases, design_id, load, save
+from abc_evaluation import read_cache, read_candidates, cache_key
+
+def write_csv(path,rows):
+    fields=list(dict.fromkeys(k for row in rows for k in row))
+    with path.open("w",encoding="utf-8",newline="") as f:
+        if fields:
+            writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader();writer.writerows(rows)
+
+def group_of(condition):
+    return condition.split("_")[0]
+
+def usage_cost(usage,rates):
+    if rates is None:return None
+    ordinary=usage.get("input_tokens");output=usage.get("output_tokens")
+    if ordinary is None or output is None:return None
+    creation=usage.get("cache_creation_input_tokens",0) or 0
+    read=usage.get("cache_read_input_tokens",0) or 0
+    if creation and rates[2] is None or read and rates[3] is None:return None
+    return (ordinary*rates[0]+output*rates[1]+creation*(rates[2] or 0)+read*(rates[3] or 0))/1e6
+
+def report(out,cfg,plots=False,rates=None):
+    rows,statuses=read_candidates(out,cfg)
+    cache=read_cache(out,cfg)
+    report_dir=out/"report";report_dir.mkdir(exist_ok=True)
+    baselines=[cache[cache_key(id,w)] for id in ("Oracle","OptimizedBloom") for w in WORKLOADS
+               if cache_key(id,w) in cache]
+    candidates=[];groups=defaultdict(list)
+    sizes=cfg["sample_sizes"]
+    for row in rows:
+        condition=row["condition"];group=group_of(condition)
+        pos=row.get("positions")
+        for w in row["workloads"]:
+            result=cache.get(cache_key(design_id(pos),w)) if row["status"]=="valid" else None
+            for alias in aliases(group):
+                k=len(pos) if isinstance(pos,list) else None
+                n={"B2":sizes[1],"B3":sizes[1],"C1":sizes[0],"C2":sizes[1],"C3":sizes[2],"C4":sizes[3]}.get(alias,0)
+                data={"group":alias,"source_condition":condition,"proposal_id":row["id"],
+                      "workload":w,"candidate_status":row["status"],
+                      "evaluation_status":"evaluated" if result else "not_evaluated",
+                      "character_count":k,"positions":";".join(map(str,pos)) if isinstance(pos,list) else "",
+                      "sample_records_per_file":n,"reason":row.get("reason"),"validation_error":row.get("error")}
+                if result:
+                    data.update(result)
+                    bloom=cache.get(cache_key("OptimizedBloom",w))
+                    if bloom:data["delta_vs_bloom_pp"]=float(result["pruning_pct"])-float(bloom["pruning_pct"])
+                candidates.append(data)
+                groups[(alias,w,k if alias in ("A1","A2") else None)].append(data)
+    summaries=[]
+    for (group,w,k),g in sorted(groups.items(),key=lambda x:(x[0][0],x[0][1],x[0][2] or 0)):
+        v=[float(x["pruning_pct"]) for x in g if x["evaluation_status"]=="evaluated"]
+        s={"group":group,"workload":w,"fixed_k":k,"sample_records_per_file":g[0]["sample_records_per_file"],
+           "requested":12,"received_rows":len(g),"valid":sum(x["candidate_status"]=="valid" for x in g),
+           "evaluated":len(v)}
+        if v:
+            s.update(mean_pruning_pct=statistics.mean(v),median_pruning_pct=statistics.median(v),
+                     best_observed_pruning_pct=max(v),worst_pruning_pct=min(v),
+                     stddev_pruning_pct=statistics.stdev(v) if len(v)>1 else None,
+                     best_of_12_pruning_pct=max(v) if len(v)==12 else None)
+        summaries.append(s)
+    matched=[];rng=random.Random(42)
+    for (group,w,k),g in sorted(groups.items(),key=lambda x:(x[0][0],x[0][1],x[0][2] or 0)):
+        if group not in ("A3","B1","B2","B3","C1","C3","C4"):continue
+        valid=[x for x in g if x["evaluation_status"]=="evaluated"]
+        counts=Counter(x["character_count"] for x in valid)
+        pools={i:[float(x["pruning_pct"]) for x in groups.get(("A1",w,i),[])
+                  if x["evaluation_status"]=="evaluated"] for i in counts}
+        if not valid or any(len(pools[i])<counts[i] for i in counts):continue
+        best=[];means=[]
+        for _ in range(1000):
+            draw=[v for i,n in counts.items() for v in rng.sample(pools[i],n)]
+            best.append(max(draw));means.append(statistics.mean(draw))
+        matched.append({"group":group,"workload":w,"candidate_count":len(valid),
+                        "k_counts":str(dict(sorted(counts.items()))),"resamples":1000,
+                        "ai_best_observed_pct":max(float(x["pruning_pct"]) for x in valid),
+                        "matched_random_mean_best_pct":statistics.mean(best),
+                        "matched_random_median_best_pct":statistics.median(best),
+                        "matched_random_mean_pct":statistics.mean(means),
+                        "note":"conditional on AI k counts; finite A1 pool; descriptive only"})
+    effects=[]
+    for w in WORKLOADS:
+        by={s["group"]:s for s in summaries if s["workload"]==w and s["group"] in ("B0","B1","B2","B3")}
+        if len(by)!=4 or any(s["evaluated"]!=12 for s in by.values()):continue
+        for metric in ("mean_pruning_pct","best_of_12_pruning_pct"):
+            b0,b1,b2,b3=(by[g][metric] for g in ("B0","B1","B2","B3"))
+            effects.append({"workload":w,"metric":metric,"profile_without_raw_pp":b1-b0,
+                "raw_without_profile_pp":b2-b0,"profile_with_raw_pp":b3-b2,"raw_with_profile_pp":b3-b1,
+                "interaction_pp":(b3-b2)-(b1-b0)})
+    overheads=[]
+    status_by={s["condition"]:s for s in statuses}
+    for c in cfg["conditions"]:
+        folder=out/"conditions"/c["id"];run=folder/"generation"
+        count=load(folder/"token_count.json") if (folder/"token_count.json").exists() else {}
+        meta=load(run/"generation.json") if (run/"generation.json").exists() else {}
+        usage=meta.get("usage",{})
+        overheads.append({"condition":c["id"],"group":c["group"],"workloads":";".join(c["workloads"]),
+            "sample_records_per_file":c["sample_size"],"profile":c["profile"],
+            "status":status_by.get(c["id"],{}).get("status"),"estimated_input_tokens":count.get("input_tokens"),
+            "within_budget":count.get("within_budget"),"counting_seconds":count.get("elapsed_seconds"),
+            "input_tokens":usage.get("input_tokens"),"output_tokens":usage.get("output_tokens"),
+            "cache_creation_input_tokens":usage.get("cache_creation_input_tokens"),
+            "cache_read_input_tokens":usage.get("cache_read_input_tokens"),
+            "generation_seconds":meta.get("elapsed_seconds"),"returned_model":meta.get("returned_model"),
+            "estimated_cost_usd":usage_cost(usage,rates)})
+    for name,data in (("candidate_results",candidates),("baseline_results",baselines),
+                      ("condition_summary",summaries),("condition_status",statuses),
+                      ("matched_random",matched),("factorial_effects",effects),("ai_overheads",overheads)):
+        write_csv(report_dir/(name+".csv"),data)
+    write_csv(report_dir/"preparation_overheads.csv",
+              [{"operation":k,"seconds":v} for k,v in cfg["timing_seconds"].items()])
+    save(report_dir/"report_metadata.json",{"cost_rates_usd_per_million":rates,
+        "cache_rows":len(cache),"proposal_rows_with_aliases":len(candidates),
+        "note":"aliases and shared construction times are not independent costs or evaluations"})
+    if plots:make_plots(report_dir,candidates,summaries,baselines,overheads)
+    print("Reports:",report_dir)
+
+def make_plots(folder,rows,summaries,baselines,overheads):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    def savefig(fig,name):
+        fig.tight_layout();fig.savefig(folder/name,dpi=180);plt.close(fig)
+    def plot_baselines(ax,w):
+        for r in baselines:
+            if r["workload"]==w and r["algorithm"]=="OptimizedBloom":
+                ax.axhline(float(r["pruning_pct"]),color="black",linestyle="--",label="Optimized Bloom")
+    for w in WORKLOADS:
+        fig,ax=plt.subplots(figsize=(8,4))
+        for group,offset,color in (("A1",-.12,"gray"),("A2",.12,"teal")):
+            first=True
+            for k in range(1,9):
+                vals=[float(r["pruning_pct"]) for r in rows if r["group"]==group and r["workload"]==w
+                      and r["character_count"]==k and r["evaluation_status"]=="evaluated"]
+                if vals:
+                    ax.scatter([k+offset]*len(vals),vals,s=17,alpha=.7,color=color,label=group if first else None)
+                    ax.plot([k+offset-.09,k+offset+.09],[statistics.median(vals)]*2,color=color,lw=2)
+                    first=False
+        plot_baselines(ax,w);ax.set(xlabel="Character count",ylabel="Pruning (%)",xticks=range(1,9),title=f"Fixed-k candidate performance — {w}")
+        if ax.get_legend_handles_labels()[0]:ax.legend()
+        savefig(fig,f"A_fixed_k_{w}.png")
+        fig,ax=plt.subplots(figsize=(7,4))
+        free=[r for r in rows if r["group"]=="A3" and r["workload"]==w and r["candidate_status"]=="valid"]
+        ax.bar(range(1,9),[sum(r["character_count"]==k for r in free) for k in range(1,9)])
+        ax.set(xlabel="Selected character count",ylabel="Valid proposals",xticks=range(1,9),title="Basic AI free-k")
+        savefig(fig,f"A_free_k_{w}.png")
+        for label,groups in (("B",["B0","B1","B2","B3"]),("C",["C0","C1","C2","C3","C4"])):
+            fig,ax=plt.subplots(figsize=(8,4))
+            for i,g in enumerate(groups):
+                valid=[r for r in rows if r["group"]==g and r["workload"]==w and r["evaluation_status"]=="evaluated"]
+                vals=[float(r["pruning_pct"]) for r in valid]
+                if vals:
+                    ax.scatter([i]*len(vals),vals,alpha=.6,s=20,color="teal")
+                    ax.plot([i-.15,i+.15],[statistics.mean(vals)]*2,color="black",lw=2)
+            plot_baselines(ax,w)
+            labels=groups if label=="B" else [str(next((r["sample_records_per_file"] for r in rows if r["group"]==g),g)) for g in groups]
+            ax.set(xticks=range(len(groups)),xticklabels=labels,ylabel="Pruning (%)",
+                   xlabel="Information source" if label=="B" else "Sample records per file",title=f"{label} candidate performance — {w}")
+            if ax.get_legend_handles_labels()[0]:ax.legend()
+            savefig(fig,f"{label}_performance_{w}.png")
+        fig,ax=plt.subplots(figsize=(8,4))
+        labels=["B0","B1","B2","B3"]
+        for i,g in enumerate(labels):
+            valid=[r for r in rows if r["group"]==g and r["workload"]==w and r["evaluation_status"]=="evaluated"]
+            if not valid:continue
+            base=0
+            for field,color,lab in (("pruning_pct","teal","Actual pruning"),("hashing_loss_pp","orange","Hashing loss"),("projection_loss_pp","gray","Projection loss")):
+                value=statistics.mean(float(r[field]) for r in valid)
+                ax.bar(i,value,bottom=base,color=color,label=lab if i==0 else None);base+=value
+        ax.set(xticks=range(4),xticklabels=labels,ylabel="Percentage points",title=f"Mean information loss — {w}")
+        if ax.get_legend_handles_labels()[0]:ax.legend()
+        savefig(fig,f"B_information_loss_{w}.png")
+    fig,ax=plt.subplots(figsize=(8,4))
+    for w in WORKLOADS:
+        values=[r for r in overheads if r["group"] in ("A3","B2","C1","C3","C4") and w in r["workloads"].split(";")
+                and r["input_tokens"] is not None]
+        values.sort(key=lambda r:r["sample_records_per_file"])
+        if values:ax.plot([r["sample_records_per_file"] for r in values],[r["input_tokens"] for r in values],marker="o",label=w)
+    ax.set(xlabel="Sample records per file",ylabel="Actual input tokens",title="C — token usage")
+    if ax.get_legend_handles_labels()[0]:ax.legend()
+    savefig(fig,"C_input_tokens.png")
