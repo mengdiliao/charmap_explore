@@ -114,7 +114,7 @@ def report(out,cfg,plots=False,rates=None):
             **token_breakdown(usage),"max_output_tokens":cfg["max_output_tokens"],"stop_reason":meta.get("stop_reason"),
             "cache_creation_input_tokens":usage.get("cache_creation_input_tokens"),
             "cache_read_input_tokens":usage.get("cache_read_input_tokens"),
-            "generation_seconds":meta.get("elapsed_seconds"),"returned_model":meta.get("returned_model"),
+            "generation_seconds":meta.get("elapsed_seconds"),"validation_seconds":meta.get("validation_seconds"),"returned_model":meta.get("returned_model"),
             "estimated_cost_usd":usage_cost(usage,rates)})
     for name,data in (("candidate_results",candidates),("baseline_results",baselines),
                       ("condition_summary",summaries),("condition_status",statuses),

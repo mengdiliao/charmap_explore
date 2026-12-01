@@ -11,7 +11,10 @@ import os
 from abc_design import (condition_plan, random_candidates, render_prompt, validate_candidates,
                         prepare, config, load, digest, WORKLOADS, save, upgrade_output_budget)
 from abc_api import consume_sse, count_tokens, generate, token_breakdown
-from abc_evaluation import read_candidates
+from abc_evaluation import read_candidates, cache_key
+from abc_design import design_id
+from abc_overheads import measure_preparation, preparation_measurements, design_overheads
+from abc_runtime import runtime_targets
 
 def event(obj):
     return ("data: "+json.dumps(obj)+"\n\n").encode()
@@ -97,6 +100,14 @@ class ABCDesignTest(unittest.TestCase):
             self.assertIn("positive_rate_by_category_pct",profiled)
             self.assertIn('"query_samples":["aa.com","aa.com"]',combined)
             self.assertEqual(len(load(out/"sample_representativeness.json")),12)
+            before=digest(out/"config.json")
+            measure_preparation(out,cfg,data)
+            self.assertEqual(digest(out/"config.json"),before)
+            prep=preparation_measurements(out,cfg)
+            self.assertEqual(len(prep["sampling"]),12)
+            self.assertEqual(len(prep["sample_diagnostics"]),12)
+            self.assertEqual(len(prep["prompt_seconds"]),21)
+            self.assertEqual(len(prep["random_seconds"]),8)
             candidates={"candidates":[{"positions":[i],"reason":"test"} for i in range(12)]}
             with patch.dict(os.environ,{"ANTHROPIC_API_KEY":"fixture"}):
                 with patch("abc_api.urlopen",return_value=io.BytesIO(b'{"input_tokens":100}')):
@@ -114,7 +125,40 @@ class ABCDesignTest(unittest.TestCase):
             self.assertEqual(len(rows),12)
             self.assertEqual(status[0]["status"],"complete")
             self.assertEqual(rows[0]["workloads"],list(WORKLOADS))
+            cache={}
+            for r in rows:
+                for w in WORKLOADS:
+                    id=design_id(r["positions"])
+                    cache[cache_key(id,w)]={"algorithm":id,"retained":"9","pruning_pct":"10",
+                        "construction_seconds":"2","pruning_seconds":"3","metadata_total_bytes":"100"}
+            condition_costs,workload_costs=design_overheads(cfg,rows,cache,[{"condition":"A3","status":"complete",
+               "counting_seconds":1,"generation_seconds":10,"validation_seconds":0.1}],prep)
+            a3=next(r for r in condition_costs if r["source_condition"]=="A3")
+            self.assertEqual(a3["candidate_construction_seconds"],24)
+            self.assertEqual(a3["candidate_pruning_seconds"],72)
+            self.assertGreater(a3["estimated_total_design_seconds"],107)
+            b1=next(r for r in condition_costs if r["source_condition"]=="B1_uniform")
+            self.assertIsNone(b1["estimated_total_design_seconds"])
+            self.assertGreater(b1["dataset_profiling_seconds"],0)
+            b0=[r for r in workload_costs if r["group"]=="B0"]
+            self.assertEqual(len(b0),2)
+            self.assertEqual(b0[0]["candidate_construction_seconds"],24)
+            self.assertEqual(b0[0]["candidate_pruning_seconds"],36)
+            self.assertEqual(b0[0]["source_condition"],"A3")
             (out/"conditions/A3/prompt.txt").write_text("modified")
             with self.assertRaises(ValueError):config(out)
+
+    def test_runtime_selection_dedup(self):
+        rows=[{"condition":"A1_k1","positions":[0],"workloads":list(WORKLOADS),"status":"valid"},
+              {"condition":"A3","positions":[0],"workloads":list(WORKLOADS),"status":"valid"}]
+        cache={}
+        for w in WORKLOADS:
+            for id in ("OptimizedBloom",design_id([0])):
+                cache[cache_key(id,w)]={"retained":"9","queries":"10","dataset_rows":"8","pruning_pct":"10"}
+        targets,selected=runtime_targets(rows,cache,True)
+        self.assertEqual(len(targets),6)
+        self.assertEqual(len(selected),2)
+        self.assertEqual(set(selected[design_id([0])]["workloads"]),set(WORKLOADS))
+        with self.assertRaises(ValueError):runtime_targets(rows,cache,False)
 
 if __name__=="__main__":unittest.main()

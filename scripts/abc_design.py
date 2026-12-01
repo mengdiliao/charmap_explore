@@ -146,15 +146,20 @@ def profiles(data, out):
         ql,wp=workload_profile(query_frequencies(data/f"queries_{w}.txt"),keys)
         times[f"{w}_profiling_seconds"]=time.perf_counter()-start
         full[w]=wp;hist[w]=ql
+    start=time.perf_counter()
     first=4 if min([min(dl)]+[min(x) for x in hist.values()])>=4 else 0
     dp["length_distribution"]=lengths(dl,first)
+    times["dataset_profile_finalize_seconds"]=time.perf_counter()-start
     for w in WORKLOADS:
+        start=time.perf_counter()
         wp=full[w];wp["length_distribution"]=lengths(hist[w],first)
-        wp["length_summary"]=length_summary(hist[w])  # Internal only; not included by compact().
         if any("other" in p["category_distribution"] for p in (dp,*full.values())):
             for x in (dp,wp): x["category_distribution"].setdefault("other",{"count":0,"pct":0.0})
             wp["positive_rate_by_category"].setdefault("other",{"positive_count":0,"pct":None})
-        save(out/"profiles"/f"{w}_prompt.json",compact(dp,wp))
+        prompt_profile=compact(dp,wp)
+        times[f"{w}_profile_finalize_seconds"]=time.perf_counter()-start
+        wp["length_summary"]=length_summary(hist[w])  # Internal diagnostics only.
+        save(out/"profiles"/f"{w}_prompt.json",prompt_profile)
         save(out/"profiles"/f"{w}_internal.json",wp)
     save(out/"profiles"/"dataset_internal.json",dp)
     del keys

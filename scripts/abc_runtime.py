@@ -70,6 +70,7 @@ def runtime(out,cfg,data,heap,forks,warmup,iterations,allow_partial=False):
          "allow_partial":allow_partial,"platform":platform.platform(),"machine":platform.machine(),
          "processor":platform.processor(),"python":platform.python_version(),"heap":heap})
     subprocess.run(cmd,cwd=ROOT,check=True)
+    verify_inputs(cfg,data)
     result=[];samples=[];by={}
     for r in plan:
         name=r["id"]+"_"+r["operation"]+("_"+r["workload"] if r["workload"] else "")+".json"

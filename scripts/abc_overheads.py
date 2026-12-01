@@ -99,8 +99,10 @@ def design_overheads(cfg,rows,cache,api_rows,measurements,failed_attempts=()):
     for r in rows:
         if r["status"]=="valid":by[r["condition"]].append(r)
     api={r["condition"]:r for r in api_rows}
-    retry_counts=defaultdict(int)
-    for r in failed_attempts:retry_counts[r["condition"]]+=1
+    retry_counts=defaultdict(int); retry_times=defaultdict(list)
+    for r in failed_attempts:
+        retry_counts[r["condition"]]+=1
+        retry_times[r["condition"]].append(_num(r,"elapsed_seconds"))
     prep=measurements or {}
     prof=prep.get("profiling_seconds",{})
     sampling={(r["source"],r["records"]):r["seconds"] for r in prep.get("sampling",[])}
@@ -113,6 +115,7 @@ def design_overheads(cfg,rows,cache,api_rows,measurements,failed_attempts=()):
               "profile":c["profile"],"valid_candidates":len(by[id]),
               "requested_candidates":12,"generation_status":"random" if is_random else usage.get("status"),
               "archived_failed_attempts":retry_counts[id],
+              "archived_failed_attempt_seconds":_sum(retry_times[id]),
               "input_tokens":0 if is_random else usage.get("input_tokens"),
               "output_tokens":0 if is_random else usage.get("output_tokens"),
               "thinking_tokens":0 if is_random else usage.get("thinking_tokens"),
@@ -120,14 +123,15 @@ def design_overheads(cfg,rows,cache,api_rows,measurements,failed_attempts=()):
               "ai_cost_usd":0 if is_random else usage.get("estimated_cost_usd")}
         ids=sorted({design_id(r["positions"]) for r in by[id]})
         for workloads,view in [(c["workloads"],"condition")]+[([w],"workload") for w in c["workloads"]]:
-            dataset_profile=prof.get("dataset_profiling_seconds") if c["profile"] else 0
-            workload_profile=_sum(prof.get(f"{w}_profiling_seconds") for w in workloads) if c["profile"] else 0
+            dataset_profile=_sum((prof.get("dataset_profiling_seconds"),prof.get("dataset_profile_finalize_seconds"))) if c["profile"] else 0
+            workload_profile=_sum(prof.get(f"{w}_{phase}_seconds") for w in workloads for phase in ("profiling","profile_finalize")) if c["profile"] else 0
             dataset_sampling=sampling.get(("dataset",n)) if n else 0
             workload_sampling=_sum(sampling.get((w,n)) for w in workloads) if n else 0
             prompt=0 if is_random else prep.get("prompt_seconds",{}).get(id)
             random_time=prep.get("random_seconds",{}).get(id) if is_random else 0
             count_time=0 if is_random else usage.get("counting_seconds")
             gen_time=0 if is_random else usage.get("generation_seconds")
+            validation_time=0 if is_random else usage.get("validation_seconds")
             wanted=[(d,w) for d in ids for w in workloads]
             found={(d,w):cache.get(cache_key(d,w)) for d,w in wanted}
             evaluated=sum(r is not None for r in found.values())
@@ -137,9 +141,14 @@ def design_overheads(cfg,rows,cache,api_rows,measurements,failed_attempts=()):
                 # Take a single measured construction for each design, even if cached separately by workload.
                 construction=_sum(_num(found[(d,workloads[0])],"construction_seconds") for d in ids)
                 pruning=_sum(_num(r,"pruning_seconds") for r in found.values())
-            selection=_sum((construction,pruning))
+            winner_time=None;winners={}
+            if all_evaluated:
+                start=time.perf_counter()
+                for w in workloads:winners[w]=min((found[(d,w)] for d in ids),key=lambda x:(int(x["retained"]),x["algorithm"]))
+                winner_time=time.perf_counter()-start
+            selection=_sum((construction,pruning,winner_time))
             prep_seconds=_sum((dataset_profile,workload_profile,dataset_sampling,workload_sampling,prompt,random_time))
-            before_selection=_sum((prep_seconds,count_time,gen_time))
+            before_selection=_sum((prep_seconds,count_time,gen_time,validation_time))
             total=_sum((before_selection,selection))
             row={**base,"workloads":";".join(workloads),"evaluated_candidate_workloads":evaluated,
                  "expected_candidate_workloads":len(wanted),"dataset_profiling_seconds":dataset_profile,
@@ -147,17 +156,16 @@ def design_overheads(cfg,rows,cache,api_rows,measurements,failed_attempts=()):
                  "workload_sampling_seconds":workload_sampling,"prompt_render_seconds":prompt,
                  "random_generation_seconds":random_time,"preparation_seconds":prep_seconds,
                  "token_counting_seconds":count_time,"ai_generation_seconds":gen_time,
+                 "candidate_validation_seconds":validation_time,"winner_ranking_seconds":winner_time,
                  "candidate_construction_seconds":construction,"candidate_pruning_seconds":pruning,
                  "candidate_selection_seconds":selection,"design_before_selection_seconds":before_selection,
                  "estimated_total_design_seconds":total,
-                 "timing_scope":"standalone estimate; excludes offline diagnostics and shared infrastructure"}
+                 "timing_scope":"standalone estimate; excludes archived failed attempts, offline diagnostics and shared infrastructure"}
             if view=="condition":
                 conditions.append(row)
             else:
                 w=workloads[0]
-                best=None
-                if all_evaluated:
-                    best=min(found.values(),key=lambda x:(int(x["retained"]),x["algorithm"]))
+                best=winners.get(w)
                 row.update(workload=w,best_pruning_pct=float(best["pruning_pct"]) if best else None,
                            selected_design_id=best["algorithm"] if best else None,
                            selected_metadata_bytes=int(best["metadata_total_bytes"]) if best else None,

@@ -126,7 +126,11 @@ def generate(out,cfg,c,retry_failed=False):
             text,meta=consume_sse(response,log)
         (run/"response.txt").write_text(text,encoding="utf-8")
         save(run/"generation.json",{**meta,"status":"received","elapsed_seconds":time.perf_counter()-start})
+        validation_start=time.perf_counter()
         r=validate_saved(out,c)
+        generation=load(run/"generation.json")
+        generation["validation_seconds"]=time.perf_counter()-validation_start
+        save(run/"generation.json",generation)
         print(c["id"],r["status"],r["valid"],"valid candidates")
     except Exception as e:
         if not (run/"generation.json").exists():
