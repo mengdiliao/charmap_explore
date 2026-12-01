@@ -71,10 +71,11 @@ def render_prompt(condition, profile=None, samples=None):
     pieces.append('Return only a JSON object with a "candidates" array of exactly 12 different position combinations. Each entry has "positions" (array of integers) and "reason" (one short sentence). No other fields or Markdown. Decide all candidates in this one response.')
     return "\n\n".join(pieces)+"\n"
 
-def random_candidates():
+def random_candidates(timings=None):
     rng=random.Random(RANDOM_SEED)
     result=[]
     for k in range(1,9):
+        start=time.perf_counter()
         seen=set()
         while len(seen)<CANDIDATES:
             positions=canonical(rng.sample(POSITIONS,k))
@@ -83,6 +84,7 @@ def random_candidates():
             result.append({"id":f"A1_k{k}_{len(seen):02d}","condition":f"A1_k{k}",
                            "positions":list(positions),"reason":"uniform index subset",
                            "status":"valid","workloads":list(WORKLOADS)})
+        if timings is not None:timings[f"A1_k{k}"]=time.perf_counter()-start
     return result
 
 def validate_candidates(doc, condition):

@@ -6,6 +6,8 @@ from abc_design import (ROOT, DEFAULT_SIZES, MODEL, MAX_INPUT, prepare, config, 
 from abc_api import count_tokens, generate, validate_saved
 from abc_evaluation import evaluate
 from abc_reporting import report
+from abc_overheads import measure_preparation
+from abc_runtime import runtime
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -16,16 +18,21 @@ def main():
     p.add_argument("--model",default=MODEL)
     p.add_argument("--max-input-tokens",type=int,default=MAX_INPUT)
     p.add_argument("--allow-unpinned",action="store_true",help="Synthetic/local fixture only")
-    for name in ("count-tokens","generate","validate","evaluate","report","list","upgrade-output-budget"):
+    for name in ("count-tokens","generate","validate","evaluate","report","list","upgrade-output-budget","measure-preparation","runtime"):
         a=sub.add_parser(name)
         if name in ("count-tokens","generate","validate","evaluate"):
             a.add_argument("--condition",required=name in ("generate","validate"),default="all",
                            help="Exact ID from list; A/B/C/all for count/evaluate, A1 or A1_kN for evaluate")
         if name=="generate":
             a.add_argument("--retry-failed",action="store_true",help="Archive a failed transport attempt and explicitly make another paid request")
-        if name=="evaluate":
+        if name in ("evaluate","measure-preparation","runtime"):
             a.add_argument("--data",type=Path,help="Relocated input directory; hashes must match")
-            a.add_argument("--heap",default="8g")
+            if name in ("evaluate","runtime"):a.add_argument("--heap",default="8g")
+        if name=="runtime":
+            a.add_argument("--forks",type=int,default=2)
+            a.add_argument("--warmup",type=int,default=3)
+            a.add_argument("--iterations",type=int,default=5)
+            a.add_argument("--allow-partial",action="store_true",help="Smoke/debug only; benchmark available fully evaluated groups")
         if name=="report":
             a.add_argument("--plots",action="store_true")
             a.add_argument("--input-usd-per-mtok",type=float)
@@ -52,6 +59,10 @@ def main():
         else:print(validate_saved(out,selected[0])["status"])
     elif args.command=="evaluate":
         evaluate(out,cfg,args.condition,args.data or Path(cfg["data_dir"]),args.heap)
+    elif args.command=="measure-preparation":
+        measure_preparation(out,cfg,args.data or Path(cfg["data_dir"]))
+    elif args.command=="runtime":
+        runtime(out,cfg,args.data or Path(cfg["data_dir"]),args.heap,args.forks,args.warmup,args.iterations,args.allow_partial)
     elif args.command=="report":
         rates=None
         if args.input_usd_per_mtok is not None or args.output_usd_per_mtok is not None:

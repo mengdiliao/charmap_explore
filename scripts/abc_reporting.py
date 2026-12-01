@@ -6,6 +6,7 @@ import statistics
 from abc_design import WORKLOADS, aliases, design_id, load, save
 from abc_evaluation import read_cache, read_candidates, cache_key
 from abc_api import token_breakdown
+from abc_overheads import preparation_measurements, preparation_rows, design_overheads
 
 def write_csv(path,rows):
     fields=list(dict.fromkeys(k for row in rows for k in row))
@@ -127,8 +128,14 @@ def report(out,cfg,plots=False,rates=None):
         for r in overheads if r["sample_records_per_file"]])
     write_csv(report_dir/"preparation_overheads.csv",
               [{"operation":k,"seconds":v} for k,v in cfg["timing_seconds"].items()])
+    prep=preparation_measurements(out,cfg)
+    write_csv(report_dir/"preparation_benchmark.csv",preparation_rows(prep))
+    condition_costs,workload_costs=design_overheads(cfg,rows,cache,overheads,prep,failed_attempts)
+    write_csv(report_dir/"design_overheads_conditions.csv",condition_costs)
+    write_csv(report_dir/"design_overheads_workloads.csv",workload_costs)
     save(report_dir/"report_metadata.json",{"cost_rates_usd_per_million":rates,
         "cache_rows":len(cache),"proposal_rows_with_aliases":len(candidates),
+        "preparation_benchmark_available":prep is not None,
         "note":"aliases and shared construction times are not independent costs or evaluations"})
     if plots:make_plots(report_dir,candidates,summaries,baselines,overheads)
     print("Reports:",report_dir)
