@@ -1,0 +1,3 @@
+group,workload,candidate_count,k_counts,resamples,ai_best_observed_pct,matched_random_mean_best_pct,matched_random_median_best_pct,matched_random_mean_pct,note
+A3,uniform,12,"{2: 1, 3: 4, 4: 6, 6: 1}",1000,20.027255137,17.282880626169,16.358533525,13.66312369931325,conditional on AI k counts; finite A1 pool; descriptive only
+A3,zipf,12,"{2: 1, 3: 4, 4: 6, 6: 1}",1000,13.460734781,25.60956448632,23.048953033,12.440354839235166,conditional on AI k counts; finite A1 pool; descriptive only
