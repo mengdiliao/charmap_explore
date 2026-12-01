@@ -1,0 +1,189 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "C4_zipf_01",
+      "condition": "C4_zipf",
+      "positions": [
+        4,
+        -6,
+        -5
+      ],
+      "reason": "Combines the domain start after 'www.' with the last two letters before the TLD for strong discrimination at moderate cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_02",
+      "condition": "C4_zipf",
+      "positions": [
+        0,
+        4,
+        -5
+      ],
+      "reason": "Adds the www-or-not first character to the domain-start and pre-TLD characters.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_03",
+      "condition": "C4_zipf",
+      "positions": [
+        4,
+        5,
+        -5
+      ],
+      "reason": "Uses two domain-start characters plus the character just before the TLD to separate the frequent query names.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_04",
+      "condition": "C4_zipf",
+      "positions": [
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Takes the tail of the domain name before short TLDs, which varies widely across hosts.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_05",
+      "condition": "C4_zipf",
+      "positions": [
+        4,
+        -5
+      ],
+      "reason": "Two high-entropy characters keep bitmap fill low while still separating most hosts.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_06",
+      "condition": "C4_zipf",
+      "positions": [
+        5,
+        -6
+      ],
+      "reason": "An alternative two-character projection offset from the most common positions to reduce collisions.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_07",
+      "condition": "C4_zipf",
+      "positions": [
+        1,
+        5,
+        -6
+      ],
+      "reason": "Spreads the sampled characters across the key to capture both prefix and suffix variation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_08",
+      "condition": "C4_zipf",
+      "positions": [
+        4,
+        5,
+        -6,
+        -5
+      ],
+      "reason": "A four-character tuple for higher discrimination, at the cost of more bitmap saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_09",
+      "condition": "C4_zipf",
+      "positions": [
+        0,
+        1,
+        -6,
+        -5
+      ],
+      "reason": "Prefix characters handle non-www keys while suffix characters capture the domain ending.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_10",
+      "condition": "C4_zipf",
+      "positions": [
+        2,
+        6,
+        -7,
+        -4
+      ],
+      "reason": "Interleaved positions sample a different part of the key to give a diverse alternative.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_11",
+      "condition": "C4_zipf",
+      "positions": [
+        4,
+        -5,
+        -1
+      ],
+      "reason": "Including the last character separates TLD families such as com, nl, de, and uk cheaply.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C4_zipf_12",
+      "condition": "C4_zipf",
+      "positions": [
+        6,
+        -6
+      ],
+      "reason": "A low-cardinality pair using mid-domain characters to keep bitmap fill sparse.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "c0ac96d1c9ebf4a5d2f60a1754866419b3c2e7426bccd409d93072ae58f47e0d"
+}

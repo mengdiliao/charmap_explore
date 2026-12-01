@@ -1,0 +1,8 @@
+{
+  "condition": "C4_uniform",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 128000,
+  "prompt_sha256": "7b3a9b2625653b0024e6ea6c570764856d8586cab4d01c10b49ae07d5135999d",
+  "estimated_input_tokens": 747370
+}

@@ -1,0 +1,199 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "C1_zipf_01",
+      "condition": "C1_zipf",
+      "positions": [
+        4,
+        5,
+        -5
+      ],
+      "reason": "Pairs the first name characters after a www prefix with a late-name character to keep distinct tuples moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_02",
+      "condition": "C1_zipf",
+      "positions": [
+        4,
+        6,
+        -6,
+        -5
+      ],
+      "reason": "Mixes early name letters with characters just before the TLD to separate common hot queries like mandalabookpoint.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_03",
+      "condition": "C1_zipf",
+      "positions": [
+        5,
+        6,
+        -6
+      ],
+      "reason": "Skips the often-constant www region and uses a compact three-symbol projection to limit bitmap saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_04",
+      "condition": "C1_zipf",
+      "positions": [
+        0,
+        4,
+        5,
+        -5
+      ],
+      "reason": "Position 0 separates www-prefixed keys from others while the name and end characters add discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_05",
+      "condition": "C1_zipf",
+      "positions": [
+        3,
+        5,
+        -6,
+        -4
+      ],
+      "reason": "Position -4 captures TLD shape such as .com versus .co.uk, combined with name characters.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_06",
+      "condition": "C1_zipf",
+      "positions": [
+        4,
+        -7,
+        -5,
+        -1
+      ],
+      "reason": "Position -1 encodes the TLD's last letter, while the other positions cover name characters from both ends.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_07",
+      "condition": "C1_zipf",
+      "positions": [
+        2,
+        5,
+        7,
+        -6
+      ],
+      "reason": "Spreads positions across the prefix and middle of the name to diversify discrimination with moderate cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_08",
+      "condition": "C1_zipf",
+      "positions": [
+        6,
+        7,
+        -5
+      ],
+      "reason": "Mid-name characters plus one end character give a low-cardinality projection that rarely collides with hot query tuples.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_09",
+      "condition": "C1_zipf",
+      "positions": [
+        4,
+        5,
+        6,
+        -2
+      ],
+      "reason": "Three consecutive name characters plus the second-to-last TLD character balance specificity against fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_10",
+      "condition": "C1_zipf",
+      "positions": [
+        0,
+        5,
+        -6,
+        -3
+      ],
+      "reason": "Position 0 distinguishes www-prefixed keys, and position -3 separates two-letter from three-letter TLDs.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_11",
+      "condition": "C1_zipf",
+      "positions": [
+        1,
+        4,
+        -6,
+        -5
+      ],
+      "reason": "Position 1 distinguishes www and IP-style keys, while the other positions add name and suffix detail.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    },
+    {
+      "id": "C1_zipf_12",
+      "condition": "C1_zipf",
+      "positions": [
+        4,
+        7,
+        -8,
+        -5,
+        -1
+      ],
+      "reason": "A higher-discrimination five-position option for partitions whose keys share many prefixes.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "d79ee380a16027bfd6632248d54577d98b2d7317e4e49b49509e6b66790908d0"
+}

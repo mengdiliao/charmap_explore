@@ -1,0 +1,8 @@
+{
+  "condition": "C3_zipf",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 128000,
+  "prompt_sha256": "e92667eaf58b3171fcf8595cfe343c4cd2c4b371b902e09525d740b0796b02cc",
+  "estimated_input_tokens": 376360
+}

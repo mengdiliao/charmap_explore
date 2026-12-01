@@ -7,3 +7,9 @@ B2,uniform,12,"{2: 8, 3: 4}",1000,15.01410541,15.615481476871999,16.051807322,6.
 B2,zipf,12,"{3: 7, 4: 5}",1000,23.982709645,28.558641536053,32.882633415,13.115251774060082,conditional on AI k counts; finite A1 pool; descriptive only
 B3,uniform,12,{8: 12},1000,14.320834208,15.041613716,15.041613716,14.351994068833333,conditional on AI k counts; finite A1 pool; descriptive only
 B3,zipf,12,"{4: 4, 5: 4, 6: 4}",1000,16.594017596,24.134323948329,24.799726257,14.975560860759167,conditional on AI k counts; finite A1 pool; descriptive only
+C1,uniform,12,"{2: 5, 3: 6, 4: 1}",1000,18.641427432,16.356883601834998,16.358533525,8.98969706732675,conditional on AI k counts; finite A1 pool; descriptive only
+C1,zipf,12,"{3: 3, 4: 8, 5: 1}",1000,17.786179945,25.055411233683,23.048953033,13.725608122233083,conditional on AI k counts; finite A1 pool; descriptive only
+C3,uniform,12,"{2: 2, 3: 10}",1000,16.071232541,16.302952122479997,16.358533525,11.143105573019916,conditional on AI k counts; finite A1 pool; descriptive only
+C3,zipf,12,"{2: 3, 3: 7, 4: 2}",1000,19.225618388,28.023444650494,32.882633415,10.020188129382333,conditional on AI k counts; finite A1 pool; descriptive only
+C4,uniform,12,"{2: 5, 3: 7}",1000,15.516436393,16.105779430035,16.358533525,8.7274006378405,conditional on AI k counts; finite A1 pool; descriptive only
+C4,zipf,12,"{2: 3, 3: 6, 4: 3}",1000,15.508496093,27.528206208608,32.882633415,10.173732378271167,conditional on AI k counts; finite A1 pool; descriptive only

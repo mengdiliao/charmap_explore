@@ -1,0 +1,184 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "C4_uniform_01",
+      "condition": "C4_uniform",
+      "positions": [
+        -6,
+        -5
+      ],
+      "reason": "Last two letters of the domain name before a short TLD give moderate cardinality with low bitmap saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_02",
+      "condition": "C4_uniform",
+      "positions": [
+        -7,
+        -6,
+        -5
+      ],
+      "reason": "Three consecutive name-ending characters increase discrimination, though they risk moderate saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_03",
+      "condition": "C4_uniform",
+      "positions": [
+        4,
+        -6,
+        -5
+      ],
+      "reason": "Mixing a near-start character with two name-ending characters gives fairly independent symbols.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_04",
+      "condition": "C4_uniform",
+      "positions": [
+        -6,
+        -5,
+        -4
+      ],
+      "reason": "Adds the TLD boundary character to separate .com names from .de, .nl and similar endings.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_05",
+      "condition": "C4_uniform",
+      "positions": [
+        5,
+        -5
+      ],
+      "reason": "A cheap pair combining an early body character with a late name character keeps the fill rate low.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_06",
+      "condition": "C4_uniform",
+      "positions": [
+        4,
+        5,
+        -5
+      ],
+      "reason": "Two early body characters after a possible www prefix plus one ending character balance spread and fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_07",
+      "condition": "C4_uniform",
+      "positions": [
+        -8,
+        -6,
+        -5
+      ],
+      "reason": "Skipping a position reduces correlation between adjacent letters while keeping the triple size bounded.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_08",
+      "condition": "C4_uniform",
+      "positions": [
+        1,
+        -6
+      ],
+      "reason": "Second character separates www from bare domains and IPs, paired with a name-ending letter.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_09",
+      "condition": "C4_uniform",
+      "positions": [
+        -5,
+        -3
+      ],
+      "reason": "Name-ending letter plus a TLD letter captures both domain body and TLD variety.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_10",
+      "condition": "C4_uniform",
+      "positions": [
+        6,
+        -7,
+        -5
+      ],
+      "reason": "Spread-out positions give independent symbols with moderate tuple cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_11",
+      "condition": "C4_uniform",
+      "positions": [
+        -9,
+        -5
+      ],
+      "reason": "A wider-gap pair from the domain tail keeps the bitmap sparse but discriminative.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    },
+    {
+      "id": "C4_uniform_12",
+      "condition": "C4_uniform",
+      "positions": [
+        1,
+        -6,
+        -5
+      ],
+      "reason": "Prefix type indicator plus two ending letters adds structure to the strong tail pair.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform"
+      ]
+    }
+  ],
+  "response_sha256": "348d9e3b79e69505b487df9305088bd41a485938c8e08aac9b8d673efd77c0d7"
+}

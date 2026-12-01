@@ -1,0 +1,14 @@
+{"candidates":[
+{"positions":[-6,-5],"reason":"The last two characters of the second-level label before a .com-style suffix vary moderately, so the bitmap stays sparse while still separating partitions."},
+{"positions":[0,-6,-5],"reason":"Adding the first character separates www-prefixed keys from bare domains and IP addresses on top of the tail-label pair."},
+{"positions":[4,5],"reason":"For www-prefixed keys these are the first characters of the actual name, and the tuple space stays small enough to avoid saturation."},
+{"positions":[-6,-5,-1],"reason":"The TLD's last character adds cheap discrimination between com, de, nl and other suffixes alongside the label-tail pair."},
+{"positions":[1,-5],"reason":"Pairing the second character with the label-final character gives moderate cardinality that mixes prefix and suffix information."},
+{"positions":[2,-6,-5],"reason":"Position 2 distinguishes www keys from bare names and adds a varied character for others, with only moderate tuple growth."},
+{"positions":[3,-5],"reason":"Position 3 is a dot for www keys and a name character otherwise, giving a low-entropy split combined with the label end."},
+{"positions":[0,1,-5],"reason":"The first two characters capture www versus digits versus letters cheaply and are combined with one discriminative tail character."},
+{"positions":[5,-5,-2],"reason":"A mid-name character, the label end and the TLD's second-to-last character spread information while avoiding redundant suffix bytes."},
+{"positions":[6,-4],"reason":"Position -4 is a dot for .com but a name character for two-letter TLDs, which pairs well with a mid-string character."},
+{"positions":[1,2,-5,-1],"reason":"Low-entropy prefix and TLD bytes plus one varied tail byte balance discrimination against the 4096-bit budget."},
+{"positions":[-7,-6,-5],"reason":"Three consecutive label-tail characters give strong discrimination and are a higher-cardinality option to test against saturation."}
+]}

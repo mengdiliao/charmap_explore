@@ -1,0 +1,14 @@
+{"candidates":[
+{"positions":[4,5,-5],"reason":"Two characters after a typical www prefix plus one before the TLD give moderate cardinality and low saturation."},
+{"positions":[5,6,-6],"reason":"Shifted mid-name characters combined with a pre-suffix character avoid the common www and com bytes."},
+{"positions":[-7,-6,-5],"reason":"The end of the domain name before short TLDs is varied, and the triple stays in a moderate distinct range."},
+{"positions":[4,-6,-5],"reason":"Combines the first name character after www with the last two name characters for good spread."},
+{"positions":[5,-6,-4],"reason":"Mixes a middle character with the boundary near the TLD dot, which also helps distinguish IP strings."},
+{"positions":[3,4,5],"reason":"Captures the dot after www or the early name characters, giving a contrast between prefixed and bare domains."},
+{"positions":[4,5,6],"reason":"A name-start trigram that is discriminative, at some saturation risk."},
+{"positions":[6,7],"reason":"A low-cardinality bigram keeps the bitmap sparse while still varying across names."},
+{"positions":[0,5,-5],"reason":"The first character separates www, digits and letters, while middle and end characters add variety."},
+{"positions":[2,6,-7],"reason":"Spread-out positions reduce correlation between the selected characters."},
+{"positions":[7,8,-5],"reason":"Deeper name characters are often missing on short keys, adding a distinct symbol-128 signal."},
+{"positions":[5,-5],"reason":"A minimal pair that keeps fill low for dense partitions."}
+]}
