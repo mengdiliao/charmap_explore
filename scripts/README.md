@@ -1,6 +1,6 @@
 # Experiment scripts
 
-The main ABC protocol is documented in [Experiment ABC](../docs/experiment-abc.md). Entry point: experiment_abc.py. abc_design.py controls profiles, prompts, samples and validation; abc_api.py handles explicit token counting and generation; abc_evaluation.py invokes the Java ABC evaluator and caches verified results; abc_reporting.py joins candidate provenance, produces summaries and optional PNGs. test_abc.py is offline. The older scripts below are retained for historical reproduction.
+The main ABC protocol is documented in [Experiment ABC](../docs/experiment-abc.md), with [RQ3 overhead measurement](../docs/rq3-overheads.md). Entry point: experiment_abc.py. abc_design.py controls profiles, prompts, samples and validation; abc_api.py handles explicit token counting and generation; abc_evaluation.py invokes the Java ABC evaluator and caches verified results; abc_reporting.py joins candidate provenance, produces summaries and optional PNGs. abc_overheads.py isolates preparation and design cost; abc_runtime.py orchestrates JMH on selected winners. test_abc.py is offline. The older scripts below are retained for historical reproduction.
 
 ## Experiment 4 — offline profiling
 

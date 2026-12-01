@@ -64,7 +64,7 @@ python3 scripts/experiment_abc.py prepare --out runs/experiment_abc
 python3 scripts/experiment_abc.py list --out runs/experiment_abc
 ~~~
 
-Prepare is offline and refuses an existing output directory. It verifies source hashes, extracts profiles/prefixes, freezes 96 random candidates and renders 21 prompts. Use --data for a relocated directory. Synthetic fixtures may use --allow-unpinned and small --sample-sizes; never present such results as full Shalla. Inspect sample_representativeness.json and all prompts locally.
+Prepare is offline and refuses an existing output directory. It verifies source hashes, extracts profiles/prefixes, freezes 96 random candidates and renders 21 prompts. Use --data for a relocated directory. Synthetic fixtures may use --allow-unpinned and small --sample-sizes; never present such results as full Shalla. Inspect sample_representativeness.json and all prompts locally. Run `python3 scripts/experiment_abc.py measure-preparation --out runs/experiment_abc` to measure the RQ3 preparation costs separately. It also works on an existing prepared run and does not alter frozen prompts, samples, config or token counts.
 
 ~~~bash
 # For an already prepared, not-yet-generated run using the old 16K ceiling:
@@ -104,6 +104,9 @@ for g in C1 C3 C4; do
 done
 python3 scripts/experiment_abc.py evaluate --out runs/experiment_abc --condition C
 
+# RQ3 runtime benchmark: no AI calls, after candidate evaluation.
+python3 scripts/experiment_abc.py runtime --out runs/experiment_abc
+
 # Report; optional PNGs require matplotlib.
 python3 -m pip install -r requirements-abc.txt
 python3 scripts/experiment_abc.py report --out runs/experiment_abc --plots
@@ -139,6 +142,18 @@ runs/experiment_abc/             # ignored by Git
     batch_<id>/benchmark/results.csv
     batch_<id>/benchmark/*.bin
     batch_<id>/runtime.json
+  preparation_benchmark/
+    run_<id>/measurements.json
+    latest.json
+  runtime/jmh_<id>/
+    targets.json
+    designs.tsv
+    request.json
+    raw/*.json                   # JMH fork/iteration scores
+    runtime_iterations.csv
+    runtime_summary.csv
+    runtime_comparison.csv
+    complete.json
   report/
     candidate_results.csv
     baseline_results.csv
@@ -149,6 +164,9 @@ runs/experiment_abc/             # ignored by Git
     ai_overheads.csv
     failed_attempts.csv
     preparation_overheads.csv
+    preparation_benchmark.csv
+    design_overheads_conditions.csv
+    design_overheads_workloads.csv
     report_metadata.json
     *.png                        # with --plots
 ~~~
@@ -159,7 +177,7 @@ Planned totals: 21 AI calls, 348 candidate proposals (96 random + 252 AI), 552 c
 
 Pruning rate = 100 × (query–partition pairs − retained pairs) / total pairs, weighted by original query occurrence counts. Positive/negative pruning are conditional on global membership; false negatives count wrongly pruned true partition occurrences. The evaluator also checks every stored key against its partition independent of query coverage. Oracle is exact full-key membership, not memory-matched. Optimized Bloom uses existing optimum k and identical payload. Exact Joint Pruning uses unbounded projected tuple membership as an offline diagnostic, not deployed metadata. Projection Loss = Oracle pruning − exact joint pruning; Hashing Loss = exact joint pruning − actual pruning (percentage points). Their sum with actual pruning equals Oracle pruning. Also record projected tuple NDV, bitmap saturation, single-hash collision excess. Actual serialized metadata includes bitmap payload and shared schema/header; actual BPK differs slightly from nominal BPK.
 
-Construction time, compressed-query pruning time, exact diagnostics, stored-key correctness check, serialization, data load and partitioning are separately timed. Query timing is for the benchmark's distinct-key/frequency-compressed procedure, not database end-to-end execution or full occurrence-by-occurrence throughput. Java warmup and shared machine effects can affect timings. Profiling, prefix reading, sample preparation, prompt rendering, token counting, generation time and actual API usage are logged separately; offline checks and profile preparation should not be attributed to arms that did not consume them. Count shared preparation once when aggregating total overhead.
+Construction time, compressed-query pruning time, exact diagnostics, stored-key correctness check, serialization, data load and partitioning are separately timed. Query timing is for the benchmark's distinct-key/frequency-compressed procedure, not database end-to-end execution or full occurrence-by-occurrence throughput. Java warmup and shared machine effects can affect timings. The independent [RQ3 measurement protocol](rq3-overheads.md) adds JMH timing of representative designs, separate profiling/sampling/prompt timing, and per-condition standalone design-time estimates. JMH evaluates every query occurrence in source order without frequency compression, checks the retained count against the main evaluator, and excludes setup, I/O, exact diagnostics and selection from the measured pruning operation. Profiling, prefix reading, sample preparation, prompt rendering, token counting, generation time and actual API usage are logged separately; offline checks and profile preparation should not be attributed to arms that did not consume them. Count shared preparation once when aggregating total overhead.
 
 Report mean, median, observed best, standard deviation, valid/evaluated counts, and Best-of-12 only when 12 candidates have usable evaluations. Fixed-k comparison uses equal candidate budgets. Matched random analysis draws from the 12-per-k A1 pool 1,000 times according to the AI's observed k distribution, conditional on its k allocation; it cannot measure AI's autonomous k selection relative to a random free-k strategy. These are descriptive estimates, not independent LLM trials or population-level statistical inference.
 

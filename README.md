@@ -29,6 +29,8 @@ Install Python 3.10+ and JDK 21. Obtain the exact input files using [data prepar
 python3 -m unittest discover -s scripts -p 'test_abc.py' -v
 python3 scripts/experiment_abc.py prepare --out runs/experiment_abc
 python3 scripts/experiment_abc.py list --out runs/experiment_abc
+# Measure preparation costs independently, without changing prompts or calling AI:
+python3 scripts/experiment_abc.py measure-preparation --out runs/experiment_abc
 # After setting ANTHROPIC_API_KEY locally:
 python3 scripts/experiment_abc.py count-tokens --out runs/experiment_abc --condition all
 # One explicitly requested paid generation:
@@ -40,6 +42,17 @@ python3 scripts/experiment_abc.py report --out runs/experiment_abc
 
 See the [complete experimental protocol and command sequence](docs/experiment-abc.md) before generating any solutions. The output ceiling is 128,000 tokens (including adaptive thinking), with high effort. For a previously prepared run with no generation attempts, use upgrade-output-budget to update the frozen config without resampling. Token preflight must pass; if any prompt exceeds the cap, prepare a new run with revised sample sizes before generation. No API key, sample or new results should be committed to Git. The new implementation has no experimental results yet.
 
+## RQ3 overhead benchmarks
+
+See [RQ3 measurement protocol](docs/rq3-overheads.md). Run `measure-preparation` once on your prepared run (including runs prepared before this change). After completing ABC candidate generation and evaluation, run:
+
+```bash
+python3 scripts/experiment_abc.py runtime --out runs/experiment_abc
+python3 scripts/experiment_abc.py report --out runs/experiment_abc
+```
+
+The runtime command uses JMH 1.37 with 2 JVM forks, 3 warm-up passes and 5 measured full passes per selected statistic/operation. It checks full-occurrence pruning counts against the main evaluator, and does not request new AI designs. The report contains per-condition and per-workload standalone design-cost estimates. Raw timing samples and runtime comparison CSVs are in `runs/experiment_abc/runtime/jmh_*/`.
+
 ## Code
 
 | Component | Responsibility |
@@ -49,6 +62,9 @@ See the [complete experimental protocol and command sequence](docs/experiment-ab
 | [scripts/abc_api.py](scripts/abc_api.py) | Token counting, streaming generation, raw response provenance |
 | [scripts/abc_evaluation.py](scripts/abc_evaluation.py) | Frozen candidates, input verification and result cache |
 | [scripts/abc_reporting.py](scripts/abc_reporting.py) | CSVs, factorial effects, matched random comparison and PNG figures |
+| [scripts/abc_overheads.py](scripts/abc_overheads.py) | Offline preparation timing and attributable design cost |
+| [scripts/abc_runtime.py](scripts/abc_runtime.py) | Freeze representative winners, invoke JMH, export raw and normalized timing results |
+| [JMH benchmark](src/jmh/java/charmap/runtime/) | Separate runtime benchmark over complete occurrence-order queries |
 | [ABCBenchmark.java](src/main/java/charmap/evaluation/ABCBenchmark.java) | Full-workload frequency-weighted evaluation and isolated overhead metrics |
 | [tests](scripts/test_abc.py) | Offline test fixtures; Java tests are under src/test/java |
 
