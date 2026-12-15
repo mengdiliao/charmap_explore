@@ -26,6 +26,10 @@ Stage results for equality-based partition pruning on the Shalla dataset.
 
 Joint CM can outperform Bloom at this budget, but the single AI response does not outperform the random group overall. Two random candidates beat Bloom on both workloads. These are exploratory results, not evidence of generalization to held-out workloads.
 
+## Preliminary Experiment — start here
+
+[Read the two-layer preliminary report](results/preliminary_experiment.md): Layer 1 shows where the random-selected JCMs outperform Bloom; Layer 2 explains the performance limits with four additional figures. No AI-generated candidates enter this report.
+
 ## Start here
 
 - [Experimental design and methodology](docs/experiment3-level1.md): candidate selection, shared hashing, metrics, correctness, limitations and reproducibility.

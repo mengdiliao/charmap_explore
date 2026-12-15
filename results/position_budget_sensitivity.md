@@ -2,6 +2,8 @@
 
 > **Full analysis of 23 configurations × 2 workloads × 7 methods (322 verified result rows).** Unlike the original short report, this document covers the full constant-BPK matrix, the fixed-256B supplementary experiments, projection ceilings, saturation, and comparative interpretation.
 
+**For thesis writing:** see the [two-layer Preliminary Experiment report](preliminary_experiment.md), which isolates random-selected JCMs and Bloom/Oracle from this historical AI-inclusive study.
+
 ## 1. Question, scope, and methodology
 
 **Question:** Do position sets chosen at the original Experiment 3 setting (P=8,000, budget=512B) remain competitive when **partition size** and **bits per key (BPK)** change? Does changing positions improve on the fixed `(0,1,-2,-1)` reference, and when can it exceed a full-key Optimized Bloom filter?
