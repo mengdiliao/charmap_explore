@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title description">
+<title id="title">Pruning advantage of random-selected Joint Character Maps</title>
+<desc id="description">Two side-by-side heatmaps show the difference in pruning percentage points between a fixed random-selected JCM and Optimized Bloom for five partition sizes and four bits-per-key budgets. Positive blue cells favor JCM; negative red cells favor Bloom. The original selection configuration is outlined.</desc>
+<rect width="1120" height="520" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#202832">
+<text x="560" y="36" text-anchor="middle" font-size="25" font-weight="700">Pruning advantage of random-selected Joint Character Maps</text>
+<text x="560" y="63" text-anchor="middle" font-size="15" fill="#53616c">Shalla | Selected Joint CM minus Optimized Bloom filter | Percentage points</text>
+<text x="281" y="103" text-anchor="middle" font-size="19" font-weight="600">Uniform workload</text>
+<text x="281" y="123" text-anchor="middle" font-size="13" fill="#53616c">Selected positions: [1, 3, 5, 11]</text>
+<text x="95" y="170" text-anchor="end" font-size="14">500</text>
+<rect x="105" y="139" width="88" height="52" fill="rgb(242,245,246)" stroke="#fff" stroke-width="1"/>
+<text x="149" y="170" text-anchor="middle" font-size="16" fill="#202832">+1.3</text>
+<rect x="193" y="139" width="88" height="52" fill="rgb(248,242,238)" stroke="#fff" stroke-width="1"/>
+<text x="237" y="170" text-anchor="middle" font-size="16" fill="#202832">−2.1</text>
+<rect x="281" y="139" width="88" height="52" fill="rgb(251,228,215)" stroke="#fff" stroke-width="1"/>
+<text x="325" y="170" text-anchor="middle" font-size="16" fill="#202832">−7.3</text>
+<rect x="369" y="139" width="88" height="52" fill="rgb(246,177,145)" stroke="#fff" stroke-width="1"/>
+<text x="413" y="170" text-anchor="middle" font-size="16" fill="#202832">−19.5</text>
+<text x="95" y="222" text-anchor="end" font-size="14">2,000</text>
+<rect x="105" y="191" width="88" height="52" fill="rgb(236,242,245)" stroke="#fff" stroke-width="1"/>
+<text x="149" y="222" text-anchor="middle" font-size="16" fill="#202832">+3.1</text>
+<rect x="193" y="191" width="88" height="52" fill="rgb(248,240,236)" stroke="#fff" stroke-width="1"/>
+<text x="237" y="222" text-anchor="middle" font-size="16" fill="#202832">−2.6</text>
+<rect x="281" y="191" width="88" height="52" fill="rgb(253,217,197)" stroke="#fff" stroke-width="1"/>
+<text x="325" y="222" text-anchor="middle" font-size="16" fill="#202832">−11.4</text>
+<rect x="369" y="191" width="88" height="52" fill="rgb(232,138,109)" stroke="#fff" stroke-width="1"/>
+<text x="413" y="222" text-anchor="middle" font-size="16" fill="#202832">−26.3</text>
+<text x="95" y="274" text-anchor="end" font-size="14">8,000</text>
+<rect x="105" y="243" width="88" height="52" fill="rgb(230,239,244)" stroke="#fff" stroke-width="1"/>
+<text x="149" y="274" text-anchor="middle" font-size="16" fill="#202832" font-weight="700">+4.9</text>
+<rect x="107" y="245" width="84" height="48" fill="none" stroke="#162b40" stroke-width="2.5"/>
+<rect x="193" y="243" width="88" height="52" fill="rgb(249,239,233)" stroke="#fff" stroke-width="1"/>
+<text x="237" y="274" text-anchor="middle" font-size="16" fill="#202832">−3.2</text>
+<rect x="281" y="243" width="88" height="52" fill="rgb(250,200,175)" stroke="#fff" stroke-width="1"/>
+<text x="325" y="274" text-anchor="middle" font-size="16" fill="#202832">−14.9</text>
+<rect x="369" y="243" width="88" height="52" fill="rgb(217,102,81)" stroke="#fff" stroke-width="1"/>
+<text x="413" y="274" text-anchor="middle" font-size="16" fill="#fff">−32.1</text>
+<text x="95" y="326" text-anchor="end" font-size="14">32,000</text>
+<rect x="105" y="295" width="88" height="52" fill="rgb(229,239,244)" stroke="#fff" stroke-width="1"/>
+<text x="149" y="326" text-anchor="middle" font-size="16" fill="#202832">+5.2</text>
+<rect x="193" y="295" width="88" height="52" fill="rgb(250,231,220)" stroke="#fff" stroke-width="1"/>
+<text x="237" y="326" text-anchor="middle" font-size="16" fill="#202832">−6.2</text>
+<rect x="281" y="295" width="88" height="52" fill="rgb(245,170,136)" stroke="#fff" stroke-width="1"/>
+<text x="325" y="326" text-anchor="middle" font-size="16" fill="#202832">−21.1</text>
+<rect x="369" y="295" width="88" height="52" fill="rgb(190,48,54)" stroke="#fff" stroke-width="1"/>
+<text x="413" y="326" text-anchor="middle" font-size="16" fill="#fff">−40.4</text>
+<text x="95" y="378" text-anchor="end" font-size="14">128,000</text>
+<rect x="105" y="347" width="88" height="52" fill="rgb(234,241,245)" stroke="#fff" stroke-width="1"/>
+<text x="149" y="378" text-anchor="middle" font-size="16" fill="#202832">+3.9</text>
+<rect x="193" y="347" width="88" height="52" fill="rgb(253,217,196)" stroke="#fff" stroke-width="1"/>
+<text x="237" y="378" text-anchor="middle" font-size="16" fill="#202832">−11.5</text>
+<rect x="281" y="347" width="88" height="52" fill="rgb(223,117,93)" stroke="#fff" stroke-width="1"/>
+<text x="325" y="378" text-anchor="middle" font-size="16" fill="#fff">−29.6</text>
+<rect x="369" y="347" width="88" height="52" fill="rgb(133,9,36)" stroke="#fff" stroke-width="1"/>
+<text x="413" y="378" text-anchor="middle" font-size="16" fill="#fff">−50.7</text>
+<text x="149" y="420" text-anchor="middle" font-size="14">0.512</text>
+<text x="237" y="420" text-anchor="middle" font-size="14">1.024</text>
+<text x="325" y="420" text-anchor="middle" font-size="14">2.048</text>
+<text x="413" y="420" text-anchor="middle" font-size="14">4.096</text>
+<text x="281" y="449" text-anchor="middle" font-size="16">Bits per key</text>
+<text x="751" y="103" text-anchor="middle" font-size="19" font-weight="600">Zipfian workload</text>
+<text x="751" y="123" text-anchor="middle" font-size="13" fill="#53616c">Selected positions: [6, 7, −10, −5]</text>
+<text x="565" y="170" text-anchor="end" font-size="14">500</text>
+<rect x="575" y="139" width="88" height="52" fill="rgb(247,245,244)" stroke="#fff" stroke-width="1"/>
+<text x="619" y="170" text-anchor="middle" font-size="16" fill="#202832">−0.6</text>
+<rect x="663" y="139" width="88" height="52" fill="rgb(249,239,234)" stroke="#fff" stroke-width="1"/>
+<text x="707" y="170" text-anchor="middle" font-size="16" fill="#202832">−3.0</text>
+<rect x="751" y="139" width="88" height="52" fill="rgb(249,239,233)" stroke="#fff" stroke-width="1"/>
+<text x="795" y="170" text-anchor="middle" font-size="16" fill="#202832">−3.2</text>
+<rect x="839" y="139" width="88" height="52" fill="rgb(253,219,199)" stroke="#fff" stroke-width="1"/>
+<text x="883" y="170" text-anchor="middle" font-size="16" fill="#202832">−11.1</text>
+<text x="565" y="222" text-anchor="end" font-size="14">2,000</text>
+<rect x="575" y="191" width="88" height="52" fill="rgb(248,242,239)" stroke="#fff" stroke-width="1"/>
+<text x="619" y="222" text-anchor="middle" font-size="16" fill="#202832">−1.8</text>
+<rect x="663" y="191" width="88" height="52" fill="rgb(250,235,226)" stroke="#fff" stroke-width="1"/>
+<text x="707" y="222" text-anchor="middle" font-size="16" fill="#202832">−4.9</text>
+<rect x="751" y="191" width="88" height="52" fill="rgb(233,240,244)" stroke="#fff" stroke-width="1"/>
+<text x="795" y="222" text-anchor="middle" font-size="16" fill="#202832">+4.1</text>
+<rect x="839" y="191" width="88" height="52" fill="rgb(249,236,228)" stroke="#fff" stroke-width="1"/>
+<text x="883" y="222" text-anchor="middle" font-size="16" fill="#202832">−4.4</text>
+<text x="565" y="274" text-anchor="end" font-size="14">8,000</text>
+<rect x="575" y="243" width="88" height="52" fill="rgb(221,235,242)" stroke="#fff" stroke-width="1"/>
+<text x="619" y="274" text-anchor="middle" font-size="16" fill="#202832" font-weight="700">+7.6</text>
+<rect x="577" y="245" width="84" height="48" fill="none" stroke="#162b40" stroke-width="2.5"/>
+<rect x="663" y="243" width="88" height="52" fill="rgb(209,229,240)" stroke="#fff" stroke-width="1"/>
+<text x="707" y="274" text-anchor="middle" font-size="16" fill="#202832">+10.9</text>
+<rect x="751" y="243" width="88" height="52" fill="rgb(227,237,243)" stroke="#fff" stroke-width="1"/>
+<text x="795" y="274" text-anchor="middle" font-size="16" fill="#202832">+5.9</text>
+<rect x="839" y="243" width="88" height="52" fill="rgb(250,235,226)" stroke="#fff" stroke-width="1"/>
+<text x="883" y="274" text-anchor="middle" font-size="16" fill="#202832">−4.8</text>
+<text x="565" y="326" text-anchor="end" font-size="14">32,000</text>
+<rect x="575" y="295" width="88" height="52" fill="rgb(174,211,230)" stroke="#fff" stroke-width="1"/>
+<text x="619" y="326" text-anchor="middle" font-size="16" fill="#202832">+17.1</text>
+<rect x="663" y="295" width="88" height="52" fill="rgb(199,224,237)" stroke="#fff" stroke-width="1"/>
+<text x="707" y="326" text-anchor="middle" font-size="16" fill="#202832">+12.8</text>
+<rect x="751" y="295" width="88" height="52" fill="rgb(249,239,234)" stroke="#fff" stroke-width="1"/>
+<text x="795" y="326" text-anchor="middle" font-size="16" fill="#202832">−3.0</text>
+<rect x="839" y="295" width="88" height="52" fill="rgb(253,219,200)" stroke="#fff" stroke-width="1"/>
+<text x="883" y="326" text-anchor="middle" font-size="16" fill="#202832">−10.8</text>
+<text x="565" y="378" text-anchor="end" font-size="14">128,000</text>
+<rect x="575" y="347" width="88" height="52" fill="rgb(218,233,242)" stroke="#fff" stroke-width="1"/>
+<text x="619" y="378" text-anchor="middle" font-size="16" fill="#202832">+8.4</text>
+<rect x="663" y="347" width="88" height="52" fill="rgb(216,233,241)" stroke="#fff" stroke-width="1"/>
+<text x="707" y="378" text-anchor="middle" font-size="16" fill="#202832">+8.8</text>
+<rect x="751" y="347" width="88" height="52" fill="rgb(249,236,228)" stroke="#fff" stroke-width="1"/>
+<text x="795" y="378" text-anchor="middle" font-size="16" fill="#202832">−4.5</text>
+<rect x="839" y="347" width="88" height="52" fill="rgb(227,126,100)" stroke="#fff" stroke-width="1"/>
+<text x="883" y="378" text-anchor="middle" font-size="16" fill="#202832">−28.2</text>
+<text x="619" y="420" text-anchor="middle" font-size="14">0.512</text>
+<text x="707" y="420" text-anchor="middle" font-size="14">1.024</text>
+<text x="795" y="420" text-anchor="middle" font-size="14">2.048</text>
+<text x="883" y="420" text-anchor="middle" font-size="14">4.096</text>
+<text x="751" y="449" text-anchor="middle" font-size="16">Bits per key</text>
+<text x="22" y="269" text-anchor="middle" font-size="16" transform="rotate(-90 22 269)">Partition size</text>
+<defs><linearGradient id="scale" x1="0%" y1="100%" x2="0%" y2="0%"><stop offset="0%" stop-color="#67001f"/><stop offset="10%" stop-color="#b2182b"/><stop offset="20%" stop-color="#d6604d"/><stop offset="30%" stop-color="#f4a582"/><stop offset="40%" stop-color="#fddbc7"/><stop offset="50%" stop-color="#f7f7f7"/><stop offset="60%" stop-color="#d1e5f0"/><stop offset="70%" stop-color="#92c5de"/><stop offset="80%" stop-color="#4393c3"/><stop offset="90%" stop-color="#2166ac"/><stop offset="100%" stop-color="#053061"/></linearGradient></defs>
+<rect x="966" y="139" width="20" height="260" fill="url(#scale)" stroke="#65717a" stroke-width=".6"/>
+<path d="M986 387.1818181818182h5" stroke="#202832"/>
+<text x="995" y="391.1818181818182" font-size="12">−50</text>
+<path d="M986 328.0909090909091h5" stroke="#202832"/>
+<text x="995" y="332.0909090909091" font-size="12">−25</text>
+<path d="M986 269h5" stroke="#202832"/>
+<text x="995" y="273" font-size="12">0</text>
+<path d="M986 209.9090909090909h5" stroke="#202832"/>
+<text x="995" y="213.9090909090909" font-size="12">+25</text>
+<path d="M986 150.8181818181818h5" stroke="#202832"/>
+<text x="995" y="154.8181818181818" font-size="12">+50</text>
+<text x="1061" y="269" text-anchor="middle" font-size="15" transform="rotate(-90 1061 269)">Pruning advantage (pp)</text>
+<text x="560" y="482" text-anchor="middle" font-size="13" fill="#53616c">Blue: Joint CM wins. Red: Bloom wins. Outlined cells: original selection configuration (8,000 rows, 0.512 BPK).</text>
+<text x="560" y="502" text-anchor="middle" font-size="12" fill="#53616c">Positions are fixed across all settings; no per-cell reselection.</text>
+</g></svg>

@@ -24,6 +24,20 @@ All **four** selected position combinations are evaluated against **both** query
 
 Five partition sizes (**500, 2,000, 8,000, 32,000, 128,000**) × four constant BPK levels (**0.512, 1.024, 2.048, 4.096**) plus three extra **256B-per-partition** settings at P=8,000/32,000/128,000 = **23 configurations per workload**. Each configuration includes Oracle, Bloom, Reference CM, and the four selected maps. Nominal bitmap budget is identical for competing methods, but their serialized metadata includes small schema/header differences.
 
+### Random-selected Joint Character Maps vs. Optimized Bloom
+
+![Pruning advantage of random-selected Joint Character Maps: Uniform and Zipfian heatmaps side by side](figures/random_selected_pruning_advantage.svg)
+
+The figure compares the fixed Random_Uniform (`[1, 3, 5, 11]`) and Random_Zipf (`[6, 7, -10, -5]`) winners with Optimized Bloom on their respective workloads. Each cell reports JCM minus Bloom in percentage points at the same partition size and bitmap budget. Bits per key are calculated as `8 × budget_bytes / partition_size`; serialized header overhead is excluded. The outlined cells mark the original selection configuration, not a proven optimum. Both positions were selected at that configuration and kept fixed across the sweep. The figure shows the 20 constant-BPK configurations per workload; the three supplemental fixed-256B settings remain in the CSV. No AI-generated design is included in this figure.
+
+At 0.512 BPK, the selected maps win in eight of ten workload/configuration comparisons. The 8,000-row setting is the smallest tested partition size at this BPK for which both workload-specific winners exceed Bloom. The largest observed advantage is +17.09 pp for Zipf at 32,000 rows and 0.512 BPK.
+
+Reproduce the vector figure directly from the archived CSV (Node.js 18+, no additional packages or new benchmark runs):
+
+```bash
+node scripts/plot_random_selected_advantage.mjs
+```
+
 ## 2. Main findings
 
 1. **Uniform, low memory:** at **0.512 BPK**, at least one Joint CM outperforms Bloom at **all five** P values. As soon as BPK reaches **1.024**, **Bloom wins against all five tested Joint CMs for all five P values**; this remains true for 2.048 and 4.096 BPK.
