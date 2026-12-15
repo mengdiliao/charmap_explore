@@ -10,6 +10,8 @@ Basic prompt: task and qualitative domain description (URLs/domain names/IPv4 ad
 
 ## Experiment A
 
+Optional standalone [A3-96 extension and exact migration/run/replot commands](a3-96-migration.md) add eight new free-count calls without changing A3/B0/C0 or rerunning B/C. Historical totals below describe the unchanged original protocol.
+
 Representation Search Space — primarily RQ2.
 
 | Group | Method | Character count | Candidate budget | Calls | Workloads |

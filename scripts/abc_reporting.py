@@ -58,17 +58,37 @@ def report(out,cfg,plots=False,rates=None):
                 candidates.append(data)
                 fixed_k=int(condition.split("_k")[1]) if alias in ("A1","A2") else None
                 groups[(alias,w,fixed_k)].append(data)
+    # Preserve proposal weighting across calls, while explicitly reporting unique designs.
+    per_call=[]
+    for c in cfg["conditions"]:
+        if c["group"]!="A3-96":continue
+        for w in WORKLOADS:
+            g=[r for r in candidates if r["source_condition"]==c["id"] and r["workload"]==w]
+            v=[float(r["pruning_pct"]) for r in g if r["evaluation_status"]=="evaluated"]
+            per_call.append({"condition":c["id"],"workload":w,"requested":12,
+                             "valid":sum(r["candidate_status"]=="valid" for r in g),"evaluated":len(v),
+                             "mean_pruning_pct":statistics.mean(v) if v else None,
+                             "best_of_12_pruning_pct":max(v) if len(v)==12 else None})
+    if any(c["group"]=="A3-96" for c in cfg["conditions"]):
+        for w in WORKLOADS:groups.setdefault(("A3-96",w,None),[])
     summaries=[]
     for (group,w,k),g in sorted(groups.items(),key=lambda x:(x[0][0],x[0][1],x[0][2] or 0)):
         v=[float(x["pruning_pct"]) for x in g if x["evaluation_status"]=="evaluated"]
-        s={"group":group,"workload":w,"fixed_k":k,"sample_records_per_file":g[0]["sample_records_per_file"],
-           "requested":12,"received_rows":len(g),"valid":sum(x["candidate_status"]=="valid" for x in g),
+        s={"group":group,"workload":w,"fixed_k":k,"sample_records_per_file":g[0]["sample_records_per_file"] if g else 0,
+           "requested":96 if group=="A3-96" else 12,"received_rows":len(g),"valid":sum(x["candidate_status"]=="valid" for x in g),
            "evaluated":len(v)}
+        if group=="A3-96":
+            valid=[r for r in g if r["candidate_status"]=="valid"]
+            unique=len({r["positions"] for r in valid})
+            s.update(expected_calls=8, completed_calls=sum(x["status"]=="complete" for x in statuses
+                     if x["condition"].startswith("A3-96_")), unique_valid_designs=unique,
+                     cross_call_duplicate_proposals=len(valid)-unique,
+                     best_of_96_pruning_pct=max(v) if len(v)==96 and s["valid"]==96 else None)
         if v:
             s.update(mean_pruning_pct=statistics.mean(v),median_pruning_pct=statistics.median(v),
                      best_observed_pruning_pct=max(v),worst_pruning_pct=min(v),
                      stddev_pruning_pct=statistics.stdev(v) if len(v)>1 else None,
-                     best_of_12_pruning_pct=max(v) if len(v)==12 else None)
+                     best_of_12_pruning_pct=max(v) if len(v)==12 and group!="A3-96" else None)
         summaries.append(s)
     matched=[];rng=random.Random(42)
     for (group,w,k),g in sorted(groups.items(),key=lambda x:(x[0][0],x[0][1],x[0][2] or 0)):
@@ -89,6 +109,11 @@ def report(out,cfg,plots=False,rates=None):
                         "matched_random_median_best_pct":statistics.median(best),
                         "matched_random_mean_pct":statistics.mean(means),
                         "note":"conditional on AI k counts; finite A1 pool; descriptive only"})
+    # 96 draws frequently exceed the 12-per-k frozen random pool. Never switch to replacement.
+    for w in WORKLOADS:
+        if ("A3-96",w,None) in groups:
+            matched.append({"group":"A3-96","workload":w,"resamples":0,
+                            "note":"not computed: finite 12-per-k A1 pool; no replacement or new random controls"})
     effects=[]
     for w in WORKLOADS:
         by={s["group"]:s for s in summaries if s["workload"]==w and s["group"] in ("B0","B1","B2","B3")}
@@ -122,7 +147,7 @@ def report(out,cfg,plots=False,rates=None):
             "estimated_cost_usd":usage_cost(usage,rates)})
     for name,data in (("candidate_results",candidates),("baseline_results",baselines),
                       ("condition_summary",summaries),("condition_status",statuses),
-                      ("matched_random",matched),("factorial_effects",effects),("ai_overheads",overheads),("failed_attempts",failed_attempts)):
+                      ("a3_96_call_summary",per_call),("matched_random",matched),("factorial_effects",effects),("ai_overheads",overheads),("failed_attempts",failed_attempts)):
         write_csv(report_dir/(name+".csv"),data)
     write_csv(report_dir/"sample_token_counts.csv",[
         {"condition":r["condition"],"workload":r["workloads"],
@@ -150,7 +175,7 @@ def make_plots(folder,rows,summaries,baselines,overheads,sizes):
     import matplotlib.pyplot as plt
     produced=set()
     managed={f"{stem}_{w}.png" for w in WORKLOADS for stem in (
-        "A_fixed_k","A_information_loss","A_free_k","B_performance","C_performance",
+        "A_fixed_k","A_information_loss","A_free_k","A3_96_free_k","A3_96_performance","B_performance","C_performance",
         "B_information_loss","B_interaction","B_input_tokens")}
     managed.update(("C_input_tokens.png","C_generation_time.png","C_generation_cost.png"))
     def savefig(fig,name,drawn=True):
@@ -170,10 +195,10 @@ def make_plots(folder,rows,summaries,baselines,overheads,sizes):
                       and r["character_count"]==k and r["evaluation_status"]=="evaluated"]
                 if vals:
                     drawn=True
-                    ax.scatter([k+offset]*len(vals),vals,s=17,alpha=.7,color=color,label=group if first else None)
+                    ax.scatter([k+offset]*len(vals),vals,s=17,alpha=.7,color=color,label=display_label(group,sizes) if first else None)
                     ax.plot([k+offset-.09,k+offset+.09],[statistics.median(vals)]*2,color=color,lw=2)
                     first=False
-        plot_baselines(ax,w);ax.set(xlabel="Character count",ylabel="Pruning (%)",xticks=range(1,9),title=f"Fixed-k candidate performance — {w}")
+        plot_baselines(ax,w);ax.set(xlabel="Character count",ylabel="Pruning (%)",xticks=range(1,9),title=f"Fixed character count: candidate pruning — {w}")
         if ax.get_legend_handles_labels()[0]:ax.legend()
         savefig(fig,f"A_fixed_k_{w}.png",drawn)
         fig,axs=plt.subplots(1,2,figsize=(11,4),sharey=True);drawn=False
@@ -189,15 +214,38 @@ def make_plots(folder,rows,summaries,baselines,overheads,sizes):
                     value=statistics.mean(float(r[field]) for r in valid)
                     ax.bar(k,value,bottom=base,color=color,label=lab if first else None);base+=value
                 first=False
-            ax.set(xlabel="Character count",xticks=range(1,9),title=group)
+            ax.set(xlabel="Character count",xticks=range(1,9),title=display_label(group,sizes))
             if ax.get_legend_handles_labels()[0]:ax.legend(fontsize=8)
         axs[0].set_ylabel("Percentage points")
+        fig.suptitle(f"Fixed character count: mean pruning and loss — {w}")
         savefig(fig,f"A_information_loss_{w}.png",drawn)
         fig,ax=plt.subplots(figsize=(7,4))
         free=[r for r in rows if r["group"]=="A3" and r["workload"]==w and r["candidate_status"]=="valid"]
         ax.bar(range(1,9),[sum(r["character_count"]==k for r in free) for k in range(1,9)])
-        ax.set(xlabel="Selected character count",ylabel="Valid proposals",xticks=range(1,9),title="Basic AI free-k")
+        ax.set(xlabel="Selected character count",ylabel="Valid proposals",xticks=range(1,9),title=f"Basic AI: free character count ({len(free)}/12 valid proposals) — {w}")
         savefig(fig,f"A_free_k_{w}.png",bool(free))
+        expanded=[r for r in rows if r["group"]=="A3-96" and r["workload"]==w and r["candidate_status"]=="valid"]
+        fig,ax=plt.subplots(figsize=(8,4))
+        ax.bar(range(1,9),[sum(r["character_count"]==k for r in expanded) for k in range(1,9)],color="teal")
+        calls=len({r["source_condition"] for r in expanded})
+        ax.set(xlabel="Selected character count",ylabel="Valid proposal slots (duplicates retained)",xticks=range(1,9),
+               title=f"Basic AI: free character count — {w}\n{len(expanded)}/96 valid slots; {calls}/8 calls with valid proposals")
+        savefig(fig,f"A3_96_free_k_{w}.png",bool(expanded))
+        fig,ax=plt.subplots(figsize=(9,4));drawn=False
+        compared=("A1","A2","A3-96");evaluated_counts=[]
+        for i,g in enumerate(compared):
+            vals=[float(r["pruning_pct"]) for r in rows if r["group"]==g and r["workload"]==w and r["evaluation_status"]=="evaluated"]
+            evaluated_counts.append(len(vals))
+            if vals:
+                drawn|=g=="A3-96"
+                ax.scatter([i]*len(vals),vals,s=17,alpha=.5,color="teal")
+                ax.plot([i-.15,i+.15],[statistics.mean(vals)]*2,color="black",lw=2)
+        plot_baselines(ax,w)
+        ax.set(xticks=range(3),xticklabels=[f"{name}\n{n}/96 evaluated" for name,n in zip(("Uniform random: fixed counts", "Basic AI: fixed counts", "Basic AI: free counts"),evaluated_counts)],
+               ylabel="Pruning (%)",title=f"Planned 96-slot budgets: candidate pruning — {w}")
+        if ax.get_legend_handles_labels()[0]:ax.legend()
+        savefig(fig,f"A3_96_performance_{w}.png",drawn)
+
         for label,groups in (("B",["B0","B1","B2","B3"]),("C",["C0","C1","C2","C3","C4"])):
             fig,ax=plt.subplots(figsize=(8,4));drawn=False
             for i,g in enumerate(groups):
@@ -208,11 +256,11 @@ def make_plots(folder,rows,summaries,baselines,overheads,sizes):
                     ax.scatter([i]*len(vals),vals,alpha=.6,s=20,color="teal")
                     ax.plot([i-.15,i+.15],[statistics.mean(vals)]*2,color="black",lw=2)
             plot_baselines(ax,w)
-            labels=groups if label=="B" else list(map(str,[0,*sizes]))
+            labels=[display_label(g,sizes) for g in groups] if label=="B" else ["0\nBasic only", *map(str,sizes)]
             labels=[name if any(r["group"]==g and r["workload"]==w and r["evaluation_status"]=="evaluated" for r in rows)
                     else name+"\n(no results)" for name,g in zip(labels,groups)]
             ax.set(xticks=range(len(groups)),xticklabels=labels,ylabel="Pruning (%)",
-                   xlabel="Information source" if label=="B" else "Sample records per file",title=f"{label} candidate performance — {w}")
+                   xlabel="Information source" if label=="B" else "Sample records per file",title=f"{'Information source' if label=='B' else 'Raw sample size'}: candidate pruning — {w}")
             if ax.get_legend_handles_labels()[0]:ax.legend()
             savefig(fig,f"{label}_performance_{w}.png",drawn)
         fig,ax=plt.subplots(figsize=(8,4))
@@ -226,7 +274,7 @@ def make_plots(folder,rows,summaries,baselines,overheads,sizes):
                 value=statistics.mean(float(r[field]) for r in valid)
                 ax.bar(i,value,bottom=base,color=color,label=lab if first else None);base+=value
             first=False
-        ax.set(xticks=range(4),xticklabels=labels,ylabel="Percentage points",title=f"Mean information loss — {w}")
+        ax.set(xticks=range(4),xticklabels=[display_label(g,sizes) for g in labels],ylabel="Percentage points",title=f"Mean information loss — {w}")
         if ax.get_legend_handles_labels()[0]:ax.legend()
         savefig(fig,f"B_information_loss_{w}.png",drawn)
         by={s["group"]:s for s in summaries if s["workload"]==w and s["group"] in ("B0","B1","B2","B3")
@@ -235,7 +283,7 @@ def make_plots(folder,rows,summaries,baselines,overheads,sizes):
             fig,ax=plt.subplots(figsize=(6,4))
             for groups,label in ((("B0","B2"),"No profile"),(("B1","B3"),"Profile")):
                 ax.plot([0,1],[by[g]["mean_pruning_pct"] for g in groups],marker="o",label=label)
-            ax.set(xticks=[0,1],xticklabels=["No raw","Raw"],ylabel="Mean pruning (%)",title=f"B factorial interaction — {w}")
+            ax.set(xticks=[0,1],xticklabels=["No raw observations",f"{sizes[1]:,} raw records/file"],ylabel="Mean pruning (%)",title=f"Profile × raw observations: interaction — {w}")
             ax.legend();savefig(fig,f"B_interaction_{w}.png")
         fig,ax=plt.subplots(figsize=(8,4));drawn=False
         for i,g in enumerate(["B0","B1","B2","B3"]):
@@ -243,7 +291,7 @@ def make_plots(folder,rows,summaries,baselines,overheads,sizes):
             r=next((x for x in overheads if x["group"]==sources and w in x["workloads"].split(";")),None)
             if r and r["input_tokens"] is not None:
                 ax.bar(i,r["input_tokens"],color="teal");drawn|=i>0
-        ax.set(xticks=range(4),xticklabels=["B0","B1","B2","B3"],ylabel="Actual input tokens",title=f"B token usage — {w}")
+        ax.set(xticks=range(4),xticklabels=[display_label(g,sizes) for g in ("B0","B1","B2","B3")],ylabel="Actual input tokens",title=f"Information source: input token usage — {w}")
         savefig(fig,f"B_input_tokens_{w}.png",drawn)
     for metric,label,file in (("input_tokens","Actual input tokens","C_input_tokens.png"),
                               ("generation_seconds","Generation seconds","C_generation_time.png"),
@@ -257,9 +305,44 @@ def make_plots(folder,rows,summaries,baselines,overheads,sizes):
             if by_size:
                 # Missing measurements are gaps, never zeros or interpolated values.
                 ax.plot([0,*sizes],[by_size.get(n,float("nan")) for n in [0,*sizes]],marker="o",label=w)
-        ax.set(xlabel="Sample records per file",ylabel=label,title="C — "+label)
+        ax.set(xlabel="Sample records per file",ylabel=label,title="Raw sample size: "+label)
         if ax.get_legend_handles_labels()[0]:ax.legend()
         savefig(fig,file,drawn)
     # Remove obsolete generated figures only, after successful plotting.
     for name in managed-produced:
         (folder/name).unlink(missing_ok=True)
+
+
+def display_label(group,sizes):
+    return {"A1":"Uniform random", "A2":"Basic AI", "B0":"Basic only",
+            "B1":"Basic + profile", "B2":f"Basic + raw\n({sizes[1]:,}/file)",
+            "B3":f"Basic + profile + raw\n({sizes[1]:,}/file)"}.get(group,group)
+
+
+def replot(out):
+    """CSV-only path: no config, raw inputs, evaluation, API access or CSV rewrites."""
+    folder=out/"report"
+    def read(name):
+        with (folder/(name+".csv")).open(newline="",encoding="utf-8") as f:
+            return list(csv.DictReader(f))
+    rows=read("candidate_results");summaries=read("condition_summary")
+    baselines=read("baseline_results");overheads=read("ai_overheads")
+    for r in rows:
+        r["character_count"]=int(r["character_count"]) if r["character_count"] else None
+    for r in summaries:
+        r["evaluated"]=int(r["evaluated"])
+        if r.get("mean_pruning_pct"):r["mean_pruning_pct"]=float(r["mean_pruning_pct"])
+    for r in overheads:
+        r["sample_records_per_file"]=int(r["sample_records_per_file"])
+        for field in ("input_tokens","generation_seconds","estimated_cost_usd"):
+            r[field]=float(r[field]) if r.get(field) else None
+    # Recover actual frozen sample sizes from rows rather than assuming defaults.
+    sizes=[]
+    for group in ("C1","C2","C3","C4"):
+        values={int(r["sample_records_per_file"]) for r in summaries if r["group"]==group}
+        source="B2" if group=="C2" else group
+        values.update(r["sample_records_per_file"] for r in overheads if r["group"]==source)
+        if len(values)!=1:raise ValueError("Cannot infer frozen sample size for "+group+"; use report with a complete prepared run")
+        sizes.append(values.pop())
+    make_plots(folder,rows,summaries,baselines,overheads,sizes)
+    print("Replotted existing CSVs only:",folder)

@@ -244,10 +244,13 @@ def config(out):
 
 def select_conditions(cfg,selection):
     if selection=="all": return cfg["conditions"]
-    if selection=="A": return [c for c in cfg["conditions"] if c["group"] in ("A2","A3")]
+    if selection=="A": return [c for c in cfg["conditions"] if c["group"] in ("A2","A3","A3-96")]
     if selection=="B": return [c for c in cfg["conditions"] if c["group"] in ("A3","B1","B2","B3")]
     if selection=="C": return [c for c in cfg["conditions"] if c["group"] in ("A3","B2","C1","C3","C4")]
-    selected=[c for c in cfg["conditions"] if c["id"]==selection]
+    if selection=="A3-96":
+        selected=[c for c in cfg["conditions"] if c["group"]=="A3-96"]
+    else:
+        selected=[c for c in cfg["conditions"] if c["id"]==selection]
     if not selected:raise ValueError("Unknown condition: "+selection)
     return selected
 
@@ -281,3 +284,38 @@ def upgrade_output_budget(out):
     cfg["max_output_tokens"]=MAX_OUTPUT
     tmp=out/"config.json.tmp";save(tmp,cfg);tmp.replace(out/"config.json")
     print(f"Output budget: {old} -> {MAX_OUTPUT}; prompts and samples unchanged")
+
+
+def a3_96_plan():
+    """Eight fresh responses, identical Basic prompt, no cross-call feedback."""
+    return [{"id":f"A3-96_r{i:02d}", "group":"A3-96", "replicate":i,
+             "k":None, "profile":False, "sample_size":0,
+             "workloads":list(WORKLOADS)} for i in range(1,9)]
+
+
+def add_a3_96(out):
+    """Opt-in, offline migration. Keep all existing settings, IDs and frozen files."""
+    cfg=config(out)
+    plan=a3_96_plan()
+    existing=[c for c in cfg["conditions"] if c["group"]=="A3-96"]
+    if existing:
+        if [{k:v for k,v in c.items() if k!="prompt_sha256"} for c in existing]!=plan:
+            raise ValueError("Conflicting A3-96 plan")
+        print("A3-96 already installed; no changes")
+        return
+    original=next(c for c in cfg["conditions"] if c["id"]=="A3")
+    prompt=(out/"conditions/A3/prompt.txt").read_bytes()
+    if prompt.decode("utf-8")!=render_prompt(original):
+        raise ValueError("Original A3 prompt differs from Basic protocol")
+    backup=out/"config.before_a3_96.json"
+    if backup.exists():raise ValueError("Migration backup already exists; inspect interrupted migration")
+    if any((out/"conditions"/c["id"]).exists() for c in plan):
+        raise ValueError("A3-96 folder already exists; inspect before migration")
+    save(backup,cfg)
+    for c in plan:
+        folder=out/"conditions"/c["id"];folder.mkdir()
+        (folder/"prompt.txt").write_bytes(prompt)
+        c["prompt_sha256"]=digest(folder/"prompt.txt")
+    cfg["conditions"].extend(plan)
+    tmp=out/"config.a3_96.tmp";save(tmp,cfg);tmp.replace(out/"config.json")
+    print("Added eight independent A3-96 prompts; no API calls; A3/B0/C0 unchanged")

@@ -63,8 +63,12 @@ def preparation_measurements(out,cfg):
     root=out/"preparation_benchmark"
     if not (root/"latest.json").exists():return None
     data=load(root/load(root/"latest.json")["folder"]/"measurements.json")
+    prompts={c["id"]:c["prompt_sha256"] for c in cfg["conditions"]}
     if (data["input_sha256"]!=cfg["input_sha256"] or data["sample_sizes"]!=cfg["sample_sizes"] or
-        data["prompt_sha256"]!={c["id"]:c["prompt_sha256"] for c in cfg["conditions"]} or
+        any(data["prompt_sha256"].get(c["id"])!=c["prompt_sha256"]
+            for c in cfg["conditions"] if c["group"]!="A3-96") or
+        any(value!=prompts.get(key)
+            for key,value in data["prompt_sha256"].items()) or
         data["random_sha256"]!=cfg["random_sha256"]):
         raise ValueError("Preparation timing provenance mismatch")
     return data

@@ -72,3 +72,5 @@ The runtime command uses JMH 1.37 with 2 JVM forks, 3 warm-up passes and 5 measu
 
 The earlier Experiment 3, Experiment 4 and partition-size/budget sensitivity results are preserved as preliminary evidence and reproducibility artifacts, not combined with the ABC comparisons. See [historical methodology](docs/experiment3-level1.md), [statistical profiling](docs/experiment4-simple-profiling.md), and [historical results](results/README.md). Their older prompts and reference baselines remain in those historical files only.
 
+
+Standalone free-count search: see [A3-96 migration and offline replot commands](docs/a3-96-migration.md). Existing A3 remains the B0/C0 baseline.

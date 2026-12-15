@@ -2,10 +2,10 @@
 """ABC: prepare offline, count tokens, generate one condition, evaluate, report."""
 import argparse
 from pathlib import Path
-from abc_design import (ROOT, DEFAULT_SIZES, MODEL, MAX_INPUT, prepare, config, select_conditions, upgrade_output_budget)
+from abc_design import (ROOT, DEFAULT_SIZES, MODEL, MAX_INPUT, prepare, config, select_conditions, upgrade_output_budget, add_a3_96)
 from abc_api import count_tokens, generate, validate_saved
 from abc_evaluation import evaluate
-from abc_reporting import report
+from abc_reporting import report, replot
 from abc_overheads import measure_preparation
 from abc_runtime import runtime
 
@@ -18,7 +18,7 @@ def main():
     p.add_argument("--model",default=MODEL)
     p.add_argument("--max-input-tokens",type=int,default=MAX_INPUT)
     p.add_argument("--allow-unpinned",action="store_true",help="Synthetic/local fixture only")
-    for name in ("count-tokens","generate","validate","evaluate","report","list","upgrade-output-budget","measure-preparation","runtime"):
+    for name in ("count-tokens","generate","validate","evaluate","report","list","upgrade-output-budget","measure-preparation","runtime","add-a3-96","replot"):
         a=sub.add_parser(name)
         if name in ("count-tokens","generate","validate","evaluate"):
             a.add_argument("--condition",required=name in ("generate","validate"),default="all",
@@ -45,6 +45,10 @@ def main():
         prepare(args.data,out,args.sample_sizes,args.model,args.allow_unpinned,args.max_input_tokens);return
     if args.command=="upgrade-output-budget":
         upgrade_output_budget(out);return
+    if args.command=="replot":
+        replot(out);return
+    if args.command=="add-a3-96":
+        add_a3_96(out);return
     cfg=config(out)
     if args.command=="list":
         for c in cfg["conditions"]:print(c["id"],"k="+str(c["k"]),"samples/file="+str(c["sample_size"]),
