@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title description">
 <title id="title">Pruning advantage of random-selected Joint Character Maps</title>
-<desc id="description">Two side-by-side heatmaps show the difference in pruning percentage points between a fixed random-selected JCM and Optimized Bloom for five partition sizes and four bits-per-key budgets. Positive blue cells favor JCM; negative red cells favor Bloom. The original selection configuration is outlined.</desc>
+<desc id="description">Two side-by-side heatmaps show the difference in pruning percentage points between a fixed random-selected JCM and Optimized Bloom for five partition sizes and four bits-per-key budgets. Positive blue cells favor JCM; negative red cells favor Bloom.</desc>
 <rect width="1120" height="520" fill="#ffffff"/>
 <g font-family="DejaVu Sans, Arial, sans-serif" fill="#202832">
 <text x="560" y="36" text-anchor="middle" font-size="25" font-weight="700">Pruning advantage of random-selected Joint Character Maps</text>
@@ -27,8 +27,7 @@
 <text x="413" y="222" text-anchor="middle" font-size="16" fill="#202832">−26.3</text>
 <text x="95" y="274" text-anchor="end" font-size="14">8,000</text>
 <rect x="105" y="243" width="88" height="52" fill="rgb(230,239,244)" stroke="#fff" stroke-width="1"/>
-<text x="149" y="274" text-anchor="middle" font-size="16" fill="#202832" font-weight="700">+4.9</text>
-<rect x="107" y="245" width="84" height="48" fill="none" stroke="#162b40" stroke-width="2.5"/>
+<text x="149" y="274" text-anchor="middle" font-size="16" fill="#202832">+4.9</text>
 <rect x="193" y="243" width="88" height="52" fill="rgb(249,239,233)" stroke="#fff" stroke-width="1"/>
 <text x="237" y="274" text-anchor="middle" font-size="16" fill="#202832">−3.2</text>
 <rect x="281" y="243" width="88" height="52" fill="rgb(250,200,175)" stroke="#fff" stroke-width="1"/>
@@ -80,8 +79,7 @@
 <text x="883" y="222" text-anchor="middle" font-size="16" fill="#202832">−4.4</text>
 <text x="565" y="274" text-anchor="end" font-size="14">8,000</text>
 <rect x="575" y="243" width="88" height="52" fill="rgb(221,235,242)" stroke="#fff" stroke-width="1"/>
-<text x="619" y="274" text-anchor="middle" font-size="16" fill="#202832" font-weight="700">+7.6</text>
-<rect x="577" y="245" width="84" height="48" fill="none" stroke="#162b40" stroke-width="2.5"/>
+<text x="619" y="274" text-anchor="middle" font-size="16" fill="#202832">+7.6</text>
 <rect x="663" y="243" width="88" height="52" fill="rgb(209,229,240)" stroke="#fff" stroke-width="1"/>
 <text x="707" y="274" text-anchor="middle" font-size="16" fill="#202832">+10.9</text>
 <rect x="751" y="243" width="88" height="52" fill="rgb(227,237,243)" stroke="#fff" stroke-width="1"/>
@@ -125,6 +123,6 @@
 <path d="M986 150.8181818181818h5" stroke="#202832"/>
 <text x="995" y="154.8181818181818" font-size="12">+50</text>
 <text x="1061" y="269" text-anchor="middle" font-size="15" transform="rotate(-90 1061 269)">Pruning advantage (pp)</text>
-<text x="560" y="482" text-anchor="middle" font-size="13" fill="#53616c">Blue: Joint CM wins. Red: Bloom wins. Outlined cells: original selection configuration (8,000 rows, 0.512 BPK).</text>
+<text x="560" y="482" text-anchor="middle" font-size="13" fill="#53616c">Blue: Joint CM wins. Red: Bloom wins.</text>
 <text x="560" y="502" text-anchor="middle" font-size="12" fill="#53616c">Positions are fixed across all settings; no per-cell reselection.</text>
 </g></svg>
