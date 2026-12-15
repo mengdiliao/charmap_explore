@@ -1,6 +1,6 @@
 # Shalla data and workloads
 
-The Experiment 3 dataset and query workloads are derived from [How to Train Your Filter](https://arxiv.org/abs/2602.13484), using the authors' [pinned repository](https://github.com/saltsystemslab/How-to-Train-Your-Filter/tree/c970c3436465355e8b13c6d525bcc0dc72620312) and archive data/compressed/shalla.tar.gz (Git blob b1747b1229a5bc4041b7c28b829b0cb05182257a).
+The preliminary and ABC studies use the dataset and query workloads derived from [How to Train Your Filter](https://arxiv.org/abs/2602.13484), using the authors' [pinned repository](https://github.com/saltsystemslab/How-to-Train-Your-Filter/tree/c970c3436465355e8b13c6d525bcc0dc72620312) and archive data/compressed/shalla.tar.gz (Git blob b1747b1229a5bc4041b7c28b829b0cb05182257a).
 
 The script [prepare_shalla.py](../scripts/prepare_shalla.py) downloads the archive, verifies its Git blob hash and extracts shalla_combined.csv. Rows with label 1 become the stored keys; label 0 rows are nonmembers. The original candidate pool has 3,905,928 rows, of which 2,926,705 are stored and 979,223 are nonmembers. The benchmark uses 2,926,705 unique stored ASCII strings.
 
@@ -13,7 +13,7 @@ The original authors' C generator is compiled unchanged and used to produce the 
 
 ## Obtain the exact inputs
 
-Download the [prepared GitHub Actions artifact](https://github.com/mengdiliao/charmap_explore/actions/runs/44195004791/artifacts/14377239207) if it is still available (requires repo access; artifact retention is limited). Extract at the repository root so the following files exist:
+If you already have the three prepared text files, use them directly with `--data /path/to/shalla`. Otherwise regenerate them on **Linux with glibc**, Python 3.12, GCC and network access. The [preparation workflow](../.github/workflows/prepare-shalla.yml) also runs these steps on Ubuntu. You can download its artifact while available and extract it at the repository root. No particular Actions run needs to remain available.
 
 ```text
 data/shalla/
@@ -25,14 +25,23 @@ data/shalla/
 └── manifest.json
 ```
 
-Only the three text files are needed for evaluation. If the artifact has expired, regenerate on Linux with Python 3.12+, NumPy, GCC and network access:
+Run the following only when creating inputs in a fresh checkout. The script writes `data/shalla` and verifies the three text-file hashes.
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 scripts/prepare_shalla.py
 ```
 
-The C generator's rand() is platform-dependent; native macOS regeneration may not produce the pinned hashes. The upstream files are cached under .upstream/shalla. Input data are not tracked in Git.
+On macOS, one option is to run the Linux generator with Docker from the repository root, then use the files with a local JDK. Start with an empty `data/shalla` directory. The source checkout is mounted read-only except for the data and download cache directories.
+
+```bash
+mkdir -p data .upstream
+docker run --rm -v "$PWD:/repo:ro" -v "$PWD/data:/repo/data" \
+  -v "$PWD/.upstream:/repo/.upstream" -w /repo python:3.12-bookworm \
+  bash -ec 'python -m pip install -r requirements.txt && python scripts/prepare_shalla.py'
+```
+
+The C generator uses platform-dependent `rand()` for Uniform queries. Native macOS regeneration may produce different hashes. The upstream files are cached under .upstream/shalla. Input data are not tracked in Git.
 
 ## Verify inputs
 

@@ -1,6 +1,12 @@
 # Experiment results
 
-## Main results
+## Thesis results
+
+- [Preliminary experiments](preliminary/README.md) include all three comparisons, the source tables, PNG previews and vector PDFs.
+- [Experiments A, B and C](../runs/experiment_abc/report/) include the standalone A3-96 extension. [Runtime measurements](../runs/experiment_abc/runtime/) cover the original representative designs.
+- [Rebuild the reports](../docs/reproduction.md) from saved data or rerun on Shalla.
+
+## Historical comparisons
 
 | Results | Documentation | Scope |
 | --- | --- | --- |

@@ -4,6 +4,11 @@ import csv, hashlib, json, os, subprocess, sys, tarfile, urllib.request
 from pathlib import Path
 import numpy as np
 
+if __package__:
+    from .experiment3 import verify
+else:
+    from experiment3 import verify
+
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "c970c3436465355e8b13c6d525bcc0dc72620312"
 BASE = "https://raw.githubusercontent.com/saltsystemslab/How-to-Train-Your-Filter/" + PIN
@@ -92,6 +97,7 @@ def main():
                                     "sha256":digest(path),"generator_binary_sha256":digest(binary)}
     manifest["dataset_sha256"]=digest(OUT/"dataset.txt")
     (OUT/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+    verify(OUT)
     print(json.dumps(manifest,indent=2))
 
 if __name__ == "__main__":

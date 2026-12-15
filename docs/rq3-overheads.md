@@ -4,12 +4,14 @@
 
 The ABC generation design, prompts, sample sizes, pruning algorithm, partition layout, candidate budget and planned 21 AI calls remain unchanged. No new AI calls are required for these benchmarks. Keep the setup fixed and record the machine/OS/CPU/RAM/JDK; do not combine timing measurements from materially different environments.
 
+For the commands below, first create a working copy using the [ABC replay](reproduction.md#timing-and-new-generations). The published runtime targets exclude A3-96.
+
 ## 1. Preparation benchmark
 
 After the existing prepare step (or directly on an already prepared run):
 
 ~~~bash
-python3 scripts/experiment_abc.py measure-preparation --out runs/experiment_abc
+python3 scripts/experiment_abc.py measure-preparation --out runs/new-abc/abc --data data/shalla
 ~~~
 
 This command verifies source hashes, independently recomputes the original profiles, samples, prompts and random proposals and checks them against the frozen artifacts. It does not modify the configuration, prompts, samples, generation artifacts, or token-count caches. It writes a new timestamped measurement directory and a latest pointer.
@@ -50,7 +52,7 @@ estimated_total_design_seconds is the sum of design-before-selection and candida
 Run after generating and evaluating the main candidates:
 
 ~~~bash
-python3 scripts/experiment_abc.py runtime --out runs/experiment_abc
+python3 scripts/experiment_abc.py runtime --out runs/new-abc/abc --data data/shalla
 ~~~
 
 No Anthropic credentials are needed. The command automatically selects the observed best valid candidate per workload from A1 (all 96 random fixed-k proposals), B0 (A3), B1, B2, B3 and C4, plus optimized Bloom. Selection is based only on pruning performance, never on runtime. This is a representative-winner comparison; A1 has a larger search budget than the 12-candidate AI conditions, and these selected designs are not unbiased samples of each method. Oracle is not a deployed fixed-budget statistic and is excluded from runtime comparison. Reference Joint CM is not a baseline.
@@ -95,7 +97,7 @@ The main evaluator already measures the bitmap payload, actual serialized metada
 
 ## 6. Reproducibility
 
-Use the same run directory for preparation measurement, ABC evaluation, runtime and reporting. Existing local runs can be updated via git pull and measure-preparation without regenerating samples or prompts. Because build.gradle changes, the main evaluation cache fingerprint changes; if ABC was evaluated before this update, re-evaluate the already frozen candidates (no API calls) to populate the new cache. Previous artifacts are preserved.
+Use the same run directory for preparation measurement, ABC evaluation, runtime and reporting. Changes to build.gradle or the Java evaluation source invalidate the evaluation cache fingerprint. The current reproduction entry point leaves those inputs unchanged.
 
 Offline test commands:
 

@@ -1,0 +1,69 @@
+name: Reproduce thesis experiments
+
+on:
+  push:
+    branches: [experiment/preliminary-and-ai]
+  pull_request:
+    paths:
+      - 'experiments/**'
+      - 'scripts/**'
+      - 'src/**'
+      - 'results/**'
+      - 'runs/**'
+      - 'build.gradle'
+      - 'requirements*.txt'
+      - '.github/workflows/reproduce.yml'
+  workflow_dispatch:
+    inputs:
+      study:
+        description: Optional full evaluation from pinned Shalla data, without AI requests
+        type: choice
+        options: [none, preliminary, abc, all]
+        default: none
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python -m pip install -r requirements-plotting.txt
+      - run: python -m unittest discover -s experiments/tests -v
+      - run: python -m unittest discover -s scripts -v
+      - run: ./gradlew --console=plain test
+      - run: python -m experiments check
+      - run: python -m experiments report --out runs/ci-report
+      - name: Check report coverage and preserve source files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for scope, source in [('preliminary', 'results/preliminary'), ('abc', 'runs/experiment_abc/report')]:
+              folder = Path('runs/ci-report') / scope / 'report'
+              for ext in ('*.csv', '*.png', '*.pdf'):
+                  expected = {p.name for p in Path(source).glob(ext)}
+                  actual = {p.name for p in folder.glob(ext)}
+                  assert expected == actual, (scope, ext, expected ^ actual)
+          PY
+          git diff --exit-code
+      - name: Recreate pinned inputs on Linux and evaluate the selected study
+        if: github.event_name == 'workflow_dispatch' && inputs.study != 'none'
+        env:
+          STUDY: ${{ inputs.study }}
+        run: |
+          python scripts/prepare_shalla.py
+          python -m experiments run "$STUDY" --out runs/ci-replay
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.study != 'none'
+        with:
+          name: reproduced-reports
+          path: runs/ci-replay/*/report/
+          if-no-files-found: error

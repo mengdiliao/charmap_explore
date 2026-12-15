@@ -6,14 +6,16 @@ Measure whether adding eight simple dataset/workload characteristics improves AI
 
 ## Run
 
+To replay the already published responses, follow the [historical reproduction commands](reproduction.md#historical-studies). This section covers a fresh study.
+
 Python 3.10+; no additional Python package is required for this stage. Obtain the pinned ASCII Shalla text files using [data preparation](data-preparation.md). No external classification file is needed:
 
 ```bash
 python3 scripts/experiment4.py prepare --workload uniform \
-  --out runs/experiment4_uniform
+  --out runs/new-e4-uniform
 
 python3 scripts/experiment4.py prepare --workload zipf \
-  --out runs/experiment4_zipf
+  --out runs/new-e4-zipf
 ```
 
 The default input directory is data/shalla. The workload flag selects queries_uniform.txt or queries_zipf.txt. To explicitly select input files, use --dataset-file and --query-file (and still specify --workload). --data selects a directory instead. Only the selected query file is read; the other is not required. Default checks verify the selected file and dataset against the Experiment 3 pinned SHA-256 values. Use --allow-unpinned only for intentionally different inputs, and --examples with a JSON object of actual stored strings if the original samples are not members of your dataset. The workload label must describe the supplied query file; a checksum cannot verify its distribution.
@@ -49,7 +51,7 @@ Host-shaped strings consist of dot-separated, nonempty ASCII letter/digit/hyphen
 ## Outputs per run
 
 ```text
-runs/experiment4_uniform/   # or experiment4_zipf/
+runs/new-e4-uniform/   # or new-e4-zipf/
   dataset_profile.json     # counts, percentages, length summary, prefix/suffix lists
   workload_profile.json    # full selected workload counts, membership, hot keys
   prompt_profile.json      # compact percentages and hot keys fed to AI
@@ -68,8 +70,8 @@ Preparation makes no API calls. The existing Experiment 3 generate/freeze/evalua
 Use your existing prepared run directories without rerunning prepare. Set ANTHROPIC_API_KEY in your local shell (never commit it). Each command makes one paid Anthropic Messages API request using the stored prompt and default model/effort from config.json:
 
 ```bash
-python3 scripts/experiment4.py generate --out runs/experiment4_uniform --arm profiled
-python3 scripts/experiment4.py generate --out runs/experiment4_zipf --arm profiled
+python3 scripts/experiment4.py generate --out runs/new-e4-uniform --arm profiled
+python3 scripts/experiment4.py generate --out runs/new-e4-zipf --arm profiled
 ```
 
 The profiled arm uses prompt.md. The optional control arm uses prompt_control.md; it is not required by the current evaluation. Use one fresh conversation per request; do not give evaluator feedback. The generation command verifies the prepared artifact hashes and reuses Experiment 3 candidate validation. Both arms use the same model, effort and candidate constraints. If a model override is needed, use the same --model value for every arm and workload; the actual model returned by the API is also recorded. Optional --call 2 (and subsequent positive numbers) makes an independent repeat. Unpinned runs require explicit --allow-unpinned.
@@ -81,8 +83,8 @@ Each request reserves ai/<arm>/call_<n>/ and records request.json before contact
 Use the existing generated profiled response. JDK 21 and the Gradle wrapper are required.
 
 ```bash
-python3 scripts/experiment4.py evaluate --out runs/experiment4_uniform
-python3 scripts/experiment4.py evaluate --out runs/experiment4_zipf
+python3 scripts/experiment4.py evaluate --out runs/new-e4-uniform
+python3 scripts/experiment4.py evaluate --out runs/new-e4-zipf
 ```
 
 The evaluate command automatically freezes the 12 existing profiled proposals, selects the maximum pruning_pct among AI rows for the selected workload from runs/experiment3_unified_hashing/proposal_results.csv, and evaluates the historical best, all profiled proposals, Oracle and optimized Bloom. No AI Control response, Random, reference map or API key is required. The Java evaluator reads only the selected full query file. Input hashes, historical settings and the response provenance are checked. Historical best retained counts must match the new replay exactly. Nominal BPK is 0.512, P=8000, budget=512B, seed=55. The four groups produce 15 rows per workload. All AI proposals are preserved even if a profiled combination matches the historical best.
@@ -90,7 +92,7 @@ The evaluate command automatically freezes the 12 existing profiled proposals, s
 Use --call N for a different existing profiled response. Default input file paths are read from config.json; override relocated files with --dataset-file and --query-file (hashes must match). --historical-run changes the directory containing historical config.json, runtime.json and proposal_results.csv. --heap 8g adjusts the Java heap. --eval-out selects a fresh destination if repeating evaluation; existing outputs are not overwritten. No prepare or generate rerun is needed.
 
 ```text
-runs/experiment4_uniform/evaluation/profiled/call_1/
+runs/new-e4-uniform/evaluation/profiled/call_1/
   frozen.json
   designs.tsv
   runtime.json

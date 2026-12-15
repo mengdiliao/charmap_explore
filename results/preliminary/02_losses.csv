@@ -1,0 +1,3 @@
+workload,partition_size,budget_bytes,nominal_bpk,oracle_pct,exact_joint_pct,actual_joint_pct,bloom_pct,projection_loss_pp,hashing_loss_pp
+uniform,8000,512,0.512,99.795257923,25.011785027,14.400139508,14.150550574,74.783472896,10.611645519
+zipf,8000,512,0.512,99.742021038,8.244467732,4.645519836,14.518079426,91.497553306,3.598947896

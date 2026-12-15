@@ -130,12 +130,17 @@ class A396Test(unittest.TestCase):
         if not (root/'report/candidate_results.csv').exists():self.skipTest('archived report unavailable')
         import shutil
         with tempfile.TemporaryDirectory() as tmp, patch('abc_api.urlopen',side_effect=AssertionError('offline')):
-            out=Path(tmp);shutil.copytree(root/'report',out/'report')
+            out=Path(tmp)
+            expected={p.name for p in (root/'report').glob('*.png')}
+            extension={f'A3_96_{metric}_{w}.png' for w in WORKLOADS for metric in ('free_k','performance')}
+            self.assertTrue(extension <= expected)
+            self.assertEqual(len(expected - extension),18)
+            shutil.copytree(root/'report',out/'report',ignore=shutil.ignore_patterns('*.png'))
             before={p.name:p.read_bytes() for p in (out/'report').glob('*.csv')}
             with patch('abc_reporting.read_cache',side_effect=AssertionError('CSV only')):
                 replot(out)
             self.assertEqual(before,{p.name:p.read_bytes() for p in (out/'report').glob('*.csv')})
-            self.assertEqual(len(list((out/'report').glob('*.png'))),18)
+            self.assertEqual({p.name for p in (out/'report').glob('*.png')},expected)
 
 
 if __name__=='__main__':unittest.main()

@@ -26,7 +26,7 @@ at each budget/partition setting. Positions are NOT reselected per configuration
 
 ## Experiment matrix
 
-Replicates the **same 23 configurations** in `results/shalla_partition_sensitivity.csv`:
+Replicates the **same 23 configurations** in `results/referenced_JCM/shalla_partition_sensitivity.csv`:
 
 | Partition size P | Budgets (bytes per partition) |
 |---:|---|
@@ -39,7 +39,7 @@ Replicates the **same 23 configurations** in `results/shalla_partition_sensitivi
 Full Shalla: 2,926,705 unique stored keys; 10M queries for **each** official workload.
 Two workloads × 23 configurations × (Oracle + Bloom + Reference + four selected maps)
 = **322 result rows**, in a single CSV with the same core metric columns as
-`results/shalla_partition_sensitivity.csv`, plus position diagnostics and provenance.
+`results/referenced_JCM/shalla_partition_sensitivity.csv`, plus position diagnostics and provenance.
 
 `nominal_bpk` means **bits per key**, not bytes per key: 8 * B / P.
 For `P=128000, B=256`, nominal BPK is 0.016 bits/key.
@@ -52,8 +52,8 @@ GitHub Actions Shalla dataset/workload artifact as the earlier full-data verific
 An aggregation job validates all rows and reproduces the published
 P=8000/B=512 values, uploads a combined artifact, and attempts to commit:
 
-- `results/position_budget_sensitivity.csv` — all validated rows
-- `results/position_budget_sensitivity.md` — compact win counts and anchor comparison
+- `results/non_character/position_budget_sensitivity.csv` — all validated rows
+- `results/non_character/position_budget_sensitivity.md` — compact win counts and anchor comparison
 
 To run locally with prepared full Shalla files:
 
@@ -63,7 +63,7 @@ python3 scripts/position_budget_sensitivity.py run --partition-size 8000 --data 
 # Repeat for P=500,2000,32000,128000, using different --out paths.
 mkdir -p /tmp/sweep-all
 cp /tmp/sweep-p*/p*.csv /tmp/sweep-all/
-python3 scripts/position_budget_sensitivity.py merge --source-dir /tmp/sweep-all --output results/position_budget_sensitivity.csv
+python3 scripts/position_budget_sensitivity.py merge --source-dir /tmp/sweep-all --output /tmp/sweep-all/position_budget_sensitivity.csv
 ```
 
 The suite enforces: unique matching rows, no false negatives, memory budget,

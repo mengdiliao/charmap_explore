@@ -57,61 +57,63 @@ Token counting estimates complete input size before generation; the configured c
 
 ## Commands
 
+For the existing results, use the [offline reproduction guide](reproduction.md). The commands in this section are for a **new independent study** in a fresh directory. Generation is billable. The published run already includes all 29 responses.
+
 From repository root, with Python 3.10+ and JDK 21:
 
 ~~~bash
 ./gradlew test
-python3 -m unittest discover -s scripts -p 'test_abc.py' -v
-python3 scripts/experiment_abc.py prepare --out runs/experiment_abc
-python3 scripts/experiment_abc.py list --out runs/experiment_abc
+python3 -m unittest discover -s scripts -p 'test_abc*.py' -v
+python3 scripts/experiment_abc.py prepare --out runs/abc-new
+python3 scripts/experiment_abc.py list --out runs/abc-new
 ~~~
 
-Prepare is offline and refuses an existing output directory. It verifies source hashes, extracts profiles/prefixes, freezes 96 random candidates and renders 21 prompts. Use --data for a relocated directory. Synthetic fixtures may use --allow-unpinned and small --sample-sizes; never present such results as full Shalla. Inspect sample_representativeness.json and all prompts locally. Run `python3 scripts/experiment_abc.py measure-preparation --out runs/experiment_abc` to measure the RQ3 preparation costs separately. It also works on an existing prepared run and does not alter frozen prompts, samples, config or token counts.
+Prepare is offline and refuses an existing output directory. It verifies source hashes, extracts profiles/prefixes, freezes 96 random candidates and renders 21 prompts. Use --data for a relocated directory. Synthetic fixtures may use --allow-unpinned and small --sample-sizes; never present such results as full Shalla. Inspect sample_representativeness.json and all prompts locally. Run `python3 scripts/experiment_abc.py measure-preparation --out runs/abc-new` to measure the RQ3 preparation costs separately. It also works on an existing prepared run and does not alter frozen prompts, samples, config or token counts.
 
 ~~~bash
 # For an already prepared, not-yet-generated run using the old 16K ceiling:
-# python3 scripts/experiment_abc.py upgrade-output-budget --out runs/experiment_abc
+# python3 scripts/experiment_abc.py upgrade-output-budget --out runs/abc-new
 # Set ANTHROPIC_API_KEY in the shell, never in the repo.
-python3 scripts/experiment_abc.py count-tokens --out runs/experiment_abc --condition all
+python3 scripts/experiment_abc.py count-tokens --out runs/abc-new --condition all
 # Example if the largest level is too big (choose only after measuring):
-# python3 scripts/experiment_abc.py prepare --out runs/experiment_abc_revised --sample-sizes 2000 8000 16000 24000
+# python3 scripts/experiment_abc.py prepare --out runs/abc-new_revised --sample-sizes 2000 8000 16000 24000
 ~~~
 
 Default model is claude-opus-5-5, effort high, max output 128000, no explicit caching or iterative feedback. All model settings fixed at preparation. Override --model during prepare only if necessary, consistently for all conditions. Token counts are cached for the frozen prompt/model and rechecked against the current context/output limits; actual usage is recorded from generation. Existing prepared runs with no generation attempts can be explicitly upgraded using the command below without resampling. Thinking is adaptive and always on for Opus 5.5. Output tokens include billed internal thinking; when the provider supplies usage.output_tokens_details.thinking_tokens, generation.json and ai_overheads.csv record thinking_tokens and non_thinking_output_tokens (total output minus thinking). If unavailable, both subdivisions remain blank, not zero. Total output already includes thinking, so do not bill it twice. The count API does not produce candidate responses. Each generate command requests one paid response for one exact condition ID. Streaming SSE is preserved; generation failures and invalid/duplicate/missing proposals are recorded and not silently replaced. A failed transport attempt with no complete response may be archived and explicitly retried using --retry-failed; it may already have incurred charges, and is no longer a strict single-attempt experiment. A valid or invalid completed response cannot be regenerated in that run. Use a new run for a deliberately independent replicate.
 
 ~~~bash
 # A1 can be benchmarked before any API generation.
-python3 scripts/experiment_abc.py evaluate --out runs/experiment_abc --condition A1
+python3 scripts/experiment_abc.py evaluate --out runs/abc-new --condition A1
 
 # A2/A3: 9 paid calls, one per exact condition.
 for k in 1 2 3 4 5 6 7 8; do
-  python3 scripts/experiment_abc.py generate --out runs/experiment_abc --condition A2_k"$k" || break
+  python3 scripts/experiment_abc.py generate --out runs/abc-new --condition A2_k"$k" || break
 done
-python3 scripts/experiment_abc.py generate --out runs/experiment_abc --condition A3
-python3 scripts/experiment_abc.py evaluate --out runs/experiment_abc --condition A
+python3 scripts/experiment_abc.py generate --out runs/abc-new --condition A3
+python3 scripts/experiment_abc.py evaluate --out runs/abc-new --condition A
 
 # B: 6 new paid calls (B0 already generated).
 for g in B1 B2 B3; do
   for w in uniform zipf; do
-    python3 scripts/experiment_abc.py generate --out runs/experiment_abc --condition "$g"_"$w" || exit 1
+    python3 scripts/experiment_abc.py generate --out runs/abc-new --condition "$g"_"$w" || exit 1
   done
 done
-python3 scripts/experiment_abc.py evaluate --out runs/experiment_abc --condition B
+python3 scripts/experiment_abc.py evaluate --out runs/abc-new --condition B
 
 # C: 6 new paid calls (C0/C2 already generated).
 for g in C1 C3 C4; do
   for w in uniform zipf; do
-    python3 scripts/experiment_abc.py generate --out runs/experiment_abc --condition "$g"_"$w" || exit 1
+    python3 scripts/experiment_abc.py generate --out runs/abc-new --condition "$g"_"$w" || exit 1
   done
 done
-python3 scripts/experiment_abc.py evaluate --out runs/experiment_abc --condition C
+python3 scripts/experiment_abc.py evaluate --out runs/abc-new --condition C
 
 # RQ3 runtime benchmark: no AI calls, after candidate evaluation.
-python3 scripts/experiment_abc.py runtime --out runs/experiment_abc
+python3 scripts/experiment_abc.py runtime --out runs/abc-new
 
 # Report; optional PNGs require matplotlib.
 python3 -m pip install -r requirements-abc.txt
-python3 scripts/experiment_abc.py report --out runs/experiment_abc --plots
+python3 scripts/experiment_abc.py report --out runs/abc-new --plots
 ~~~
 
 Exact conditions are listed by list; evaluate also supports A/B/C/all, A1 and A1_k1..A1_k8. To evaluate all, all AI conditions must have attempted generation. Failed conditions have no pruning scores. Evaluate does not call Claude. --heap 8g is default; memory/time depend on machine and distinct queries. Do not run multiple evaluate processes against one run. If interrupted and no process remains, remove the stale evaluate.lock directory in the cache fingerprint folder before retrying. Failed batch logs/files remain; only complete validated CSVs enter cache.
@@ -121,7 +123,7 @@ Report is safe after partial evaluation. Costs are not hard-coded: supply --inpu
 ## Artifacts
 
 ~~~text
-runs/experiment_abc/             # ignored by Git
+runs/abc-new/             # ignored by Git
   config.json                    # conditions, input/prompt hashes, fixed parameters
   profiles/                      # internal full and compact prompt profiles
   samples/                       # nested prefix arrays and internal checks

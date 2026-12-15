@@ -1,5 +1,7 @@
 # Standalone free-count search: 8 × 12 new proposals
 
+**The published run already contains all eight responses and their scores.** [Replay the study offline](reproduction.md) with no migration or API requests. Use this guide only to extend a separate 21-condition run.
+
 This opt-in extension adds group `A3-96` and exact call IDs `A3-96_r01` through
 `A3-96_r08`. It does not rename any historical group, condition, candidate,
 filename, or alias. Original `A3` still has 12 slots and remains the only source
@@ -16,8 +18,7 @@ shared conversation; it does not guarantee statistically independent model outpu
 ## Existing local run: migrate offline
 
 Run from your existing repository root. Keep uncommitted local work safe before
-switching branches. Do not copy the repository's CSV-only archive over your full
-local run. The complete run must contain `config.json`, `random_candidates.json`,
+switching branches. Keep the published archive separate from your local run. The complete run must contain `config.json`, `random_candidates.json`,
 all frozen prompts and its evaluation cache. Migration reads no full data files,
 makes no API calls, and preserves all historical files except for adding eight
 condition entries to `config.json`. It saves the original as
@@ -26,16 +27,13 @@ interrupted migration refuses to overwrite leftover files and needs inspection.
 Do not migrate while another process is writing to the run.
 
 ```bash
-git fetch origin
-git switch --track origin/experiment/a3-96-descriptive-plots
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-abc.txt
-python scripts/experiment_abc.py add-a3-96 --out runs/experiment_abc
-python scripts/experiment_abc.py list --out runs/experiment_abc
+python scripts/experiment_abc.py add-a3-96 --out runs/abc-new
+python scripts/experiment_abc.py list --out runs/abc-new
 ```
 
-If already on the branch, use `git switch experiment/a3-96-descriptive-plots`.
 Do **not** rerun `prepare` on an existing directory or upgrade model/output
 settings after completed experiments. Migration keeps the original settings.
 The Java evaluation fingerprint is unchanged by these Python/reporting changes.
@@ -53,9 +51,9 @@ regenerated. Existing retry rules apply only to failed transport attempts, may
 incur additional charges, and weaken the strict eight-attempt interpretation.
 
 ```bash
-python scripts/experiment_abc.py count-tokens --out runs/experiment_abc --condition A3-96
+python scripts/experiment_abc.py count-tokens --out runs/abc-new --condition A3-96
 for i in 01 02 03 04 05 06 07 08; do
-  python scripts/experiment_abc.py generate --out runs/experiment_abc --condition "A3-96_r$i" || break
+  python scripts/experiment_abc.py generate --out runs/abc-new --condition "A3-96_r$i" || break
 done
 ```
 
@@ -69,10 +67,10 @@ replicate alone, replace `A3-96` with its exact `A3-96_rNN` ID.
 
 ```bash
 for i in 01 02 03 04 05 06 07 08; do
-  python scripts/experiment_abc.py validate --out runs/experiment_abc --condition "A3-96_r$i" || break
+  python scripts/experiment_abc.py validate --out runs/abc-new --condition "A3-96_r$i" || break
 done
-python scripts/experiment_abc.py evaluate --out runs/experiment_abc --condition A3-96 --data data/shalla --heap 8g
-python scripts/experiment_abc.py report --out runs/experiment_abc --plots
+python scripts/experiment_abc.py evaluate --out runs/abc-new --condition A3-96 --data data/shalla --heap 8g
+python scripts/experiment_abc.py report --out runs/abc-new --plots
 ```
 
 Use your actual input directory for `--data`. The evaluator requests only the new
@@ -85,20 +83,17 @@ your prior explicit pricing arguments; costs remain blank without them.
 
 ## Relabel existing figures using CSVs only
 
-This also works on the archive committed to GitHub, which has report CSVs and
-responses but no complete prepared-run config, random pool or evaluation cache.
+This works on a copy of the published CSVs alone. See the [offline guide](reproduction.md#outputs) for copying the archive.
 It neither rewrites CSVs nor requires full inputs, credentials, migration or Java.
 
 ```bash
-python scripts/experiment_abc.py replot --out runs/experiment_abc
+python scripts/experiment_abc.py replot --out runs/abc-new
 ```
 
 Figure titles/legends describe uniform random search, Basic AI, profile/raw input,
 raw records per file, and workloads. Internal CSV IDs and legacy PNG filenames
 remain stable. Missing results are gaps. Generated stale figures are cleaned up
-only by known filenames; unrelated images are preserved. The archived 18 available
-figures were regenerated from their existing CSVs. No A3-96 outcome is fabricated
-or published before its eight new responses and evaluation exist.
+only by known filenames; unrelated images are preserved. The published report includes 18 original figures and four A3-96 figures.
 
 ## Reading the new results
 
@@ -145,10 +140,3 @@ Regression coverage includes unchanged old files/aliases/cache fingerprints,
 idempotent migration, preparation provenance, pooled and per-call accounting,
 within-/cross-call duplicates, partial/failed calls, reuse of cached designs,
 selection of only missing extension designs, and CSV-only redraw without CSV edits.
-
-Validation for this change: all 10 Python ABC tests and all 12 Java tests passed.
-A temporary four-key synthetic run also passed the real Java `evaluate A3-96`,
-report and CSV-only replot paths (96 proposal slots across eight saved fixture
-responses, 12 unique designs). Synthetic artifacts stay outside the repository.
-The archived real CSVs/responses, Java sources and cache fingerprint inputs were
-unchanged. No real A3-96 generation or full-data extension evaluation was performed.

@@ -1,0 +1,5 @@
+workload,partition_size,position_count,positions,mean_distinct_tuples,exact_joint_pct
+uniform,8000,2,0;-1,455.297814208,2.240805273
+uniform,8000,4,0;1;-2;-1,2250.614754098,25.011785027
+zipf,8000,2,0;-1,455.297814208,0.754876721
+zipf,8000,4,0;1;-2;-1,2250.614754098,8.244467732
