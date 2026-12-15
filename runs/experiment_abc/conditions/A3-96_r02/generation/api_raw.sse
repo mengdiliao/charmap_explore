@@ -1,0 +1,336 @@
+event: message_start
+data: {"type":"message_start","message":{"model":"claude-opus-5-5","id":"msg_011Ci3nMNLUoHqs8cHmQwLPL","type":"message","role":"assistant","content":[],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":624,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":5,"service_tier":"standard","inference_geo":"global","speed":"standard"},"diagnostics":null}        }
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}      }
+
+event: ping
+data: {"type": "ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":""}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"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"}  }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0      }
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"{\"candid"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ates\":[{\"posit"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ions\":[0,-"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"1],\"reason\":"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"Pairs the"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" leading character with the final"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" character, giving modest"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" diversity and low sa"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"turation.\"},{\""}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"positions\":[-2,-"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"1],\"reason\":\"The"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" last two characters"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" separate TLD"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" endings, path tails"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" and IPv4 "}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"final octet digits.\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"},{\"positions\":"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"[0,-2,"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"-1],\"reason"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\":\"Adds the"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" first character to the tail p"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"air for more discrim"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ination while keeping card"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"inality moderate.\"},"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"{\"positions\":[-"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"3,-2,-1"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"],\"reason\":\"A"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" three-character suffix capt"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ures TLDs and oct"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"et endings"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" but risks hig"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"her bitmap f"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ill.\"},{\"positions"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\":[0,1,-"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"1],\"reason\":\""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"A short prefix plus"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the last character separates URL"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"s, domains"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" and IPs with"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" moderate"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" tuple coun"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ts.\"},{\""}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"positions\":[8"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":",-1],\""}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"reason\":\""}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Position 8 often"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" falls inside the h"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ostname after a URL"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" scheme, so p"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"airing it with the"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" final character adds disc"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"rimination.\"},{\""}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"positions\":[7,8"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":",-1],\"reason"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\":\"Covers the h"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ostname start for both http and"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" https URLs and adds"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the final character.\"},{\""}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"positions\":[4,8,"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"-1],\"reason\":"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"Position 4 separ"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ates http from https,"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" position 8 samples"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the hostname, and"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" the final character varies the"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" tuple.\"},{"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"positions\":[1"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":",-2],\"re"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ason\":\"Two we"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"akly correl"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ated mid-ent"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ropy positions keep"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" distinct tuples well"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" below the bitmap"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" capacity.\"},{\""}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"positions\":[0,2"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":",-1],\"reason"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\":\"Skipping position"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" 1 reduces pr"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"efix correlation while b"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ounding the tuple count.\""}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"},{\"positions\":"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"[3,-4,"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"-1],\"reason"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\":\"Samples the inter"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ior near both "}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ends, catching"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" dots in I"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Pv4s"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" and T"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"LD"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" boundaries.\"},"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"{\"positions\":["}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"0,1,2],"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"reason\":\"A"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" pure three-character pref"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ix suits partitions that"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" align"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" with l"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"exicographic key"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" ranges.\"}"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"]}"}    }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1   }
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"container":null},"usage":{"input_tokens":624,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":1228,"output_tokens_details":{"thinking_tokens":634}}      }
+
+event: message_stop
+data: {"type":"message_stop"               }
+

@@ -1,0 +1,66 @@
+[
+  {
+    "workload": "uniform",
+    "records_per_file": 2000,
+    "dataset_records": 2000,
+    "query_occurrences": 2000,
+    "dataset_sha256": "808017e528f73affc3cef4b1de85bea1d0599530d138b241e33f1a5a34650a90",
+    "query_sha256": "cd51bfb9c1d729d2bcca6804e37118ab077360e35448e7bb5bae4c979469a7c0"
+  },
+  {
+    "workload": "zipf",
+    "records_per_file": 2000,
+    "dataset_records": 2000,
+    "query_occurrences": 2000,
+    "dataset_sha256": "808017e528f73affc3cef4b1de85bea1d0599530d138b241e33f1a5a34650a90",
+    "query_sha256": "6a4e2a72b0b746dc07d0c5d555adecf2823e5ea9b0003136c2cf210a6b1d4b84"
+  },
+  {
+    "workload": "uniform",
+    "records_per_file": 8000,
+    "dataset_records": 8000,
+    "query_occurrences": 8000,
+    "dataset_sha256": "767ff69bc3a26ac5a2cb03aeeb12ea8087c0c65e7269f0517bd8b8efb2553dbc",
+    "query_sha256": "cd049690b8c7c18de02f30a43869813d187447b6a8a8e24f64629993cd7b09bf"
+  },
+  {
+    "workload": "zipf",
+    "records_per_file": 8000,
+    "dataset_records": 8000,
+    "query_occurrences": 8000,
+    "dataset_sha256": "767ff69bc3a26ac5a2cb03aeeb12ea8087c0c65e7269f0517bd8b8efb2553dbc",
+    "query_sha256": "9ca379973da5dc4c8b9f41bf0fd7e62cb78d5ec7fd793fd96d84e4742ceff6b7"
+  },
+  {
+    "workload": "uniform",
+    "records_per_file": 16000,
+    "dataset_records": 16000,
+    "query_occurrences": 16000,
+    "dataset_sha256": "783fd091dce7371cdfcf73e327b7d139666352e9d614a50e3d759b924628542a",
+    "query_sha256": "3cede0629460aa77c5bee4d7755453f7bcba47a909d7cece6cb3bcbe3bc3f420"
+  },
+  {
+    "workload": "zipf",
+    "records_per_file": 16000,
+    "dataset_records": 16000,
+    "query_occurrences": 16000,
+    "dataset_sha256": "783fd091dce7371cdfcf73e327b7d139666352e9d614a50e3d759b924628542a",
+    "query_sha256": "bff826c29cddce59156dcd8808fb8c803e6a99f6c762b33be7df3bcae3484d04"
+  },
+  {
+    "workload": "uniform",
+    "records_per_file": 32000,
+    "dataset_records": 32000,
+    "query_occurrences": 32000,
+    "dataset_sha256": "7d5fdbbbc0c8e62109e1711932b8fb76b03431f6281c960f433a582bab21508f",
+    "query_sha256": "f7032424563d4ab8127cf7e627bd0d835c46039f6128cc19e531b09e12b9070f"
+  },
+  {
+    "workload": "zipf",
+    "records_per_file": 32000,
+    "dataset_records": 32000,
+    "query_occurrences": 32000,
+    "dataset_sha256": "7d5fdbbbc0c8e62109e1711932b8fb76b03431f6281c960f433a582bab21508f",
+    "query_sha256": "47eb5d84648715931c6b125437d60cc1a63b27a998308fe1e3c6c4877b2f304a"
+  }
+]

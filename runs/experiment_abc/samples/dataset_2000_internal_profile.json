@@ -1,0 +1,84 @@
+{
+  "category_distribution": {
+    "ipv4": {
+      "count": 132,
+      "pct": 6.6
+    },
+    "non_www_single_dot": {
+      "count": 742,
+      "pct": 37.1
+    },
+    "non_www_multiple_dots": {
+      "count": 236,
+      "pct": 11.8
+    },
+    "www_simple": {
+      "count": 655,
+      "pct": 32.75
+    },
+    "www_complex": {
+      "count": 235,
+      "pct": 11.75
+    }
+  },
+  "length_summary": {
+    "min": 6,
+    "max": 65,
+    "mean": 19.368,
+    "median": 18.0
+  },
+  "top5_prefixes": [
+    {
+      "prefix": "www",
+      "count": 891,
+      "pct": 44.55
+    },
+    {
+      "prefix": "sex",
+      "count": 54,
+      "pct": 2.7
+    },
+    {
+      "prefix": "216",
+      "count": 32,
+      "pct": 1.6
+    },
+    {
+      "prefix": "66.",
+      "count": 31,
+      "pct": 1.55
+    },
+    {
+      "prefix": "fre",
+      "count": 31,
+      "pct": 1.55
+    }
+  ],
+  "top5_suffixes": [
+    {
+      "suffix": "com",
+      "count": 1011,
+      "pct": 50.55
+    },
+    {
+      "suffix": "net",
+      "count": 139,
+      "pct": 6.95
+    },
+    {
+      "suffix": ".de",
+      "count": 122,
+      "pct": 6.1
+    },
+    {
+      "suffix": ".nl",
+      "count": 77,
+      "pct": 3.85
+    },
+    {
+      "suffix": "org",
+      "count": 55,
+      "pct": 2.75
+    }
+  ]
+}

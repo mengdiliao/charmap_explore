@@ -1,0 +1,190 @@
+[
+  {
+    "source": "dataset",
+    "records": 2000,
+    "category_delta_pp": {
+      "ipv4": 2.7589999999999995,
+      "non_www_multiple_dots": 0.7532000000000014,
+      "non_www_single_dot": -6.266100000000002,
+      "other": -0.0027,
+      "www_complex": 2.3785000000000007,
+      "www_simple": 0.37810000000000343
+    },
+    "category_total_variation_pp": 6.268800000000003,
+    "mean_length_delta": 0.47919999999999874,
+    "median_length_delta": 0.0,
+    "top5_prefixes_overlap": 4,
+    "top5_suffixes_overlap": 4
+  },
+  {
+    "source": "uniform",
+    "records": 2000,
+    "category_delta_pp": {
+      "ipv4": -0.5812000000000004,
+      "non_www_multiple_dots": -0.004000000000001336,
+      "non_www_single_dot": 0.4339999999999975,
+      "other": 0.09730000000000001,
+      "www_complex": 0.27449999999999974,
+      "www_simple": -0.22050000000000125
+    },
+    "category_total_variation_pp": 0.8057500000000001,
+    "mean_length_delta": 0.2657999999999987,
+    "median_length_delta": 0.0
+  },
+  {
+    "source": "zipf",
+    "records": 2000,
+    "category_delta_pp": {
+      "ipv4": -0.21689999999999998,
+      "non_www_multiple_dots": -0.41610000000000014,
+      "non_www_single_dot": -1.1426999999999996,
+      "other": -0.0001,
+      "www_complex": 0.3373000000000008,
+      "www_simple": 1.4384000000000015
+    },
+    "category_total_variation_pp": 1.775750000000001,
+    "mean_length_delta": 0.11309999999999931,
+    "median_length_delta": 0.0
+  },
+  {
+    "source": "dataset",
+    "records": 8000,
+    "category_delta_pp": {
+      "ipv4": 2.8465,
+      "non_www_multiple_dots": 0.9907000000000004,
+      "non_www_single_dot": -5.578600000000002,
+      "other": 0.0098,
+      "www_complex": 1.141,
+      "www_simple": 0.590600000000002
+    },
+    "category_total_variation_pp": 5.578600000000002,
+    "mean_length_delta": 0.32310000000000016,
+    "median_length_delta": 0.0,
+    "top5_prefixes_overlap": 4,
+    "top5_suffixes_overlap": 4
+  },
+  {
+    "source": "uniform",
+    "records": 8000,
+    "category_delta_pp": {
+      "ipv4": -0.1687000000000003,
+      "non_www_multiple_dots": 0.045999999999999375,
+      "non_www_single_dot": 0.2839999999999989,
+      "other": 0.0223,
+      "www_complex": -0.0754999999999999,
+      "www_simple": -0.10800000000000054
+    },
+    "category_total_variation_pp": 0.3522499999999995,
+    "mean_length_delta": 0.07179999999999964,
+    "median_length_delta": 0.0
+  },
+  {
+    "source": "zipf",
+    "records": 8000,
+    "category_delta_pp": {
+      "ipv4": 0.10809999999999997,
+      "non_www_multiple_dots": -0.3660999999999994,
+      "non_www_single_dot": 0.33230000000000004,
+      "other": -0.0001,
+      "www_complex": -0.2876999999999992,
+      "www_simple": 0.21340000000000003
+    },
+    "category_total_variation_pp": 0.6538499999999994,
+    "mean_length_delta": 0.021100000000000563,
+    "median_length_delta": 0.0
+  },
+  {
+    "source": "dataset",
+    "records": 16000,
+    "category_delta_pp": {
+      "ipv4": 2.9464999999999995,
+      "non_www_multiple_dots": 0.9782000000000011,
+      "non_www_single_dot": -5.8536,
+      "other": 0.0036,
+      "www_complex": 1.016,
+      "www_simple": 0.9093000000000018
+    },
+    "category_total_variation_pp": 5.853600000000001,
+    "mean_length_delta": 0.29380000000000095,
+    "median_length_delta": 0.0,
+    "top5_prefixes_overlap": 4,
+    "top5_suffixes_overlap": 4
+  },
+  {
+    "source": "uniform",
+    "records": 16000,
+    "category_delta_pp": {
+      "ipv4": -0.0687000000000002,
+      "non_www_multiple_dots": -0.11650000000000205,
+      "non_www_single_dot": 0.2839999999999989,
+      "other": 0.0098,
+      "www_complex": 0.13070000000000004,
+      "www_simple": -0.2392000000000003
+    },
+    "category_total_variation_pp": 0.42445000000000077,
+    "mean_length_delta": 0.0779999999999994,
+    "median_length_delta": 0.0
+  },
+  {
+    "source": "zipf",
+    "records": 16000,
+    "category_delta_pp": {
+      "ipv4": -0.0232,
+      "non_www_multiple_dots": 0.09009999999999962,
+      "non_www_single_dot": 0.06360000000000099,
+      "other": -0.0001,
+      "www_complex": -0.3064999999999998,
+      "www_simple": 0.1758999999999986
+    },
+    "category_total_variation_pp": 0.3296999999999995,
+    "mean_length_delta": 0.05449999999999733,
+    "median_length_delta": 0.0
+  },
+  {
+    "source": "dataset",
+    "records": 32000,
+    "category_delta_pp": {
+      "ipv4": 2.7527999999999997,
+      "non_www_multiple_dots": 0.8376000000000001,
+      "non_www_single_dot": -5.678600000000003,
+      "other": 0.0036,
+      "www_complex": 1.0066000000000006,
+      "www_simple": 1.0781000000000063
+    },
+    "category_total_variation_pp": 5.678650000000005,
+    "mean_length_delta": 0.27220000000000155,
+    "median_length_delta": 0.0,
+    "top5_prefixes_overlap": 5,
+    "top5_suffixes_overlap": 4
+  },
+  {
+    "source": "uniform",
+    "records": 32000,
+    "category_delta_pp": {
+      "ipv4": -0.0968,
+      "non_www_multiple_dots": -0.06960000000000122,
+      "non_www_single_dot": 0.2652999999999963,
+      "other": 0.0036,
+      "www_complex": 0.09009999999999962,
+      "www_simple": -0.19239999999999924
+    },
+    "category_total_variation_pp": 0.3588999999999982,
+    "mean_length_delta": 0.03579999999999828,
+    "median_length_delta": 0.0
+  },
+  {
+    "source": "zipf",
+    "records": 32000,
+    "category_delta_pp": {
+      "ipv4": 0.01429999999999998,
+      "non_www_multiple_dots": -0.1191999999999993,
+      "non_www_single_dot": -0.05829999999999913,
+      "other": -0.0001,
+      "www_complex": 0.03420000000000023,
+      "www_simple": 0.12899999999999778
+    },
+    "category_total_variation_pp": 0.1775499999999982,
+    "mean_length_delta": 0.04199999999999804,
+    "median_length_delta": 0.0
+  }
+]

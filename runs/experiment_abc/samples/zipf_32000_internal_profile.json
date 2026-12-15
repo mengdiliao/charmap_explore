@@ -1,0 +1,84 @@
+{
+  "category_distribution": {
+    "ipv4": {
+      "count": 314,
+      "pct": 0.9812
+    },
+    "non_www_single_dot": {
+      "count": 4699,
+      "pct": 14.6844
+    },
+    "non_www_multiple_dots": {
+      "count": 6303,
+      "pct": 19.6969
+    },
+    "www_simple": {
+      "count": 16045,
+      "pct": 50.1406
+    },
+    "www_complex": {
+      "count": 4639,
+      "pct": 14.4969
+    }
+  },
+  "length_summary": {
+    "min": 6,
+    "max": 98,
+    "mean": 21.3114,
+    "median": 24.0
+  },
+  "top5_prefixes": [
+    {
+      "prefix": "www",
+      "count": 20695,
+      "pct": 64.6719
+    },
+    {
+      "prefix": "hor",
+      "count": 4299,
+      "pct": 13.4344
+    },
+    {
+      "prefix": "jac",
+      "count": 1494,
+      "pct": 4.6688
+    },
+    {
+      "prefix": "por",
+      "count": 559,
+      "pct": 1.7469
+    },
+    {
+      "prefix": "erm",
+      "count": 247,
+      "pct": 0.7719
+    }
+  ],
+  "top5_suffixes": [
+    {
+      "suffix": "com",
+      "count": 20423,
+      "pct": 63.8219
+    },
+    {
+      "suffix": ".uk",
+      "count": 4529,
+      "pct": 14.1531
+    },
+    {
+      "suffix": ".it",
+      "count": 2550,
+      "pct": 7.9688
+    },
+    {
+      "suffix": "nfo",
+      "count": 848,
+      "pct": 2.65
+    },
+    {
+      "suffix": "net",
+      "count": 748,
+      "pct": 2.3375
+    }
+  ]
+}

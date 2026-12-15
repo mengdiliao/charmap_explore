@@ -1,0 +1,88 @@
+{
+  "category_distribution": {
+    "ipv4": {
+      "count": 217,
+      "pct": 2.7125
+    },
+    "non_www_single_dot": {
+      "count": 3000,
+      "pct": 37.5
+    },
+    "non_www_multiple_dots": {
+      "count": 2184,
+      "pct": 27.3
+    },
+    "www_simple": {
+      "count": 2021,
+      "pct": 25.2625
+    },
+    "www_complex": {
+      "count": 576,
+      "pct": 7.2
+    },
+    "other": {
+      "count": 2,
+      "pct": 0.025
+    }
+  },
+  "length_summary": {
+    "min": 6,
+    "max": 121,
+    "mean": 20.3775,
+    "median": 19.0
+  },
+  "top5_prefixes": [
+    {
+      "prefix": "www",
+      "count": 2603,
+      "pct": 32.5375
+    },
+    {
+      "prefix": "sex",
+      "count": 93,
+      "pct": 1.1625
+    },
+    {
+      "prefix": "fre",
+      "count": 60,
+      "pct": 0.75
+    },
+    {
+      "prefix": "por",
+      "count": 55,
+      "pct": 0.6875
+    },
+    {
+      "prefix": "api",
+      "count": 45,
+      "pct": 0.5625
+    }
+  ],
+  "top5_suffixes": [
+    {
+      "suffix": "com",
+      "count": 4458,
+      "pct": 55.725
+    },
+    {
+      "suffix": "net",
+      "count": 640,
+      "pct": 8.0
+    },
+    {
+      "suffix": ".de",
+      "count": 394,
+      "pct": 4.925
+    },
+    {
+      "suffix": "org",
+      "count": 260,
+      "pct": 3.25
+    },
+    {
+      "suffix": ".uk",
+      "count": 242,
+      "pct": 3.025
+    }
+  ]
+}

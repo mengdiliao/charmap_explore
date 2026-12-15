@@ -1,0 +1,28 @@
+{
+  "experiment": 5,
+  "stage": "call1_only",
+  "input_layout": "original_dataset_v1",
+  "workload": "zipf",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "max_tokens": 16000,
+  "partition_size": 8000,
+  "budget_bytes": 512,
+  "partition_seed": 55,
+  "hash_version": "fnv1a-mix-v1",
+  "dataset_count": 2926705,
+  "query_count": 10000000,
+  "evaluation_scope": "full_selected_workload_in_sample",
+  "official_input_hashes_match": true,
+  "max_profile_bytes": 16384,
+  "input_paths": {
+    "dataset": "/Users/Zhuanz/Desktop/thesis/charmap_explore/data/shalla/dataset.txt",
+    "workload": "/Users/Zhuanz/Desktop/thesis/charmap_explore/data/shalla/queries_zipf.txt"
+  },
+  "input_sha256": {
+    "dataset": "081bf7628046d046533f63ed2e049e4aff6bd21d3151b64a41c8cbfc584a4a2a",
+    "workload": "7058cc63df718c76872a6788a35161a2d19156db739c4400f2a548799559cc52"
+  },
+  "prompt_sha256": "707d344e5b68e3a7cd535fd93f3c7200efad13bd1b9aa83f2bdc641a595d5b28",
+  "prepare_seconds": 2.685
+}

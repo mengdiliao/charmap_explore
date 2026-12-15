@@ -1,0 +1,210 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A3-96_r07_01",
+      "condition": "A3-96_r07",
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "reason": "Leading characters separate domain and IP prefixes and keep the distinct-value count well below saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_02",
+      "condition": "A3-96_r07",
+      "positions": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reason": "A longer prefix discriminates more strongly if partitions are clustered by key order, at moderate bitmap fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_03",
+      "condition": "A3-96_r07",
+      "positions": [
+        0,
+        1,
+        -1
+      ],
+      "reason": "Combining the first two characters with the final character pairs a prefix with an ending digit or TLD letter.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_04",
+      "condition": "A3-96_r07",
+      "positions": [
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "The suffix captures TLD and trailing-octet variation with a limited symbol space that avoids saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_05",
+      "condition": "A3-96_r07",
+      "positions": [
+        8,
+        9,
+        -2,
+        -1
+      ],
+      "reason": "Positions 8 and 9 reach hostname characters after an https scheme, and the suffix adds discrimination for domains and IPs.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_06",
+      "condition": "A3-96_r07",
+      "positions": [
+        0,
+        4,
+        8,
+        -1
+      ],
+      "reason": "Sparse sampling spans the scheme, hostname start and ending across all three key types.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_07",
+      "condition": "A3-96_r07",
+      "positions": [
+        0,
+        8,
+        -4,
+        -1
+      ],
+      "reason": "The first character, a post-scheme character and the end region balance URL and short-key discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_08",
+      "condition": "A3-96_r07",
+      "positions": [
+        2,
+        3,
+        9,
+        -1
+      ],
+      "reason": "Middle-prefix characters plus a URL host character and the last character add mixed-format diversity.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_09",
+      "condition": "A3-96_r07",
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "reason": "A five-character prefix maximizes discrimination under prefix-clustered partitioning at the cost of higher fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_10",
+      "condition": "A3-96_r07",
+      "positions": [
+        5,
+        -2
+      ],
+      "reason": "This low-cardinality pair keeps the bitmap sparse while still varying across hosts and endings.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_11",
+      "condition": "A3-96_r07",
+      "positions": [
+        0,
+        3,
+        7,
+        10,
+        -1
+      ],
+      "reason": "Wide coverage separates IP octet layouts, URL schemes with their hosts, and domain endings.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r07_12",
+      "condition": "A3-96_r07",
+      "positions": [
+        1,
+        6,
+        -3,
+        -1
+      ],
+      "reason": "Interior and suffix characters differentiate keys that share common leading schemes.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "2f668c4979057e5b735de250a64882b80656f438ef922061fc60ed1204ad9175"
+}

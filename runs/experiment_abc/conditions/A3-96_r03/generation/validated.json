@@ -1,0 +1,202 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A3-96_r03_01",
+      "condition": "A3-96_r03",
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "reason": "A leading trigram separates domains and IPv4 octets and prunes strongly if partitions cluster by prefix.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_02",
+      "condition": "A3-96_r03",
+      "positions": [
+        8,
+        9
+      ],
+      "reason": "These two characters cover the host start after URL schemes and add mid-string variety for domains and IPs, keeping the distinct-tuple count moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_03",
+      "condition": "A3-96_r03",
+      "positions": [
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "The suffix captures TLDs, file extensions and final IP digits with limited cardinality, which avoids saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_04",
+      "condition": "A3-96_r03",
+      "positions": [
+        4,
+        -2,
+        -1
+      ],
+      "reason": "Position 4 tells http from https and is mixed with the final two characters for cheap extra discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_05",
+      "condition": "A3-96_r03",
+      "positions": [
+        0,
+        -4,
+        -1
+      ],
+      "reason": "The first character plus suffix anchors combine independent low-entropy signals so the bitmap stays sparse.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_06",
+      "condition": "A3-96_r03",
+      "positions": [
+        7,
+        8,
+        -3
+      ],
+      "reason": "The host-start region pairs with a TLD character to balance projection entropy against bitmap fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_07",
+      "condition": "A3-96_r03",
+      "positions": [
+        1,
+        3,
+        -5
+      ],
+      "reason": "Spread positions catch IPv4 dot placement and domain shape with moderate cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_08",
+      "condition": "A3-96_r03",
+      "positions": [
+        2,
+        6,
+        -4,
+        -2
+      ],
+      "reason": "Four spaced positions include low-entropy scheme bytes, so discrimination rises without much saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_09",
+      "condition": "A3-96_r03",
+      "positions": [
+        10,
+        12,
+        -7
+      ],
+      "reason": "Mid-string positions plus an interior suffix character distinguish long URLs, while missing symbols mark short keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_10",
+      "condition": "A3-96_r03",
+      "positions": [
+        5,
+        9,
+        -6,
+        -3
+      ],
+      "reason": "This mixes scheme-boundary, host and path-end characters into a diverse but bounded tuple space.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_11",
+      "condition": "A3-96_r03",
+      "positions": [
+        0,
+        -1
+      ],
+      "reason": "The minimal first-and-last pair keeps very few distinct tuples per partition for low false-positive fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r03_12",
+      "condition": "A3-96_r03",
+      "positions": [
+        3,
+        11,
+        -8,
+        -1
+      ],
+      "reason": "Wide coverage across prefix, body and tail suits mixed key types, with missing-position handling separating short keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "7c644193235b0d246005fb97af06e698da422d393b1eff850322c8adfe59f38e"
+}

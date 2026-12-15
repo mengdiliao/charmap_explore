@@ -1,0 +1,369 @@
+event: message_start
+data: {"type":"message_start","message":{"model":"claude-opus-5-5","id":"msg_011Ci3nRa5nEmLyCrkQR2B86","type":"message","role":"assistant","content":[],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":624,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":5,"service_tier":"standard","inference_geo":"global","speed":"standard"},"diagnostics":null}           }
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"thinking","thinking":"","signature":""}               }
+
+event: ping
+data: {"type": "ping"}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"thinking_delta","thinking":""} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"signature_delta","signature":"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"}      }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0            }
+
+event: content_block_start
+data: {"type":"content_block_start","index":1,"content_block":{"type":"text","text":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"{\"candid"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ates\":[{\"positions\":"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"[8,-2"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":",-1],\""} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"reason\":\""}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Pairs the first"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" host character after a UR"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"L scheme with"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" high-entropy"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" tail characters while"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" keeping the tu"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ple count moderate.\""} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"},{\"positions\":[4"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":",-3,"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"-1],\""}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"reason\":\""}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Combines the http"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"/https or IP"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"v4 octet"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" boundary with su"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ffix characters"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" that vary across all"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" key types.\"},{\"positions"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\":[5,9,-2"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"],\"reason\":\"M"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ixes two early"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" host or IP"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" characters with one"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" suffix character"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" to balance disc"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"rim"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ination and f"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ill.\"},{\"posit"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ions\":[-6,"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"-4,-2],"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"reason\":\"Sp"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"aced tail positions cap"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ture second-level"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" label and IP"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" octet variation without"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" saturating the"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" bitmap.\""}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"},{\"positions\":["}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"10,-3,-1"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"],\"reason\":\""}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Uses a mid-host"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" character and two suffix sym"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"bols, including the missing mar"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ker for short keys.\"},{"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"positions\":[3,-"}               }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"5,-2],"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"reason\":\"An"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" early character separ"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ates IP"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"v4 "}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"keys from"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" named keys"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":", while t"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ail positions add"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" moderate ent"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ropy.\"},{\"positions"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\":[7,12,-1"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"],\"reason\":"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"Two host-"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"region characters plus the"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" last character give strong disc"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"rimination for URL"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"s and domains.\"},"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"{\"positions\":["}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"-4,-3,"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"-2,-1],\"re"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ason\":\"A contiguous"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" suffix block"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" exploits TL"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"D and final-oct"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"et structure with b"}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ounded distinct"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" tuples.\"},"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"{\"positions\":["} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"0,6,-2"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":",-1],\""}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"reason\":\"The pr"}     }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"efix distinguish"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"es scheme, I"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"Pv4 and pl"}    }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ain domains, and the t"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ail adds per-key variability"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":".\"},{\"positions\":["}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"8,11,-4],\""}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"reason\":\"Two host charac"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ters plus a p"} }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"re-TLD"}      }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" character target domain"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" variety at mo"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"derate saturation"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":".\"},{\"posit"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ions\":[2,"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"-6,-1],\""}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"reason\":\"A low-"}   }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"entropy prefix an"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"chor with two var"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ied suffix points"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" keeps the bit"}              }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"map fill control"}             }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"led.\"},{\"posit"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"ions\":[9,13"}           }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":",-7,-2],"}       }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"\"reason\":\"Four"}          }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" spread positions give higher"}         }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" discrimination for partitions"}  }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":" with fewer dist"}            }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"inct keys.\""}        }
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":1,"delta":{"type":"text_delta","text":"}]}"}             }
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":1     }
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"container":null},"usage":{"input_tokens":624,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":1567,"output_tokens_details":{"thinking_tokens":936}} }
+
+event: message_stop
+data: {"type":"message_stop"              }
+

@@ -1,0 +1,204 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A3-96_r06_01",
+      "condition": "A3-96_r06",
+      "positions": [
+        8,
+        -2,
+        -1
+      ],
+      "reason": "Pairs the first host character after a URL scheme with high-entropy tail characters while keeping the tuple count moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_02",
+      "condition": "A3-96_r06",
+      "positions": [
+        4,
+        -3,
+        -1
+      ],
+      "reason": "Combines the http/https or IPv4 octet boundary with suffix characters that vary across all key types.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_03",
+      "condition": "A3-96_r06",
+      "positions": [
+        5,
+        9,
+        -2
+      ],
+      "reason": "Mixes two early host or IP characters with one suffix character to balance discrimination and fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_04",
+      "condition": "A3-96_r06",
+      "positions": [
+        -6,
+        -4,
+        -2
+      ],
+      "reason": "Spaced tail positions capture second-level label and IP octet variation without saturating the bitmap.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_05",
+      "condition": "A3-96_r06",
+      "positions": [
+        10,
+        -3,
+        -1
+      ],
+      "reason": "Uses a mid-host character and two suffix symbols, including the missing marker for short keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_06",
+      "condition": "A3-96_r06",
+      "positions": [
+        3,
+        -5,
+        -2
+      ],
+      "reason": "An early character separates IPv4 keys from named keys, while tail positions add moderate entropy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_07",
+      "condition": "A3-96_r06",
+      "positions": [
+        7,
+        12,
+        -1
+      ],
+      "reason": "Two host-region characters plus the last character give strong discrimination for URLs and domains.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_08",
+      "condition": "A3-96_r06",
+      "positions": [
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "A contiguous suffix block exploits TLD and final-octet structure with bounded distinct tuples.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_09",
+      "condition": "A3-96_r06",
+      "positions": [
+        0,
+        6,
+        -2,
+        -1
+      ],
+      "reason": "The prefix distinguishes scheme, IPv4 and plain domains, and the tail adds per-key variability.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_10",
+      "condition": "A3-96_r06",
+      "positions": [
+        8,
+        11,
+        -4
+      ],
+      "reason": "Two host characters plus a pre-TLD character target domain variety at moderate saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_11",
+      "condition": "A3-96_r06",
+      "positions": [
+        2,
+        -6,
+        -1
+      ],
+      "reason": "A low-entropy prefix anchor with two varied suffix points keeps the bitmap fill controlled.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r06_12",
+      "condition": "A3-96_r06",
+      "positions": [
+        9,
+        13,
+        -7,
+        -2
+      ],
+      "reason": "Four spread positions give higher discrimination for partitions with fewer distinct keys.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "9b2890ef4c6f09ab8d728c40f5836b0a4e8a4fb25368b4a1acad486b699b8b66"
+}

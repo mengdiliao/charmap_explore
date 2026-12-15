@@ -13,3 +13,5 @@ C3,uniform,12,"{2: 2, 3: 10}",1000,16.071232541,16.302952122479997,16.358533525,
 C3,zipf,12,"{2: 3, 3: 7, 4: 2}",1000,19.225618388,28.023444650494,32.882633415,10.020188129382333,conditional on AI k counts; finite A1 pool; descriptive only
 C4,uniform,12,"{2: 5, 3: 7}",1000,15.516436393,16.105779430035,16.358533525,8.7274006378405,conditional on AI k counts; finite A1 pool; descriptive only
 C4,zipf,12,"{2: 3, 3: 6, 4: 3}",1000,15.508496093,27.528206208608,32.882633415,10.173732378271167,conditional on AI k counts; finite A1 pool; descriptive only
+A3-96,uniform,,,0,,,,,not computed: finite 12-per-k A1 pool; no replacement or new random controls
+A3-96,zipf,,,0,,,,,not computed: finite 12-per-k A1 pool; no replacement or new random controls

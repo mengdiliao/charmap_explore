@@ -1,0 +1,199 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A3-96_r08_01",
+      "condition": "A3-96_r08",
+      "positions": [
+        8,
+        9
+      ],
+      "reason": "Captures the first host characters after an https:// prefix, with moderate cardinality that avoids heavy saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_02",
+      "condition": "A3-96_r08",
+      "positions": [
+        -6,
+        -5
+      ],
+      "reason": "Near-end characters just before common TLDs and IP octets give variation without exploding the number of distinct tuples.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_03",
+      "condition": "A3-96_r08",
+      "positions": [
+        4,
+        9,
+        -5
+      ],
+      "reason": "Position 4 separates URL, domain and IP key types, and the other two add host and suffix discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_04",
+      "condition": "A3-96_r08",
+      "positions": [
+        0,
+        8,
+        -6
+      ],
+      "reason": "The leading character separates the key formats, while the mid and tail positions add diversity at a controlled fill rate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_05",
+      "condition": "A3-96_r08",
+      "positions": [
+        10,
+        11,
+        -2
+      ],
+      "reason": "Two mid-host characters plus a tail character balance discrimination and fill for longer URLs.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_06",
+      "condition": "A3-96_r08",
+      "positions": [
+        3,
+        12,
+        -7
+      ],
+      "reason": "Spread positions reduce correlation between selected symbols while keeping the tuple count moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_07",
+      "condition": "A3-96_r08",
+      "positions": [
+        -8,
+        -7,
+        -1
+      ],
+      "reason": "Tail-anchored characters suit variable-length domains and IPs, and the final character adds cheap extra entropy.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_08",
+      "condition": "A3-96_r08",
+      "positions": [
+        7,
+        8,
+        -4
+      ],
+      "reason": "Covers the http/https offset shift and the TLD-dot region with limited cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_09",
+      "condition": "A3-96_r08",
+      "positions": [
+        1,
+        6,
+        -3,
+        -2
+      ],
+      "reason": "Several low-entropy positions combine into a mid-range tuple count that distinguishes formats and endings.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_10",
+      "condition": "A3-96_r08",
+      "positions": [
+        9,
+        -9,
+        -5
+      ],
+      "reason": "Mixing head-relative and tail-relative mid positions gives discrimination that is robust to key length.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_11",
+      "condition": "A3-96_r08",
+      "positions": [
+        5,
+        11
+      ],
+      "reason": "A conservative pair with low saturation that remains informative across URLs, domains and IPv4 addresses.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r08_12",
+      "condition": "A3-96_r08",
+      "positions": [
+        2,
+        13,
+        -10
+      ],
+      "reason": "Widely separated positions add independent symbols while keeping 8,000-key partitions below heavy bitmap fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "d5b6e52821b8325ec0b9115ac9c761789d3b155584ea912d43ecacda54641aad"
+}

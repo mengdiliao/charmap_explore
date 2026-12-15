@@ -1,0 +1,197 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A3-96_r02_01",
+      "condition": "A3-96_r02",
+      "positions": [
+        0,
+        -1
+      ],
+      "reason": "Pairs the leading character with the final character, giving modest diversity and low saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_02",
+      "condition": "A3-96_r02",
+      "positions": [
+        -2,
+        -1
+      ],
+      "reason": "The last two characters separate TLD endings, path tails and IPv4 final octet digits.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_03",
+      "condition": "A3-96_r02",
+      "positions": [
+        0,
+        -2,
+        -1
+      ],
+      "reason": "Adds the first character to the tail pair for more discrimination while keeping cardinality moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_04",
+      "condition": "A3-96_r02",
+      "positions": [
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "A three-character suffix captures TLDs and octet endings but risks higher bitmap fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_05",
+      "condition": "A3-96_r02",
+      "positions": [
+        0,
+        1,
+        -1
+      ],
+      "reason": "A short prefix plus the last character separates URLs, domains and IPs with moderate tuple counts.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_06",
+      "condition": "A3-96_r02",
+      "positions": [
+        8,
+        -1
+      ],
+      "reason": "Position 8 often falls inside the hostname after a URL scheme, so pairing it with the final character adds discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_07",
+      "condition": "A3-96_r02",
+      "positions": [
+        7,
+        8,
+        -1
+      ],
+      "reason": "Covers the hostname start for both http and https URLs and adds the final character.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_08",
+      "condition": "A3-96_r02",
+      "positions": [
+        4,
+        8,
+        -1
+      ],
+      "reason": "Position 4 separates http from https, position 8 samples the hostname, and the final character varies the tuple.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_09",
+      "condition": "A3-96_r02",
+      "positions": [
+        1,
+        -2
+      ],
+      "reason": "Two weakly correlated mid-entropy positions keep distinct tuples well below the bitmap capacity.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_10",
+      "condition": "A3-96_r02",
+      "positions": [
+        0,
+        2,
+        -1
+      ],
+      "reason": "Skipping position 1 reduces prefix correlation while bounding the tuple count.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_11",
+      "condition": "A3-96_r02",
+      "positions": [
+        3,
+        -4,
+        -1
+      ],
+      "reason": "Samples the interior near both ends, catching dots in IPv4s and TLD boundaries.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r02_12",
+      "condition": "A3-96_r02",
+      "positions": [
+        0,
+        1,
+        2
+      ],
+      "reason": "A pure three-character prefix suits partitions that align with lexicographic key ranges.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "948fbc0f7b28712136b616b6210949ba4d6f9490a3ca93011eaedcfd3b541cae"
+}

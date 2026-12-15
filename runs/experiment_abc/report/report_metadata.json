@@ -1,7 +1,7 @@
 {
   "cost_rates_usd_per_million": null,
-  "cache_rows": 518,
-  "proposal_rows_with_aliases": 624,
+  "cache_rows": 639,
+  "proposal_rows_with_aliases": 816,
   "preparation_benchmark_available": true,
   "note": "aliases and shared construction times are not independent costs or evaluations"
 }

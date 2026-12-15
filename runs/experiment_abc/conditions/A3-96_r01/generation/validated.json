@@ -1,0 +1,225 @@
+{
+  "status": "complete",
+  "expected": 12,
+  "received": 12,
+  "valid": 12,
+  "candidates": [
+    {
+      "id": "A3-96_r01_01",
+      "condition": "A3-96_r01",
+      "positions": [
+        0,
+        1,
+        2,
+        3,
+        -1
+      ],
+      "reason": "Leading characters separate domains and IPv4 first octets, and the last character adds a little suffix discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_02",
+      "condition": "A3-96_r01",
+      "positions": [
+        0,
+        1,
+        2,
+        -2,
+        -1
+      ],
+      "reason": "Mixes the prefix with the two final characters so that per-partition distinct tuples stay moderate.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_03",
+      "condition": "A3-96_r01",
+      "positions": [
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "A suffix-only projection captures TLD and file-extension endings with low cardinality to limit saturation.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_04",
+      "condition": "A3-96_r01",
+      "positions": [
+        0,
+        4,
+        8,
+        -2,
+        -1
+      ],
+      "reason": "Sparse prefix sampling reaches past URL schemes while the suffix pair discriminates endings.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_05",
+      "condition": "A3-96_r01",
+      "positions": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "reason": "Targets the hostname region just after http:// or https://, where URLs begin to vary.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_06",
+      "condition": "A3-96_r01",
+      "positions": [
+        3,
+        7,
+        11,
+        -1
+      ],
+      "reason": "Strided positions cover IPv4 octet boundaries and post-scheme URL characters at modest cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_07",
+      "condition": "A3-96_r01",
+      "positions": [
+        0,
+        1,
+        -2,
+        -1
+      ],
+      "reason": "A compact four-position tuple favors low saturation while keeping start and end discrimination.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_08",
+      "condition": "A3-96_r01",
+      "positions": [
+        0,
+        5,
+        9,
+        12,
+        -4,
+        -1
+      ],
+      "reason": "Spreads probes across scheme, host start and TLD region to increase cross-partition selectivity.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_09",
+      "condition": "A3-96_r01",
+      "positions": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "reason": "A longer suffix window distinguishes domain endings and URL paths, useful when partitions cluster by suffix.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_10",
+      "condition": "A3-96_r01",
+      "positions": [
+        2,
+        6,
+        10,
+        14,
+        -1
+      ],
+      "reason": "Even striding through the first sixteen characters handles mixed key types with balanced cardinality.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_11",
+      "condition": "A3-96_r01",
+      "positions": [
+        5,
+        8,
+        11,
+        13,
+        15,
+        -5,
+        -1
+      ],
+      "reason": "High discrimination suits range-clustered partitions, where prefix positions stay near-constant within a partition.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    },
+    {
+      "id": "A3-96_r01_12",
+      "condition": "A3-96_r01",
+      "positions": [
+        0,
+        2,
+        4,
+        -3,
+        -1
+      ],
+      "reason": "Alternating prefix positions plus sparse suffix positions trade discrimination against bitmap fill.",
+      "status": "valid",
+      "error": null,
+      "workloads": [
+        "uniform",
+        "zipf"
+      ]
+    }
+  ],
+  "response_sha256": "40c384335e9861fdfa13c41c0430bd6c9bde6c5c34b64409ef6d59aa1ae8b27c"
+}

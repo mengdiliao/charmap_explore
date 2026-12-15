@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/Users/Zhuanz/Desktop/thesis/charmap_explore/gradlew",
+    "--console=plain",
+    "abcEvaluator",
+    "-PdataDir=/Users/Zhuanz/Desktop/thesis/charmap_explore/data/shalla",
+    "-PoutputDir=/Users/Zhuanz/Desktop/thesis/charmap_explore/runs/experiment_abc/evaluation/7ed5a80948d5df6770aad7df277a4bad3035bd66058678ea0505979560d3213b/batch_1796135467833353000/benchmark",
+    "-Pcandidates=/Users/Zhuanz/Desktop/thesis/charmap_explore/runs/experiment_abc/evaluation/7ed5a80948d5df6770aad7df277a4bad3035bd66058678ea0505979560d3213b/batch_1796135467833353000/designs.tsv",
+    "-PpartitionSize=8000",
+    "-Pbudget=512",
+    "-Pseed=55",
+    "-Pheap=8g"
+  ],
+  "evaluation_fingerprint": "7ed5a80948d5df6770aad7df277a4bad3035bd66058678ea0505979560d3213b",
+  "design_count": 97,
+  "selection": "A1"
+}
