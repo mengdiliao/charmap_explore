@@ -75,11 +75,11 @@
 <circle cx="857.5" cy="178.75396228154997" r="4.3" fill="#8055a6" stroke="white" stroke-width="1"/>
 <circle cx="958.75" cy="194.34269117235" r="4.3" fill="#8055a6" stroke="white" stroke-width="1"/>
 <circle cx="1060" cy="226.301093724" r="4.3" fill="#8055a6" stroke="white" stroke-width="1"/>
-<line x1="299.75" y1="461" x2="322.75" y2="461" stroke="#087e75" stroke-width="2.6" />
-<text x="327.75" y="463" font-size="13">Uniform-selected JCM</text>
+<line x1="262.25" y1="461" x2="285.25" y2="461" stroke="#087e75" stroke-width="2.6" />
+<text x="290.25" y="463" font-size="13">Uniform-selected Joint CM</text>
 <line x1="485.75" y1="461" x2="508.75" y2="461" stroke="#8055a6" stroke-width="2.6" />
-<text x="513.75" y="463" font-size="13">Zipfian-selected JCM</text>
-<line x1="671.75" y1="461" x2="694.75" y2="461" stroke="#3e679c" stroke-width="2.6" stroke-dasharray="6 4"/>
-<text x="699.75" y="463" font-size="13">Optimized Bloom</text>
+<text x="513.75" y="463" font-size="13">Zipfian-selected Joint CM</text>
+<line x1="709.25" y1="461" x2="732.25" y2="461" stroke="#3e679c" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="737.25" y="463" font-size="13">Optimized Bloom</text>
 <text x="560" y="494" text-anchor="middle" font-size="12" fill="#53616c">NDV ratio = mean projected NDV / mean full-key NDV; saturation = mean fraction of set bitmap bits.</text>
 </g></svg>

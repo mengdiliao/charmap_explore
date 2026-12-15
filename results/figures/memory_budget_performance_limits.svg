@@ -39,7 +39,7 @@
 <circle cx="385" cy="248.8122970455" r="4.3" fill="#3e679c" stroke="white" stroke-width="1"/>
 <circle cx="520" cy="186.11959051755002" r="4.3" fill="#3e679c" stroke="white" stroke-width="1"/>
 <text x="122" y="165.52209229635002" font-size="12">Oracle 99.80%</text>
-<text x="122" y="239.08874927045" font-size="12" fill="#a66e23">JCM ceiling 62.32%</text>
+<text x="122" y="239.08874927045" font-size="12" fill="#a66e23">Joint CM ceiling 62.32%</text>
 <line x1="635" y1="405" x2="1080" y2="405" stroke="#e2e6e9" />
 <text x="625" y="410" text-anchor="end" font-size="13">0%</text>
 <line x1="635" y1="354" x2="1080" y2="354" stroke="#e2e6e9" />
@@ -75,18 +75,18 @@
 <circle cx="925" cy="246.84092625375" r="4.3" fill="#3e679c" stroke="white" stroke-width="1"/>
 <circle cx="1060" cy="192.153331053" r="4.3" fill="#3e679c" stroke="white" stroke-width="1"/>
 <text x="662" y="165.65784635309998" font-size="12">Oracle 99.74%</text>
-<text x="662" y="170.15155341275" font-size="12" fill="#a66e23">JCM ceiling 89.35%</text>
-<line x1="177.25" y1="479" x2="200.25" y2="479" stroke="#087e75" stroke-width="2.6" />
-<text x="205.25" y="481" font-size="13">Actual JCM</text>
-<line x1="289.25" y1="479" x2="312.25" y2="479" stroke="#3e679c" stroke-width="2.6" />
-<text x="317.25" y="481" font-size="13">Optimized Bloom</text>
-<line x1="437.75" y1="479" x2="460.75" y2="479" stroke="#202832" stroke-width="2.6" stroke-dasharray="6 4"/>
-<text x="465.75" y="481" font-size="13">Oracle</text>
-<line x1="549.75" y1="479" x2="572.75" y2="479" stroke="#a66e23" stroke-width="2.6" stroke-dasharray="6 4"/>
-<text x="577.75" y="481" font-size="13">JCM ceiling</text>
-<rect x="668.25" y="469" width="18" height="14" fill="#e6ad64" />
-<text x="696.25" y="481" font-size="13">Hashing loss</text>
-<rect x="794.25" y="469" width="18" height="14" fill="#aebdcc" />
-<text x="822.25" y="481" font-size="13">Projection loss</text>
+<text x="662" y="170.15155341275" font-size="12" fill="#a66e23">Joint CM ceiling 89.35%</text>
+<line x1="140.25" y1="479" x2="163.25" y2="479" stroke="#087e75" stroke-width="2.6" />
+<text x="168.25" y="481" font-size="13">Actual Joint CM</text>
+<line x1="288.75" y1="479" x2="311.75" y2="479" stroke="#3e679c" stroke-width="2.6" />
+<text x="316.75" y="481" font-size="13">Optimized Bloom</text>
+<line x1="437.25" y1="479" x2="460.25" y2="479" stroke="#202832" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="465.25" y="481" font-size="13">Oracle</text>
+<line x1="549.25" y1="479" x2="572.25" y2="479" stroke="#a66e23" stroke-width="2.6" stroke-dasharray="6 4"/>
+<text x="577.25" y="481" font-size="13">Joint CM ceiling</text>
+<rect x="705.25" y="469" width="18" height="14" fill="#e6ad64" />
+<text x="733.25" y="481" font-size="13">Hashing loss</text>
+<rect x="831.25" y="469" width="18" height="14" fill="#aebdcc" />
+<text x="859.25" y="481" font-size="13">Projection loss</text>
 <text x="560" y="512" text-anchor="middle" font-size="12" fill="#53616c">Shaded areas represent loss in percentage points; the Bloom hash counts are 1, 1, 1 and 3 from left to right.</text>
 </g></svg>

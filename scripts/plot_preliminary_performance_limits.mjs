@@ -20,7 +20,7 @@ function generate(csv) {
     return {...v,projection:v.oracle-v.ceiling,hashing:v.ceiling-v.actual,bloomLoss:v.oracle-v.bloom,ndvRatio:100*v.ndv/v.fullNDV};
   })));
   const files={};
-  const ink="#202832",muted="#53616c",green="#087e75",blue="#3e679c",amber="#e6ad64",slate="#aebdcc",gray="#e2e6eb",grid="#e2e6e9",gold="#a66e23";
+  const ink="#202832",muted="#53616c",green="#087e75",blue="#3e679c",amber="#e6ad64",slate="#aebdcc",grid="#e2e6e9",gold="#a66e23";
   const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
   const tx=(x,y,s,o="")=>`<text x="${x}" y="${y}" ${o}>${esc(s)}</text>`;
   const rect=(x,y,w,h,fill,attr="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${attr}/>`;
@@ -56,15 +56,15 @@ function generate(csv) {
       const x0=105+i*540, width=380, Y=155, d=data[i][2][0], x=v=>x0+width*v/100;
       heading(a,x0+width/2,w);
       for(let v=0;v<=100;v+=20)a.push(line(x(v),Y+32,x(v),Y+210,grid),tx(x(v),Y+230,v+"%",'text-anchor="middle" font-size="12"'));
-      a.push(tx(x0-12,Y+82,"JCM",'text-anchor="end" font-size="14" font-weight="600"'),tx(x0-12,Y+150,"Bloom",'text-anchor="end" font-size="14" font-weight="600"'));
+      a.push(tx(x0-12,Y+82,"Joint CM",'text-anchor="end" font-size="14" font-weight="600"'),tx(x0-12,Y+150,"Bloom",'text-anchor="end" font-size="14" font-weight="600"'));
       let offset=0;
       for(const [v,c] of [[d.actual,green],[d.hashing,amber],[d.projection,slate]]){a.push(rect(x(offset),Y+53,width*v/100,44,c));if(v>=8)a.push(tx(x(offset+v/2),Y+80,fmt(v),'text-anchor="middle" font-size="13" font-weight="600" '+(c===green?'fill="#fff"':"")));offset+=v;}
-      a.push(rect(x(0),Y+121,width*d.bloom/100,44,blue),rect(x(d.bloom),Y+121,width*d.bloomLoss/100,44,gray),tx(x(d.bloom/2),Y+148,fmt(d.bloom),'text-anchor="middle" font-size="12" font-weight="600" fill="white"'),tx(x(d.bloom+d.bloomLoss/2),Y+148,fmt(d.bloomLoss),'text-anchor="middle" font-size="13"'));
+      a.push(rect(x(0),Y+121,width*d.bloom/100,44,blue),rect(x(d.bloom),Y+121,width*d.bloomLoss/100,44,amber),tx(x(d.bloom/2),Y+148,fmt(d.bloom),'text-anchor="middle" font-size="12" font-weight="600" fill="white"'),tx(x(d.bloom+d.bloomLoss/2),Y+148,fmt(d.bloomLoss),'text-anchor="middle" font-size="13"'));
       a.push(line(x(d.ceiling),Y+25,x(d.ceiling),Y+100,gold,'stroke-width="1.6" stroke-dasharray="4 3"'),tx(x(d.ceiling),Y+18,"Ceiling "+small(d.ceiling)+"%",`text-anchor="end" font-size="12" fill="${gold}"`),line(x(d.oracle),Y+38,x(d.oracle),Y+173,ink,'stroke-width="1.3" stroke-dasharray="4 3"'),tx(x(d.oracle),Y+188,"Oracle "+small(d.oracle)+"%",'text-anchor="end" font-size="12"'));
       a.push(tx(x0+width/2,Y+250,"Pruning rate (%) / loss (pp)",'text-anchor="middle" font-size="13"'));
     });
-    legend(a,[["Actual JCM",green],["Hashing loss",amber],["Projection loss",slate],["Optimized Bloom",blue],["Bloom loss",gray]],434);
-    footer(a,"Each bar ends at Oracle; the two loss components are percentage-point differences.",462);
+    legend(a,[["Actual Joint CM",green],["Hashing loss",amber],["Projection loss",slate],["Optimized Bloom",blue]],434);
+    footer(a,"Each bar ends at Oracle; hashing and projection losses are measured in percentage points.",462);
     save("performance_decomposition.svg");
   }
   // Figure 2.2: ceiling and actual rates vs memory, with shaded losses.
@@ -79,9 +79,9 @@ function generate(csv) {
       a.push(`<polygon points="${ax.x(0)},${ax.y(first.ceiling)} ${ax.x(3)},${ax.y(last.ceiling)} ${d.slice().reverse().map((v,j)=>`${ax.x(3-j)},${ax.y(v.actual)}`).join(" ")}" fill="${amber}" opacity=".28"/>`);
       plotLine(a,ax,d.map(v=>v.oracle),ink,"dash",false);plotLine(a,ax,d.map(v=>v.ceiling),gold,"dash",false);plotLine(a,ax,d.map(v=>v.actual),green);plotLine(a,ax,d.map(v=>v.bloom),blue);
       // Exact values remain in the companion table; labels here identify the fixed ceiling.
-      a.push(tx(ax.x(0)+7,ax.y(first.oracle)+15,"Oracle "+small(first.oracle)+"%",'font-size="12"'),tx(ax.x(0)+7,ax.y(first.ceiling)-7,"JCM ceiling "+small(first.ceiling)+"%",`font-size="12" fill="${gold}"`));
+      a.push(tx(ax.x(0)+7,ax.y(first.oracle)+15,"Oracle "+small(first.oracle)+"%",'font-size="12"'),tx(ax.x(0)+7,ax.y(first.ceiling)-7,"Joint CM ceiling "+small(first.ceiling)+"%",`font-size="12" fill="${gold}"`));
     });
-    legend(a,[["Actual JCM",green,"line"],["Optimized Bloom",blue,"line"],["Oracle",ink,"dash"],["JCM ceiling",gold,"dash"],["Hashing loss",amber],["Projection loss",slate]],484);
+    legend(a,[["Actual Joint CM",green,"line"],["Optimized Bloom",blue,"line"],["Oracle",ink,"dash"],["Joint CM ceiling",gold,"dash"],["Hashing loss",amber],["Projection loss",slate]],484);
     footer(a,"Shaded areas represent loss in percentage points; the Bloom hash counts are 1, 1, 1 and 3 from left to right.",512);
     save("memory_budget_performance_limits.svg");
   }
@@ -95,7 +95,7 @@ function generate(csv) {
       plotLine(a,ax,d.map(v=>v.bloom),blue,"dash");
       a.push(tx(ax.x(0)+3,ax.y(d[0].oracle)-7,"Oracle",'font-size="12"'));
     });
-    legend(a,[["Actual JCM",green],["Hashing loss",amber],["Projection loss",slate],["Optimized Bloom",blue,"dash"]],484);
+    legend(a,[["Actual Joint CM",green],["Hashing loss",amber],["Projection loss",slate],["Optimized Bloom",blue,"dash"]],484);
     footer(a,"The top of each stacked bar is the Oracle for that partition size, not a constant 100%.",514);
     save("partition_size_information_loss.svg");
   }
@@ -111,7 +111,7 @@ function generate(csv) {
     plotLine(a,l,d[0].map(v=>v.ndvRatio),green);plotLine(a,l,d[1].map(v=>v.ndvRatio),zc);
     plotLine(a,r,d[0].map(v=>v.bloomSaturation),blue,"dash");plotLine(a,r,d[0].map(v=>v.saturation),green);plotLine(a,r,d[1].map(v=>v.saturation),zc);
     if(d[0].some((v,i)=>Math.abs(v.bloomSaturation-d[1][i].bloomSaturation)>1e-7))throw Error("Bloom saturation inconsistent");
-    legend(a,[["Uniform-selected JCM",green,"line"],["Zipfian-selected JCM",zc,"line"],["Optimized Bloom",blue,"dash"]],466);
+    legend(a,[["Uniform-selected Joint CM",green,"line"],["Zipfian-selected Joint CM",zc,"line"],["Optimized Bloom",blue,"dash"]],466);
     footer(a,"NDV ratio = mean projected NDV / mean full-key NDV; saturation = mean fraction of set bitmap bits.",494);
     save("projected_ndv_bitmap_saturation.svg");
   }
