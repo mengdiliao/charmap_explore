@@ -2,7 +2,7 @@
 
 > **Full analysis of 23 configurations × 2 workloads × 7 methods (322 verified result rows).** Unlike the original short report, this document covers the full constant-BPK matrix, the fixed-256B supplementary experiments, projection ceilings, saturation, and comparative interpretation.
 
-**For thesis writing:** see the [two-layer Preliminary Experiment report](preliminary_experiment.md), which isolates random-selected JCMs and Bloom/Oracle from this historical AI-inclusive study.
+**For thesis writing:** see the [three-layer Preliminary Experiment report](preliminary_experiment.md), which isolates random-selected JCMs and Bloom/Oracle from this historical AI-inclusive study.
 
 ## 1. Question, scope, and methodology
 

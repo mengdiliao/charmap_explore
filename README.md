@@ -28,7 +28,7 @@ Joint CM can outperform Bloom at this budget, but the single AI response does no
 
 ## Preliminary Experiment — start here
 
-[Read the two-layer preliminary report](results/preliminary_experiment.md): Layer 1 shows where the random-selected JCMs outperform Bloom; Layer 2 explains the performance limits with four additional figures. No AI-generated candidates enter this report.
+[Read the three-layer Preliminary Experiment report](results/preliminary_experiment.md): Layer 1 establishes competitiveness; Layer 2 explains performance limits; Layer 3 examines character count and position selection. Seven figures, no AI-generated candidates.
 
 ## Start here
 

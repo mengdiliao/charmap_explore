@@ -1,24 +1,25 @@
-# Preliminary Experiment — competitiveness and performance limits of Joint Character Maps
+# Preliminary Experiment — competitiveness, performance limits and character selection of Joint Character Maps
 
-This report develops two layers of evidence before introducing AI-assisted design.
+This report develops three layers of evidence before introducing AI-assisted design.
 
 | Layer | Research question | Evidence |
 | --- | --- | --- |
 | [1. Competitiveness](#layer-1--where-can-joint-cm-outperform-bloom) | Where can a Joint Character Map outperform Optimized Bloom? | Figure 1: the full relative-performance heatmap |
 | [2. Performance mechanisms](#layer-2--why-does-joint-cm-win-or-lose) | Why does it win or lose, and what limits its performance? | Figures 2–5: loss decomposition, memory and partition-size sensitivity, NDV and saturation |
+| [3. Character selection](#layer-3--how-do-character-count-and-position-selection-affect-pruning) | Do the number and positions of retained characters affect pruning? | Figures 6–7: count and position selection |
 
 [Original benchmark CSV](position_budget_sensitivity.csv) · [Historical full report (includes AI)](position_budget_sensitivity.md) · [Derived mechanism data (40 rows)](figures/performance_limits.csv) · [Reproduction](#reproduction)
 
 ## Experimental setup
 
-All figures use the archived Java benchmark of Shalla (2,926,705 unique stored keys, 10 million query occurrences per workload, seed 55, shared fnv1a-mix-v1 mapping). A fixed four-character projection was selected by actual pruning at the original 8,000-row/512-byte setting separately for each workload. The two maps are then frozen, not reselected for individual cells.
+Figures 1–5 and 7 use the archived Java benchmark of Shalla (2,926,705 unique stored keys, 10 million query occurrences per workload, seed 55, shared fnv1a-mix-v1 mapping). A fixed four-character projection was selected by actual pruning at the original 8,000-row/512-byte setting separately for each workload. The two maps are then frozen, not reselected for individual cells.
 
 | Workload | Fixed random winner | Original ID |
 | --- | --- | --- |
 | Uniform | `[1, 3, 5, 11]` | R1_02 |
 | Zipfian | `[6, 7, -10, -5]` | R1_06 |
 
-Compare each map on its matching workload with the full-key Optimized Bloom filter. Five partition sizes (500, 2,000, 8,000, 32,000, 128,000) and four BPK levels (0.512, 1.024, 2.048, 4.096) form the primary grid. BPK is bitmap payload bits divided by configured rows per partition; serialized overhead is excluded. The three supplemental fixed-256-byte settings remain in the original CSV. Pruning is the percentage of all query–partition pairs skipped; losses and differences are percentage points (pp), not relative percentages. All benchmark rows have zero observed false negatives. The two selected maps are illustrative workload-specific winners, not claims of global optimality. No AI-generated design is used in this preliminary report.
+Compare each map on its matching workload with the full-key Optimized Bloom filter. Five partition sizes (500, 2,000, 8,000, 32,000, 128,000) and four BPK levels (0.512, 1.024, 2.048, 4.096) form the primary grid. BPK is bitmap payload bits divided by configured rows per partition; serialized overhead is excluded. The three supplemental fixed-256-byte settings remain in the original CSV. Pruning is the percentage of all query–partition pairs skipped; losses and differences are percentage points (pp), not relative percentages. All benchmark rows have zero observed false negatives. The two selected maps are illustrative workload-specific winners, not claims of global optimality. Figure 6 uses archived hash-independent exact projection profiles. Figure 7 additionally uses the full historical set of eight four-position random controls. No AI-generated design is used in this preliminary report.
 
 ## Layer 1 — Where can Joint CM outperform Bloom?
 
@@ -90,9 +91,37 @@ The left panel shows the ratio of mean projected NDV to mean full-key NDV across
 
 **Finding.** At 0.512 BPK, the Uniform-selected map's NDV ratio falls from about 85.9% to 36.0%, and its saturation from 81.3% to 50.3%, as partition size increases. The Zipfian-selected map's NDV ratio falls from 99.2% to 52.9%, with saturation declining from 85.6% to 64.2%. Bloom saturation remains approximately 85.5–85.9%. This is evidence consistent with lower relative projected cardinality relieving bitmap pressure; saturation is not a direct measure of query-weighted pruning and does not determine it uniquely.
 
+## Layer 3 — How do character count and position selection affect pruning?
+
+The first two layers established that Joint CM can be competitive and that its performance is constrained by projection and hashing losses. This layer examines two design choices, without introducing AI-generated candidates.
+
+### Figure 6. Impact of character count on the Joint CM ceiling
+
+![Impact of character count on the Joint CM ceiling](figures/character_count_ceiling.svg)
+
+Compare two nested reference projections, `[0, -1]` and `[0, 1, -2, -1]`, on the same five partition sizes and both workloads. The four-character projection retains the same two positions and adds the second and penultimate characters. These measurements come from [the archived exact projection profiles](joint_profile/partitions.csv); they are collision-free, independent of bitmap budget, and not measurements of actual hashed pruning.
+
+| Metric at 8,000 rows per partition | 2 characters | 4 characters |
+| --- | ---: | ---: |
+| Mean distinct projected tuples per partition | 455.30 | 2,250.61 |
+| Uniform ceiling | 2.24% | 25.01% |
+| Zipfian ceiling | 0.75% | 8.24% |
+
+**Finding.** Adding these two positions raises the exact pruning ceiling on both workloads at all five sizes. At 8,000 rows, the mean projected cardinality also increases by approximately 4.94 times. More retained characters can therefore reduce projection loss while increasing potential bitmap encoding pressure. This does not establish that all four-character projections outperform two-character projections, or that more characters necessarily improve actual pruning at a fixed budget.
+
+### Figure 7. Impact of character position selection
+
+![Impact of character position selection](figures/character_position_selection.svg)
+
+Fix the character count at four, partition size at 8,000 and bitmap budget at 512 bytes (0.512 BPK). Compare the reference projection with **all eight four-position random controls** in [the archived candidate-level benchmark](../runs/experiment3_unified_hashing/proposal_results.csv). Each combination is evaluated on both workloads using the same stored data, partition layout, budget and shared hash mapping. The dashed lines indicate the corresponding Optimized Bloom baselines; the two panels show the candidates in the same order. No AI-generated candidate or random candidate of another character count enters this comparison.
+
+**Finding.** All eight random four-position candidates outperform Bloom on Uniform, but only one does on Zipfian. The Uniform winner `[1, 3, 5, 11]` achieves 19.03% on Uniform and 12.94% on Zipfian; the Zipfian winner `[6, 7, -10, -5]` achieves 14.52% and 22.10%, respectively. Holding the character count constant does not make the designs equally effective, and the best observed position set changes with the workload. These are exploratory observations from a fixed historical pool, not estimates of general random-search success probabilities. The workloads also differ in positive-query rate, so the comparison does not isolate skewness alone.
+
+**Transition.** The count and positions retained in a Joint CM both matter, and the best observed projection depends on the workload. This motivates the main experiments: can AI use data and workload information to choose useful character counts and position combinations more effectively than random search?
+
 ## Synthesis and transition to the next study
 
-Layer 1 establishes that the two selected Joint CMs can outperform generic Bloom under certain resource configurations. Layer 2 explains the performance limits and the competing losses. A useful character projection balances discrimination (low projection loss) against encoding pressure (low hashing loss). The next preliminary stage can investigate character count and position selection explicitly; only then should the main study ask whether AI can improve that search.
+Layer 1 establishes that the two selected Joint CMs can outperform generic Bloom under certain resource configurations. Layer 2 explains the performance limits and the competing losses. A useful character projection balances discrimination (low projection loss) against encoding pressure (low hashing loss). Layer 3 establishes that character count and position selection affect representation and actual pruning, and that position performance is workload-dependent. The main study can now investigate whether AI improves this search.
 
 All results are descriptive on Shalla and the two known workloads, with a single frozen partition seed and post-hoc winner selection at the original setting. They do not establish held-out generalization, superiority over all Bloom variants, or an optimal partition size. The figures use the same bitmap payload but not necessarily exactly identical serialized metadata size.
 
@@ -103,6 +132,7 @@ From the repository root, use Node.js 18+ (no additional packages, new model req
 ```bash
 node scripts/plot_random_selected_advantage.mjs
 node scripts/plot_preliminary_performance_limits.mjs
+node scripts/plot_preliminary_character_selection.mjs
 ```
 
-All figures are SVG vector files under `results/figures/`. The second script also regenerates `performance_limits.csv`, containing all 40 primary-grid measurements and derived diagnostics. The original 322-row benchmark is never rewritten. The charts use the historical archived scores, not predicted scores.
+All figures are SVG vector files under `results/figures/`. The second script also regenerates `performance_limits.csv`, containing all 40 primary-grid measurements and derived diagnostics. The original 322-row benchmark is never rewritten. The charts use the historical archived scores or exact projection profiles, not predicted scores.
